@@ -4,6 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#11402a" />
+    <link rel="manifest" href="assets/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Lào Cai Culture" />
     <link rel="icon" href="data:," />
     <title>Văn hóa các dân tộc Lào Cai</title>
     <meta property="og:title" content="Văn hóa các dân tộc Lào Cai" />
@@ -627,18 +634,22 @@
       }
       #biggame-overlay.on{display:flex;}
       #biggame-bar{
-        display:flex;align-items:center;gap:14px;padding:10px 16px;
+        display:flex;align-items:center;gap:10px;padding:8px 12px;flex-wrap:nowrap;
         background:#123524;color:#fff;flex:0 0 auto;
       }
-      #biggame-title{font-weight:800;font-size:1.1rem;flex:1;margin:0;}
+      /* Tiêu đề MỘT DÒNG duy nhất: co linh hoạt, quá dài thì cắt bằng dấu …
+         — trước đây không khóa nowrap nên trên điện thoại hẹp, hai nút hai
+         bên ép tiêu đề vỡ thành nhiều dòng xếp cột, thanh phình cao và
+         đẩy khung game xuống giữa màn hình. */
+      #biggame-title{font-weight:800;font-size:1.02rem;flex:1 1 auto;min-width:0;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
       #biggame-close{
-        background:#e4572e;color:#fff;border:none;border-radius:12px;cursor:pointer;
-        font-weight:800;font-size:1.05rem;padding:12px 22px;min-height:52px;font-family:inherit;
+        background:#e4572e;color:#fff;border:none;border-radius:10px;cursor:pointer;flex:0 0 auto;
+        font-weight:800;font-size:.95rem;padding:8px 16px;min-height:44px;font-family:inherit;white-space:nowrap;
       }
       #biggame-fs{
         background:rgba(255,255,255,.14);color:#fff;border:2px solid rgba(255,255,255,.45);
-        border-radius:12px;cursor:pointer;font-weight:800;font-size:1rem;
-        padding:10px 16px;min-height:52px;font-family:inherit;white-space:nowrap;
+        border-radius:10px;cursor:pointer;font-weight:800;font-size:.95rem;flex:0 0 auto;
+        padding:8px 14px;min-height:44px;font-family:inherit;white-space:nowrap;
       }
       /* Khi game ở chế độ toàn màn hình thật (Fullscreen API): thanh trên
          thu gọn tối đa để nhường gần như toàn bộ màn hình cho game. */
@@ -646,16 +657,42 @@
       #biggame-overlay:fullscreen #biggame-bar{padding:5px 10px;gap:10px;}
       #biggame-overlay:fullscreen #biggame-title{font-size:.95rem;}
       #biggame-overlay:fullscreen #biggame-close,
-      #biggame-overlay:fullscreen #biggame-fs{min-height:40px;padding:6px 14px;font-size:.92rem;}
-      #biggame-frame{flex:1 1 auto;width:100%;border:0;background:#0a1a11;display:block;}
+      #biggame-overlay:fullscreen #biggame-fs{min-height:44px;padding:6px 14px;font-size:.92rem;}
+      #biggame-frame{flex:1 1 auto;min-height:0;width:100%;border:0;background:#0a1a11;display:block;}
       /* Điện thoại xoay NGANG (màn thấp, tỉ lệ ~16:9): thanh trên của lớp
          phủ thu gọn tối đa để nhường gần như toàn bộ chiều cao cho khung
-         game đúng khung 16:9 — nút vẫn đủ cao 40px để chạm. Máy tính và
-         điện thoại dọc giữ nguyên thanh như cũ. */
+         game — nút vẫn đủ cao 44px để chạm. */
       @media (orientation: landscape) and (max-height: 540px){
         #biggame-bar{padding:4px 10px;gap:8px;}
-        #biggame-title{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-        #biggame-close,#biggame-fs{min-height:40px;padding:6px 14px;font-size:.92rem;border-radius:10px;}
+        #biggame-title{font-size:.92rem;}
+        #biggame-close,#biggame-fs{min-height:44px;padding:6px 12px;font-size:.9rem;border-radius:10px;}
+      }
+      /* Điện thoại DỌC hẹp (360–430px): thanh đầu vẫn đúng MỘT HÀNG —
+         tiêu đề một dòng cỡ vừa, hai nút gọn, chữ không vỡ dòng, vùng
+         chạm vẫn tối thiểu 44px. */
+      @media (max-width: 560px){
+        #biggame-bar{padding:6px 10px;gap:8px;}
+        #biggame-title{font-size:.95rem;}
+        #biggame-close,#biggame-fs{min-height:44px;padding:8px 12px;font-size:.88rem;border-radius:10px;}
+        #biggame-fs{border-width:1.5px;}
+      }
+      /* CHẾ ĐỘ NGANG ÉP CHO GAME TRÊN ĐIỆN THOẠI (lớp .lc-rot do mã
+         applyGameRotation bật/tắt): iPhone Safari không cho khóa hướng
+         bằng API nên khi máy đang cầm dọc, toàn bộ lớp phủ game được
+         XOAY 90° bằng CSS — bề rộng lớp phủ lấy theo chiều cao màn
+         hình và ngược lại, khung game bên trong vì thế luôn là khung
+         NGANG lấp đầy màn hình. Phép biến đổi CSS của trình duyệt tự
+         ánh xạ lại tọa độ chạm theo vị trí hiển thị nên bấm trong game
+         vẫn trúng đúng nút. Người dùng xoay máy ngang thật thì mã gỡ
+         lớp này (máy kiểm tra hướng thật), không xoay kép. Android có
+         fullscreen + khóa hướng API thì đi đường API, không dùng lớp
+         này. Chỉ áp dụng trong lúc mở game; thoát game là gỡ ngay. */
+      #biggame-overlay.lc-rot{
+        inset:auto;top:0;left:0;right:auto;bottom:auto;
+        width:100vh;width:100dvh;height:100vw;height:100dvw;
+        transform-origin:0 0;
+        transform:translateX(100vw) rotate(90deg);
+        transform:translateX(100dvw) rotate(90deg);
       }
       #biggame-bar{position:relative;z-index:3;}
       /* Màn hình chờ khi mở game lớn: trước đây khung game chỉ là một màu
@@ -2211,6 +2248,33 @@
           });
         }).catch(function () { if (done) done(false, null); });
       }
+      /* v104 — LƯU NGƯỢC ẢNH LỚN VÀO KHO OFFLINE: bản lớn (-l) không
+         còn được service worker precache lúc cài app nữa (tải lười để
+         lần mở đầu trên điện thoại nhẹ đi). Khi học sinh xem một ảnh
+         lớn thành công lúc có mạng, app tự chép ảnh đó vào ngăn cache
+         vh-laocai-* — đúng cơ chế luuVideoVaoKho của video — để lần
+         sau tắt mạng, galCacheSrc ở trên vẫn lấy được bản lớn đã xem
+         từ kho. Chỉ lưu khi ảnh lớn đã hiện thật (naturalWidth > 1,
+         xem nơi gọi trong galShow) để không chép nhầm ảnh điểm trong
+         suốt 1×1 mà môi trường phát hành trả thay cho ảnh lỗi. */
+      function galLuuVaoKho(url) {
+        if (typeof caches === "undefined" || !window.fetch) return;
+        var abs = null;
+        try { abs = new URL(url, window.location.href).href; } catch (e) { return; }
+        caches.match(abs, { ignoreSearch: true }).then(function (hit) {
+          if (hit) return null;
+          return fetch(url).then(function (res) {
+            if (!res || !res.ok) return null;
+            return caches.keys().then(function (names) {
+              var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
+              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v104");
+              return caches.open(target).then(function (c) {
+                try { return c.put(abs, res); } catch (e) { return null; }
+              });
+            });
+          });
+        }).catch(function () {});
+      }
       /* Một ảnh trưng bày coi là HỎNG khi: nạp lỗi hẳn (naturalWidth 0),
          hoặc "nạp xong" nhưng chỉ là ảnh điểm trong suốt 1×1. Dạng thứ
          hai là cách môi trường phát hành xử lý ảnh tải hỏng: nó thay
@@ -2435,6 +2499,11 @@
           if (img.naturalWidth > 1) {
             img.style.visibility = "";
             if (cv) cv.hidden = true;
+            /* v104: ảnh lớn hiện thật qua đường thường → chép vào kho
+               offline cho lần xem sau khi tắt mạng (tải lười, xem
+               galLuuVaoKho). Chỉ ở chặng 0 (đang dùng bản lớn); các
+               chặng sau là blob từ kho/bản nhỏ, không cần lưu lại. */
+            if (state.stage === 0) galLuuVaoKho(state.big);
             return;
           }
           setTimeout(function () {
@@ -3048,7 +3117,7 @@
          metadata XMP của Adobe trong 5 bản Khắp, chuẩn MP3 44,1 kHz
          thông thường, bản lớn nhất nhẹ đi ~1/3).
          v92 — PHÁT ĐƯỢC KHI MẤT MẠNG. Kiểm chứng thật ở v91: nhạc ĐÃ
-         nằm trong kho lưu trên máy (service worker ở assets/sw.js đã
+         nằm trong kho lưu trên máy (service worker ở sw.js đã
          precache đủ 9 file vào Cache Storage ngay từ lượt cài), nhưng
          nút Nghe vẫn báo "Chưa phát được" khi mất mạng — vì trang
          chính nằm NGOÀI phạm vi phủ của service worker (worker chỉ
@@ -4480,7 +4549,7 @@
           }).then(function (names) {
             if (!resRef || !names) return null;
             var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-            if (!vh.length) vh = ["vh-laocai-v103"];
+            if (!vh.length) vh = ["vh-laocai-v104"];
             var abs = new URL(u, window.location.href).href;
             return Promise.all(vh.map(function (n) {
               return caches.open(n).then(function (c) {
@@ -4528,7 +4597,7 @@
         if (!/^https?:\/\//i.test(absUrl)) return;
         caches.keys().then(function (names) {
           var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-          if (!vh.length) vh = ["vh-laocai-v103"];
+          if (!vh.length) vh = ["vh-laocai-v104"];
           vh.forEach(function (n) {
             caches.open(n).then(function (c) {
               try {
@@ -4671,7 +4740,7 @@
         "assets/game-xoe-thai/index.html",
         "assets/game-xoe-thai/assets/three.min.js",
         "assets/game-huong-com/index.html",
-        "assets/game-huong-com/assets/three.min.js",
+        "assets/game-ky-thu/assets/three.min.js",
         "assets/game-sac-mau/index.html"
       ];
       /* ĐỢT 2 — phần "trang trí" mở màn: phông chữ + ảnh nền/áp phích.
@@ -4680,19 +4749,19 @@
          truyền với phần khởi động. */
       var BIG_GAME_EXTRA_URLS = [
         "assets/game-ky-thu/assets/fonts/fonts.css",
-        "assets/game-ky-thu/assets/fonts/baloo-800-vietnamese.woff2",
-        "assets/game-ky-thu/assets/fonts/baloo-800-latin.woff2",
-        "assets/game-ky-thu/assets/fonts/nunito-700-vietnamese.woff2",
-        "assets/game-ky-thu/assets/fonts/nunito-700-latin.woff2",
+        "assets/game-ky-thu/assets/fonts/baloo-600-vietnamese.woff2",
+        "assets/game-ky-thu/assets/fonts/baloo-600-latin.woff2",
+        "assets/game-ky-thu/assets/fonts/nunito-500-vietnamese.woff2",
+        "assets/game-ky-thu/assets/fonts/nunito-500-latin.woff2",
         "assets/game-ky-thu/assets/bg-level1.webp",
         "assets/game-ky-thu/assets/hero-male.webp",
         "assets/game-ky-thu/assets/hero-female.webp",
         "assets/game-xoe-thai/assets/fonts/fonts.css",
         "assets/game-xoe-thai/assets/canh-muong-lo.jpg",
         "assets/game-xoe-thai/assets/poster.jpg",
-        "assets/game-sac-mau/assets/fonts/fonts.css",
-        "assets/game-sac-mau/assets/fonts/bevn-800-vietnamese.woff2",
-        "assets/game-sac-mau/assets/fonts/bevn-800-latin.woff2",
+        "assets/game-xoe-thai/assets/fonts/fonts.css",
+        "assets/game-xoe-thai/assets/fonts/bevn-800-vietnamese.woff2",
+        "assets/game-xoe-thai/assets/fonts/bevn-800-latin.woff2",
         "assets/game-sac-mau/assets/bia-mo-dau.jpg",
         "assets/game-sac-mau/assets/nen-vinh-danh.jpg",
         "assets/game-sac-mau/assets/phuong-nghia-lo.jpg",
@@ -4776,11 +4845,73 @@
           }
         } catch (e) {}
       }
+      /* Nút "Toàn màn hình" chỉ hiện khi trình duyệt THẬT SỰ cho phép
+         fullscreen trên phần tử: iPhone Safari không hỗ trợ (bấm vào
+         không có phản ứng gì — nút chết), và khi app đã được cài lên
+         màn hình chính (PWA standalone) thì game vốn đã mở toàn màn
+         hình sẵn, nút thừa. Cả hai trường hợp đều ẨN nút đi; thanh đầu
+         chỉ còn tiêu đề + nút Thoát game gọn một hàng. */
+      function gameFsSupported() {
+        try {
+          var ov = $("#biggame-overlay"); if (!ov) return false;
+          if (typeof ov.requestFullscreen !== "function" && typeof ov.webkitRequestFullscreen !== "function") return false;
+          if (document.fullscreenEnabled === false) return false;
+          return true;
+        } catch (e) { return false; }
+      }
+      function gameStandalone() {
+        try {
+          if (window.navigator && window.navigator.standalone === true) return true;
+          return !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+        } catch (e) { return false; }
+      }
       function syncFsBtn() {
         var b = $("#biggame-fs"); if (!b) return;
+        if (!gameFsSupported() || gameStandalone()) { b.style.display = "none"; return; }
+        b.style.display = "";
         b.textContent = document.fullscreenElement ? "⛶ Thu nhỏ" : "⛶ Toàn màn hình";
       }
       document.addEventListener("fullscreenchange", syncFsBtn);
+      syncFsBtn();
+      /* ÉP GAME HIỂN THỊ NGANG TRÊN ĐIỆN THOẠI (cả 4 game, chỉ trong
+         lúc đang mở game — các mục học khác của app giữ nguyên dọc):
+         - Android/Chrome: enterGameFullscreen xin toàn màn hình rồi
+           lockGameLandscape khóa hướng ngang bằng API (ở trên).
+         - iPhone/Safari không có API khóa hướng: bật lớp .lc-rot để
+           XOAY khung game 90° bằng CSS (xem CSS #biggame-overlay.lc-rot)
+           mỗi khi máy đang ở hướng dọc; máy xoay ngang thật thì gỡ lớp
+           xoay ngay (không xoay kép). Hàm này chạy lại theo mọi sự kiện
+           đổi hướng/đổi kích thước/fullscreen trong lúc game mở. */
+      function gameIsPhone() {
+        try { return (navigator.maxTouchPoints > 0) && Math.min(screen.width, screen.height) < 600; }
+        catch (e) { return false; }
+      }
+      function applyGameRotation() {
+        var ov = $("#biggame-overlay"); if (!ov) return;
+        if (!bgCurrentKey || !ov.classList.contains("on")) { ov.classList.remove("lc-rot"); return; }
+        var portrait = window.innerHeight > window.innerWidth;
+        ov.classList.toggle("lc-rot", !!(gameIsPhone() && portrait));
+      }
+      /* Trường hợp lai: máy VÀO ĐƯỢC fullscreen nhưng khóa hướng ngang
+         bị từ chối (vd người dùng tắt tự xoay) — máy vẫn dọc mà lớp
+         xoay CSS đặt trên phần tử fullscreen không đáng tin cậy. Khi
+         đó THOÁT fullscreen và để đường xoay CSS thuần xử lý: lớp phủ
+         vẫn phủ kín app, game vẫn hiển thị ngang lấp đầy. Máy khóa
+         ngang thành công thì hướng thật đã ngang, không chạm vào. */
+      function settleGameRotation() {
+        applyGameRotation();
+        try {
+          if (bgCurrentKey && gameIsPhone() && document.fullscreenElement &&
+              window.innerHeight > window.innerWidth && document.exitFullscreen) {
+            var p = document.exitFullscreen();
+            if (p && p.catch) p.catch(function () {});
+            setTimeout(applyGameRotation, 200);
+          }
+        } catch (e) {}
+      }
+      window.addEventListener("resize", applyGameRotation);
+      window.addEventListener("orientationchange", applyGameRotation);
+      document.addEventListener("fullscreenchange", function () { setTimeout(applyGameRotation, 60); });
       function openBigGame(key) {
         var g = BIG_GAMES[key]; if (!g) return;
         var ov = $("#biggame-overlay"), fr = $("#biggame-frame");
@@ -4790,6 +4921,7 @@
         bgFrameLoaded = false;
         setBigGameLoadingState("loading");
         showBigGameLoading(true);
+        syncFsBtn();
         ov.classList.add("on");
         /* v93: nạp game bằng chính trang (xem loadBigGameIntoFrame) —
            không đặt src cho khung nữa, nên service worker trên máy
@@ -4797,10 +4929,18 @@
         loadBigGameIntoFrame(key);
         document.body.style.overflow = "hidden";
         enterGameFullscreen();
+        /* Ép ngang: thử ngay (đường CSS cho máy không có API khóa
+           hướng) rồi rà lại sau khi yêu cầu fullscreen kịp settle —
+           nếu fullscreen + khóa ngang API thành công, hướng thật đã
+           ngang và lớp xoay CSS tự tắt. */
+        applyGameRotation();
+        setTimeout(applyGameRotation, 400);
+        setTimeout(settleGameRotation, 1200);
       }
       function closeBigGame() {
         var ov = $("#biggame-overlay"), fr = $("#biggame-frame");
         ov.classList.remove("on");
+        ov.classList.remove("lc-rot");
         stopBigGameWatch();
         bgCurrentKey = null;
         setBigGameLoadingState("loading");
