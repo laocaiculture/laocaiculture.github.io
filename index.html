@@ -694,6 +694,14 @@
         transform:translateX(100vw) rotate(90deg);
         transform:translateX(100dvw) rotate(90deg);
       }
+      /* Chế độ xoay ngang ép trên điện thoại: thanh đầu thu gọn tối đa
+         (nút vẫn cao 44px để chạm) — khi máy cầm dọc, "chiều cao" của
+         lớp phủ xoay chỉ bằng bề ngang máy (360–430px) nên mỗi px của
+         thanh đều lấy mất một px chiều cao của khung game bên dưới. */
+      #biggame-overlay.lc-rot #biggame-bar{padding:4px 10px;gap:8px;}
+      #biggame-overlay.lc-rot #biggame-title{font-size:.95rem;}
+      #biggame-overlay.lc-rot #biggame-close,
+      #biggame-overlay.lc-rot #biggame-fs{padding:6px 12px;font-size:.9rem;}
       #biggame-bar{position:relative;z-index:3;}
       /* Màn hình chờ khi mở game lớn: trước đây khung game chỉ là một màu
          đen trống trong lúc tải mấy MB hình/3D, học sinh tưởng app bị treo.
@@ -2267,7 +2275,7 @@
             if (!res || !res.ok) return null;
             return caches.keys().then(function (names) {
               var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v104");
+              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v105");
               return caches.open(target).then(function (c) {
                 try { return c.put(abs, res); } catch (e) { return null; }
               });
@@ -4549,7 +4557,7 @@
           }).then(function (names) {
             if (!resRef || !names) return null;
             var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-            if (!vh.length) vh = ["vh-laocai-v104"];
+            if (!vh.length) vh = ["vh-laocai-v105"];
             var abs = new URL(u, window.location.href).href;
             return Promise.all(vh.map(function (n) {
               return caches.open(n).then(function (c) {
@@ -4597,7 +4605,7 @@
         if (!/^https?:\/\//i.test(absUrl)) return;
         caches.keys().then(function (names) {
           var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-          if (!vh.length) vh = ["vh-laocai-v104"];
+          if (!vh.length) vh = ["vh-laocai-v105"];
           vh.forEach(function (n) {
             caches.open(n).then(function (c) {
               try {

@@ -13,7 +13,7 @@
    còn phải chờ tải video/game mới vào được app.
    Chiến lược: cache-first cho mọi tài nguyên cùng nguồn; khi có bản mới,
    đổi số phiên bản CACHE_VERSION để làm mới cache. */
-var CACHE_VERSION = "vh-laocai-v104";
+var CACHE_VERSION = "vh-laocai-v105";
 /* Trang báo lỗi RIÊNG cho khung bản đồ địa hình khi cả cache lẫn mạng đều
    không lấy được file bản đồ (vd mở app offline mà bản đồ chưa kịp lưu).
    Các bản ≤ v40 dùng chung đường dự phòng của trang chính cho MỌI yêu cầu:
