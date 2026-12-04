@@ -990,7 +990,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     function applySelectPreviews(){
       document.querySelectorAll(".cls").forEach(b=>{
         const url=PREVIEWS[b.dataset.cls], th=b.querySelector(".thumb"), ic=b.querySelector(".ic");
-        if(url&&th){ th.style.backgroundImage="url("+url+")"; }
+        if(url&&th){ th.style.backgroundImage="url("+url+")"; th.style.display="block"; if(ic) ic.style.display="none"; }
         else { if(th) th.style.display="none"; if(ic) ic.style.display="block"; } // fallback: emoji icon if WebGL preview failed
       });
     }
