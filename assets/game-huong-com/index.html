@@ -133,6 +133,35 @@
       #menu-screen h1 {
         font-size: 1.5rem;
       }
+      /* v108 — khổ ngang cao 390px: ép thẻ menu gọn thêm một nấc để
+         nút "Vào Bản Làng Làm Cốm" nằm trọn trong khung ngay khi mở
+         màn bắt đầu, không còn ở dưới nếp gấp bắt học sinh cuộn thẻ
+         mới bấm trọn được (điểm nhỏ kiểm chứng v107). */
+      #menu-screen > div {
+        padding: 10px 14px;
+      }
+      #menu-screen h1 {
+        font-size: 1.35rem;
+      }
+      #menu-screen > div > p {
+        font-size: .78rem;
+        line-height: 1.4;
+        margin-top: 6px;
+      }
+      #menu-screen .grid {
+        margin-top: 10px;
+        gap: 6px;
+      }
+      #menu-screen .grid > div {
+        padding: 7px 9px;
+      }
+      #menu-screen > div > div:last-of-type {
+        margin-top: 12px;
+      }
+      #btn-start-play {
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
     }
   </style>
 <style>
@@ -147,6 +176,15 @@
       html { font-size: 18px; }
       #hud-layer > div:first-child { width: 15rem; }
       #mobile-action-btn { font-size: 14px; }
+      /* v107 — bảng 5 bước ở khổ ngang thấp: giới hạn chiều cao và
+         cuộn bên trong, dừng trên cụm nút di chuyển ở góc trái dưới
+         thay vì đè lên nó (khung chỉ cao ~330–430px mà bảng dài gần
+         hết chiều cao). Nút "Thu gọn" sẵn có vẫn dùng được. */
+      #hud-layer > div:first-child {
+        max-height: calc(100dvh - 176px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+      }
     }
   </style>
 </head>
@@ -725,13 +763,21 @@
       // =========================================================================
       // 4. KHỞI TẠO CẢNH 3D, ÁNH SÁNG & HỆ CAMERA 2 TẦNG
       // =========================================================================
+      /* Kích thước vẽ lấy theo KHUNG CHỨA canvas (phủ kín khung game),
+         không theo innerWidth/innerHeight: khi app cha xoay khung 90°
+         bằng CSS trên iPhone, inner* trong khung con có thể giữ tỉ lệ
+         dọc cũ làm cảnh 3D bị kéo méo. Đo clientWidth/clientHeight
+         của khung chứa thì luôn đúng tỉ lệ đang hiển thị. */
+      function hcStageW() { const c = document.getElementById('game-canvas-container'); return (c && c.clientWidth) || window.innerWidth; }
+      function hcStageH() { const c = document.getElementById('game-canvas-container'); return (c && c.clientHeight) || window.innerHeight; }
+
       function initScene() {
         const container = document.getElementById('game-canvas-container');
         scene = new THREE.Scene();
         scene.background = new THREE.Color(0x9bd2e8);
         scene.fog = new THREE.FogExp2(0x9bd2e8, 0.0085);
 
-        camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.08, 340);
+        camera = new THREE.PerspectiveCamera(65, hcStageW() / hcStageH(), 0.08, 340);
         camera.position.set(0, 0, 0);
         camera.rotation.set(0, 0, 0);
 
@@ -749,7 +795,7 @@
         scene.add(yawObject);
 
         renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setSize(hcStageW(), hcStageH());
         /* TỐI ƯU HIỆU NĂNG: điện thoại (cạnh ngắn màn hình < 600px) vẽ ở
            tỉ lệ điểm ảnh tối đa 1.5 thay vì 2 và bản đồ bóng đổ 1024 thay
            vì 2048 — GPU nhẹ đi rõ rệt, game mượt hơn; máy tính/TV giữ
@@ -791,12 +837,24 @@
         buildFirstPersonHeldItems();
 
         window.addEventListener('resize', onWindowResize);
+        /* Bắt cả những lần khung đổi kích thước mà sự kiện resize
+           không bắn vào khung con (app cha xoay khung bằng CSS):
+           ResizeObserver trên khung chứa + vòng rà 700ms. */
+        if (window.ResizeObserver) { try { new ResizeObserver(onWindowResize).observe(container); } catch (e) {} }
+        setInterval(onWindowResize, 700);
       }
 
       function onWindowResize() {
-        camera.aspect = window.innerWidth / window.innerHeight;
+        if (!camera || !renderer) return;
+        const w = hcStageW(), h = hcStageH();
+        if (!w || !h) return;
+        if (renderer.domElement.width && Math.abs(camera.aspect - w / h) < 0.001) {
+          const sz = renderer.getSize(new THREE.Vector2());
+          if (sz.x === w && sz.y === h) return;
+        }
+        camera.aspect = w / h;
         camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setSize(w, h);
       }
 
       // =========================================================================
@@ -2799,6 +2857,125 @@
           console.error('Lỗi khởi tạo Hương Cốm Bản Thái:', err);
         }
       });
+
+      /* ===== v109 — LƯU VÁN ĐANG CHƠI DỞ · nút LƯU VÁN thủ công =====
+         Trạng thái mẻ cốm đang làm dở (bước hiện tại + tiến độ từng
+         bước + số mẻ đã xong) gửi về app qua postMessage để app giữ
+         chung kho lưu với Hộ chiếu, đồng thời ghi một bản vào
+         localStorage của game làm lớp dự phòng. Mở lại game: thẻ menu
+         hiện "Chơi tiếp ván đã lưu / Chơi ván mới". Làm xong một mẻ
+         (finishOneBatch) thì xóa ván dở của mẻ đó. */
+      var VH_GAME = 'huongcom', VH_LSKEY = 'vhVanDo_huongcom';
+      var vhLoadedSave = null, vhLastSig = '', vhResumeBox = null;
+      function vhPost(d) { try { if (window.parent && window.parent !== window) window.parent.postMessage(d, '*'); } catch (e) {} }
+      function vhLocalWrite(s) { try { if (s) localStorage.setItem(VH_LSKEY, JSON.stringify(s)); else localStorage.removeItem(VH_LSKEY); } catch (e) {} }
+      function vhLocalRead() { try { var s = localStorage.getItem(VH_LSKEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+      function vhWrite(s) { s.t = Date.now(); vhLocalWrite(s); vhPost({ vhGameSave: 1, game: VH_GAME, save: s }); vhLoadedSave = s; }
+      function vhClear() { vhLocalWrite(null); vhPost({ vhGameSave: 1, game: VH_GAME, save: null }); vhLoadedSave = null; vhLastSig = ''; if (vhResumeBox) vhResumeBox.style.display = 'none'; }
+      function vhLoad(cb) {
+        var local = vhLocalRead();
+        if (!(window.parent && window.parent !== window)) { cb(local); return; }
+        var done = false;
+        function onMsg(e) {
+          var d = e.data; if (!d || d.vhGameSaveData !== 1 || d.game !== VH_GAME) return;
+          window.removeEventListener('message', onMsg); if (done) return; done = true;
+          var remote = d.save || null, best = remote;
+          if (local && (!remote || (local.t || 0) > (remote.t || 0))) best = local;
+          cb(best);
+        }
+        window.addEventListener('message', onMsg);
+        vhPost({ vhGameLoad: 1, game: VH_GAME });
+        setTimeout(function () { if (done) return; done = true; window.removeEventListener('message', onMsg); cb(local); }, 900);
+      }
+      function vhCapture() {
+        if (!isPlaying) return null;
+        if (ui.resultModal && !ui.resultModal.classList.contains('hidden')) return null;
+        var g = gameState;
+        var has = g.step > 0 || g.threshProgress > 0 || g.roastStarted || g.poundStarted || g.winnowStarted || g.wrapSubStep > 0 || g.heldItem !== 'none';
+        if (!has) return null;
+        return {
+          step: g.step, heldItem: g.heldItem, threshProgress: g.threshProgress,
+          roastStarted: g.roastStarted, roastProgress: g.roastProgress, roastTemp: g.roastTemp,
+          roastGoodTicks: g.roastGoodTicks, roastTotalTicks: g.roastTotalTicks,
+          poundStarted: g.poundStarted, poundProgress: g.poundProgress, poundHits: g.poundHits, poundPerfects: g.poundPerfects,
+          winnowStarted: g.winnowStarted, winnowProgress: g.winnowProgress,
+          wrapSubStep: g.wrapSubStep, completedBatches: g.completedBatches
+        };
+      }
+      function vhSig(s) { return s ? [s.step, Math.round(s.threshProgress), Math.round(s.roastProgress), Math.round(s.poundProgress), Math.round(s.winnowProgress), s.wrapSubStep, s.completedBatches, s.heldItem].join('|') : ''; }
+      function vhAutoSave() { var s = vhCapture(); if (!s) return; var g = vhSig(s); if (g === vhLastSig) return; vhLastSig = g; vhWrite(s); }
+      function vhApplySave(s) {
+        if (!s) return;
+        var g = gameState;
+        g.step = s.step || 0; g.heldItem = s.heldItem || 'none';
+        g.threshProgress = s.threshProgress || 0;
+        g.roastStarted = !!s.roastStarted; g.roastProgress = s.roastProgress || 0; g.roastTemp = s.roastTemp || 32;
+        g.roastGoodTicks = s.roastGoodTicks || 0; g.roastTotalTicks = s.roastTotalTicks || 0;
+        g.poundStarted = !!s.poundStarted; g.poundProgress = s.poundProgress || 0; g.poundHits = s.poundHits || 0; g.poundPerfects = s.poundPerfects || 0;
+        g.winnowStarted = !!s.winnowStarted; g.winnowProgress = s.winnowProgress || 0;
+        g.wrapSubStep = s.wrapSubStep || 0; g.completedBatches = s.completedBatches || 0;
+        if (ui.batchCount) ui.batchCount.textContent = String(g.completedBatches);
+        updateQuestUI();
+      }
+      function vhShowResume(s) {
+        var startBtn = document.getElementById('btn-start-play');
+        if (!startBtn) return;
+        if (!vhResumeBox) {
+          vhResumeBox = document.createElement('div');
+          vhResumeBox.id = 'vh-resume';
+          vhResumeBox.style.cssText = 'margin:14px auto 0;max-width:520px;background:rgba(6,40,24,.85);border:1.5px solid rgba(238,189,95,.65);border-radius:18px;padding:14px 16px;text-align:center;';
+          vhResumeBox.innerHTML = '<p id="vh-resume-txt" style="margin:0 0 10px;color:#ffe9b0;font-weight:700;font-size:.95rem;line-height:1.45;"></p>' +
+            '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
+            '<button type="button" id="vh-resume-btn" style="min-height:48px;padding:10px 20px;border:none;border-radius:14px;background:#e4572e;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;">▶ Chơi tiếp ván đã lưu</button>' +
+            '<button type="button" id="vh-new-btn" style="min-height:48px;padding:10px 20px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;border:1.5px solid rgba(255,255,255,.5);">↻ Chơi ván mới</button></div>';
+          var row = startBtn.parentNode;
+          row.parentNode.insertBefore(vhResumeBox, row);
+          vhResumeBox.querySelector('#vh-resume-btn').addEventListener('click', function () {
+            if (!vhLoadedSave) return;
+            vhApplySave(vhLoadedSave);
+            vhResumeBox.style.display = 'none';
+            /* Bấm thay nút bắt đầu thật để chạy đủ khởi tạo âm thanh. */
+            document.getElementById('btn-start-play').click();
+            showToast('▶ Đã khôi phục ván đã lưu — em đang làm dở bước ' + (gameState.step + 1) + '/5 của mẻ cốm.', 'lime');
+          });
+          vhResumeBox.querySelector('#vh-new-btn').addEventListener('click', function () {
+            vhClear();
+            document.getElementById('btn-start-play').click();
+          });
+        }
+        vhLoadedSave = s;
+        var stepNames = ['Tuốt lúa nếp non', 'Rang chảo gang', 'Giã cối chày gỗ', 'Sảy vỏ trấu', 'Gói cốm lá dong'];
+        vhResumeBox.querySelector('#vh-resume-txt').textContent = '💾 Em có một mẻ cốm đang làm dở: bước ' + ((s.step || 0) + 1) + '/5 (' + stepNames[s.step || 0] + ') · đã xong ' + (s.completedBatches || 0) + ' mẻ. Chơi tiếp đúng chỗ đã dừng, hay bắt đầu mẻ mới từ đầu?';
+        vhResumeBox.style.display = 'block';
+      }
+      (function vhInitSave() {
+        /* Nút LƯU VÁN ở cụm nút góc phải trên trong lúc chơi. */
+        var menuBtn = document.getElementById('btn-menu');
+        if (menuBtn && !document.getElementById('vh-save-btn')) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.id = 'vh-save-btn';
+          b.title = 'Lưu ván đang chơi để lần sau chơi tiếp';
+          b.className = 'glass-card hover:bg-emerald-900/80 rounded-2xl px-3 py-2.5 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer';
+          b.innerHTML = '<span>💾</span><span>Lưu ván</span>';
+          menuBtn.parentNode.insertBefore(b, menuBtn);
+          b.addEventListener('click', function () {
+            var s = vhCapture();
+            if (!s) { showToast('Chưa có tiến độ nào để lưu — hãy bắt đầu làm cốm trước nhé!', 'amber'); return; }
+            vhLastSig = vhSig(s); vhWrite(s);
+            showToast('💾 Đã lưu ván! Đang làm dở bước ' + (s.step + 1) + '/5 — lần sau mở game chọn "Chơi tiếp ván đã lưu" nhé.', 'lime');
+          });
+        }
+        /* Tự lưu ở mỗi mốc chuyển bước (updateQuestUI được gọi đúng các
+           mốc đó) + nhịp dự phòng khi đang chơi + khi ẩn/tắt game. */
+        var _uq = updateQuestUI;
+        updateQuestUI = function () { _uq(); vhAutoSave(); };
+        var _fb = finishOneBatch;
+        finishOneBatch = function () { _fb(); vhClear(); };
+        vhLoad(function (s) { if (s && typeof s.step === 'number') vhShowResume(s); });
+        setInterval(vhAutoSave, 5000);
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') vhAutoSave(); });
+        window.addEventListener('beforeunload', vhAutoSave);
+      })();
     })();
   </script>
   <script>
