@@ -135,6 +135,20 @@
       }
     }
   </style>
+<style>
+    /* v105 — ĐIỆN THOẠI NGANG: PHÓNG TO GIAO DIỆN. Toàn bộ chữ và bảng
+       HUD của game tính theo rem cho màn TV/máy tính; trên điện thoại
+       ngang (cao ~330–430px) chữ 12–14px đọc rất nhỏ. Lớp này chỉ áp
+       cho màn ngang thấp (điện thoại): nâng cỡ gốc rem lên 18px nên
+       mọi chữ, bảng nhiệm vụ và nút cảm ứng to lên đồng đều ~12%;
+       bảng 5 bước nới rộng theo để chữ không bị ép dòng. TV/máy tính
+       giữ nguyên. */
+    @media (orientation: landscape) and (max-height: 540px) {
+      html { font-size: 18px; }
+      #hud-layer > div:first-child { width: 15rem; }
+      #mobile-action-btn { font-size: 14px; }
+    }
+  </style>
 </head>
 <body class="text-emerald-50">
   <!-- Lớp 1: Khung chứa Canvas 3D toàn màn hình -->
