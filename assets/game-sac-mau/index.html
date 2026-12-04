@@ -653,6 +653,21 @@
       transform: translateY(0) scale(1);
     }
   </style>
+<style>
+    /* v105 — ĐIỆN THOẠI: PHÓNG TO GIAO DIỆN. Chữ trong game tính theo
+       rem cho màn TV/máy tính (nhiều nhãn chỉ 12–14px); trên điện thoại
+       đọc nhỏ và nút bấm chật. Hai lớp này nâng cỡ gốc rem trên điện
+       thoại — ngang thấp (khi chơi trong app) và dọc hẹp (khi mở trực
+       tiếp) — để mọi chữ, thẻ câu hỏi và nút đáp án to lên đồng đều.
+       Trang cuộn dọc nên chữ to lên không tràn khung; TV/máy tính giữ
+       nguyên. */
+    @media (orientation: landscape) and (max-height: 540px) {
+      html { font-size: 18px; }
+    }
+    @media (max-width: 480px) {
+      html { font-size: 17px; }
+    }
+  </style>
 </head>
 <body class="relative min-h-screen flex flex-col selection:bg-amber-400/30 selection:text-amber-100">
 
