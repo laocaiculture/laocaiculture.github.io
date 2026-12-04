@@ -3319,7 +3319,15 @@
       qText.textContent = q.question;
       feedbackBox.classList.add('hidden');
 
-      const options = shuffleArray([q.correctAnswer, ...q.distractors]);
+      /* v109 — khôi phục ván dở: dùng lại ĐÚNG thứ tự đáp án đã xáo của
+         lần chơi trước (module lưu ván đặt sẵn ở window.__vhFixedOptions),
+         không xáo lại; đồng thời ghi nhớ thứ tự hiện tại vào appState để
+         module lưu ván chụp lại khi học sinh bấm Lưu / tự lưu. */
+      const options = (window.__vhFixedOptions && window.__vhFixedOptions.length === 4)
+        ? window.__vhFixedOptions.slice()
+        : shuffleArray([q.correctAnswer, ...q.distractors]);
+      window.__vhFixedOptions = null;
+      appState.currentOptions = options.slice();
       const letters = ['A', 'B', 'C', 'D'];
       optionsGrid.innerHTML = '';
 
@@ -4034,6 +4042,150 @@
       setQuizBackground(null);
       updateQuizBgFilter();
     };
+  </script>
+  <script>
+    /* ===== v109 — LƯU VÁN ĐANG CHƠI DỞ · nút LƯU VÁN thủ công =====
+       Trạng thái ván (câu đang làm, điểm, đáp án đã chọn, thứ tự đáp án
+       đã xáo) được gửi về app qua postMessage để app giữ chung kho lưu
+       với Hộ chiếu, đồng thời ghi một bản vào localStorage của game làm
+       lớp dự phòng (mở game ngoài app vẫn khôi phục được). Mở lại game:
+       màn bắt đầu hiện "Chơi tiếp ván đã lưu / Chơi ván mới". Hoàn
+       thành 13 câu (màn Chiến Thắng thật) thì xóa ván dở. */
+    (function () {
+      'use strict';
+      var GAME = 'sacmau', LSKEY = 'vhVanDo_sacmau';
+      var loadedSave = null, lastSig = '', resumeBox = null;
+      function post(d) { try { if (window.parent && window.parent !== window) window.parent.postMessage(d, '*'); } catch (e) {} }
+      function localWrite(s) { try { if (s) localStorage.setItem(LSKEY, JSON.stringify(s)); else localStorage.removeItem(LSKEY); } catch (e) {} }
+      function localRead() { try { var s = localStorage.getItem(LSKEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+      function write(s) { s.t = Date.now(); localWrite(s); post({ vhGameSave: 1, game: GAME, save: s }); loadedSave = s; }
+      function clear() { localWrite(null); post({ vhGameSave: 1, game: GAME, save: null }); loadedSave = null; lastSig = ''; hideResume(); }
+      function load(cb) {
+        var local = localRead();
+        if (!(window.parent && window.parent !== window)) { cb(local); return; }
+        var done = false;
+        function onMsg(e) {
+          var d = e.data; if (!d || d.vhGameSaveData !== 1 || d.game !== GAME) return;
+          window.removeEventListener('message', onMsg); if (done) return; done = true;
+          var remote = d.save || null, best = remote;
+          if (local && (!remote || (local.t || 0) > (remote.t || 0))) best = local;
+          cb(best);
+        }
+        window.addEventListener('message', onMsg);
+        post({ vhGameLoad: 1, game: GAME });
+        setTimeout(function () { if (done) return; done = true; window.removeEventListener('message', onMsg); cb(local); }, 900);
+      }
+      function capture() {
+        if (typeof appState === 'undefined' || appState.screen !== 'quiz') return null;
+        /* Ván mới tinh (câu 1, chưa trả lời, chưa dùng gợi ý) thì không
+           lưu — tránh ván dở "rỗng" mọc lại sau khi đã chọn ván mới. */
+        if (appState.quizIndex === 0 && !appState.answered && appState.history.length === 0 && appState.score === 0 && !appState.usedHintOnCurrent) return null;
+        return {
+          quizIndex: appState.quizIndex, score: appState.score, correctCount: appState.correctCount,
+          streak: appState.streak, maxStreak: appState.maxStreak, hintsLeft: appState.hintsLeft,
+          usedHint: !!appState.usedHintOnCurrent, answered: !!appState.answered,
+          options: (appState.currentOptions || []).slice(),
+          history: appState.history.map(function (h) { return { q: QUIZ_QUESTIONS.indexOf(h.question), a: h.userAnswer, ok: !!h.isCorrect }; })
+        };
+      }
+      function sig(s) { return s ? [s.quizIndex, s.score, s.history.length, s.answered ? 1 : 0, s.hintsLeft, s.streak].join('|') : ''; }
+      function autoSave() { var s = capture(); if (!s) return; var g = sig(s); if (g === lastSig) return; lastSig = g; write(s); }
+      function paintAnswered(s) {
+        var last = s.history[s.history.length - 1];
+        appState.answered = true;
+        appState.usedHintOnCurrent = !!s.usedHint;
+        if (!last) { updateQuizBgFilter(); return; }
+        var q = QUIZ_QUESTIONS[s.quizIndex];
+        optionsGrid.querySelectorAll('button').forEach(function (btn) {
+          btn.disabled = true; btn.classList.remove('cursor-pointer');
+          var ans = btn.dataset.answer;
+          if (ans === q.correctAnswer) btn.classList.add('option-correct');
+          else if (ans === last.a) btn.classList.add('option-wrong');
+          else btn.classList.add('option-dimmed');
+        });
+        btnClarify.disabled = true; btnClarify.classList.remove('pulse-hint');
+        peekLabel.textContent = 'Giữ để ngắm ảnh rõ';
+        if (last.ok) {
+          feedbackTitle.innerHTML = '<span class="text-emerald-300">✓ Chính xác tuyệt vời!</span>';
+          feedbackPoints.textContent = '+' + (100 + Math.max(0, s.streak - 1) * 20) + ' điểm';
+          feedbackPoints.className = 'text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 shrink-0';
+        } else {
+          feedbackTitle.innerHTML = '<span class="text-rose-300">✕ Tiếc quá! Đáp án đúng: <span class="text-white underline decoration-amber-400">' + q.correctAnswer + '</span></span>';
+          feedbackPoints.textContent = '+0 điểm';
+          feedbackPoints.className = 'text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 shrink-0';
+        }
+        feedbackExplanation.textContent = q.explanation;
+        btnNextLabel.textContent = s.quizIndex === QUIZ_QUESTIONS.length - 1 ? '🏆 Mở Màn Hình Chiến Thắng!' : 'Câu tiếp theo';
+        feedbackBox.classList.remove('hidden');
+        updateQuizBgFilter();
+      }
+      function resume(s) {
+        if (!s) return;
+        loadedSave = s;
+        appState.quizIndex = s.quizIndex; appState.score = s.score; appState.correctCount = s.correctCount;
+        appState.streak = s.streak; appState.maxStreak = s.maxStreak; appState.hintsLeft = s.hintsLeft;
+        appState.history = (s.history || []).map(function (h) { return { question: QUIZ_QUESTIONS[h.q], userAnswer: h.a, isCorrect: h.ok }; }).filter(function (h) { return !!h.question; });
+        window.__vhFixedOptions = (s.options && s.options.length === 4) ? s.options.slice() : null;
+        hideResume();
+        switchScreen('quiz');
+        renderQuizQuestion();
+        if (s.answered) paintAnswered(s);
+        else { appState.usedHintOnCurrent = !!s.usedHint; updateQuizBgFilter(); }
+        lastSig = sig(capture());
+        showToast('▶ Đã khôi phục ván đã lưu — em đang ở câu ' + (s.quizIndex + 1) + '/13, ' + s.score + ' điểm.');
+      }
+      function hideResume() { if (resumeBox) resumeBox.style.display = 'none'; }
+      function showResume(s) {
+        var startBtn = document.getElementById('btn-start-game');
+        if (!startBtn) return;
+        if (!resumeBox) {
+          resumeBox = document.createElement('div');
+          resumeBox.id = 'vh-resume';
+          resumeBox.style.cssText = 'margin:0 auto 14px;max-width:560px;background:rgba(6,40,24,.82);border:1.5px solid rgba(238,189,95,.65);border-radius:18px;padding:14px 16px;text-align:center;';
+          resumeBox.innerHTML = '<p id="vh-resume-txt" style="margin:0 0 10px;color:#ffe9b0;font-weight:700;font-size:.95rem;line-height:1.45;"></p>' +
+            '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
+            '<button type="button" id="vh-resume-btn" style="min-height:48px;padding:10px 20px;border:none;border-radius:14px;background:#e4572e;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;">▶ Chơi tiếp ván đã lưu</button>' +
+            '<button type="button" id="vh-new-btn" style="min-height:48px;padding:10px 20px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;border:1.5px solid rgba(255,255,255,.5);">↻ Chơi ván mới</button></div>';
+          var row = startBtn.parentNode;
+          row.parentNode.insertBefore(resumeBox, row);
+          resumeBox.querySelector('#vh-resume-btn').addEventListener('click', function () { if (loadedSave) resume(loadedSave); });
+          resumeBox.querySelector('#vh-new-btn').addEventListener('click', function () { clear(); document.getElementById('btn-start-game').click(); });
+        }
+        loadedSave = s;
+        resumeBox.querySelector('#vh-resume-txt').textContent = '💾 Em có một ván đang chơi dở: đang ở câu ' + (s.quizIndex + 1) + '/13 · ' + s.score + ' điểm · đúng ' + s.correctCount + ' câu. Chơi tiếp đúng chỗ đã dừng, hay chơi ván mới từ đầu?';
+        resumeBox.style.display = 'block';
+      }
+      function init() {
+        /* Nút LƯU VÁN trong lúc chơi: đặt cạnh nút âm thanh ở thanh HUD. */
+        var soundBtn = document.getElementById('quiz-sound-btn');
+        if (soundBtn && !document.getElementById('vh-save-btn')) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.id = 'vh-save-btn'; b.title = 'Lưu ván đang chơi để lần sau chơi tiếp';
+          b.className = 'btn-utility px-3 py-2 rounded-xl text-amber-200 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer';
+          b.innerHTML = '<span>💾</span><span>Lưu ván</span>';
+          soundBtn.parentNode.insertBefore(b, soundBtn);
+          b.addEventListener('click', function () {
+            var s = capture(); if (!s) return;
+            lastSig = sig(s); write(s);
+            showToast('💾 Đã lưu ván! Đang ở câu ' + (s.quizIndex + 1) + '/13 · ' + s.score + ' điểm — lần sau mở game chọn "Chơi tiếp ván đã lưu" nhé.');
+          });
+        }
+        /* Bắt đầu ván mới bằng nút thường = bỏ ván dở cũ. */
+        var sb = document.getElementById('btn-start-game');
+        if (sb) sb.addEventListener('click', function () { if (loadedSave) clear(); });
+        /* Hoàn thành ván (màn Chiến Thắng thật) thì xóa ván dở. */
+        if (typeof openVictoryScreen === 'function') {
+          var _ov = openVictoryScreen;
+          openVictoryScreen = function (isPreview) { if (!isPreview) clear(); return _ov.apply(this, arguments); };
+        }
+        load(function (s) { if (s && typeof s.quizIndex === 'number' && s.quizIndex < QUIZ_QUESTIONS.length) showResume(s); });
+        setInterval(autoSave, 1500);
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') autoSave(); });
+        window.addEventListener('beforeunload', autoSave);
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
   </script>
   <script>
     /* Báo tiến độ về app chính khi game chạy trong app (khung nhúng):
