@@ -101,32 +101,9 @@
       .btn.gold{background:linear-gradient(180deg,#ffc95e,var(--gold) 55%,var(--gold-dark)); color:#4a2f00; box-shadow:0 6px 0 var(--gold-dark),0 14px 26px rgba(0,0,0,.35);}
       .btn.gold:active{box-shadow:0 2px 0 var(--gold-dark),0 8px 16px rgba(0,0,0,.35);}
       .start-actions{display:flex; gap:.8em; flex-wrap:wrap; justify-content:center; align-items:center;}
-      /* ---------- Thẻ mã QR ở góc màn hình bắt đầu: quét để mở game trên điện thoại ---------- */
-      .qr-card{
-        position:absolute; right:2.2%; bottom:4%; z-index:6;
-        background:#fff; border:3px solid var(--gold); border-radius:16px;
-        padding:9px 9px 7px; text-align:center; box-shadow:0 10px 26px rgba(0,0,0,.4);
-      }
-      .qr-card img{display:block; width:clamp(56px, min(10.5vw, 14.5vh), 116px); height:auto; border-radius:6px;}
-      .qr-card span{display:block; margin-top:5px; font-size:clamp(10px, 1.45vh, 13px); font-weight:800; color:#4a3418; line-height:1.3;}
-      /* Máy dọc: khung game là dải 16:9 ngắn ở giữa màn hình — thẻ QR rời khỏi khung,
-         nằm giữa dải letterbox bên dưới (fixed theo cửa sổ, như #rotate-tip) để
-         không che bất kỳ nút nào của màn bắt đầu */
-      @media (max-aspect-ratio: 1/1){
-        .qr-card{
-          position:fixed; left:50%; right:auto; bottom:auto; transform:translateX(-50%);
-          top:calc(50% + 28.125vw + 16px);
-          padding:7px 7px 5px; border-width:2px; border-radius:14px;
-        }
-        .qr-card img{width:62px;}
-        .qr-card span{font-size:10px; margin-top:4px;}
-      }
-      /* Điện thoại ngang màn thấp: QR co theo chiều cao để không choán khung */
-      @media (orientation: landscape) and (max-height: 540px){
-        .qr-card{padding:6px 6px 4px;}
-        .qr-card img{width:52px;}
-        .qr-card span{font-size:2.5vh; margin-top:3px;}
-      }
+      /* Thẻ mã QR ở màn hình bắt đầu đã GỠ HẲN khỏi game theo yêu cầu
+         của thầy (04/12): học sinh mở game ngay trên điện thoại qua app
+         nên thẻ đó thừa ở mọi khổ màn hình. */
       /* ---------- Character select ---------- */
       #screen-select{background:linear-gradient(180deg,#fdf3d3,#f6dfae 55%,#ecc987);}
       #screen-select h2, #screen-intro h2{
@@ -617,6 +594,10 @@
       }
       /* Màn hình dọc (điện thoại) */
       @media (max-aspect-ratio: 1/1){
+        /* Khung game bám SÁT PHÍA TRÊN cửa sổ (ngay dưới thanh đầu của
+           app) thay vì nằm giữa màn hình: bỏ dải tối lớn phía trên
+           khung; phần trống còn lại ở dưới dành cho gợi ý xoay ngang. */
+        body{align-items:flex-start;}
         .screen{justify-content:flex-start; overflow-y:auto; padding-top:12px; padding-bottom:12px;}
         #screen-start{justify-content:center; overflow:hidden; gap:5px; padding:6px 3%;}
         h1.game-title{font-size:8.2vw; margin:.05em 0 0;}
@@ -680,10 +661,6 @@
           <button id="btn-start" class="btn" type="button">▶ Bắt đầu hành trình</button>
           <button id="btn-lb-start" class="btn green" type="button">🏆 Bảng xếp hạng</button>
           <button id="btn-start-restart" class="btn gold" type="button">↻ Chơi lại từ đầu</button>
-        </div>
-        <div class="qr-card" aria-label="Mã QR mở game Lào Cai Kỳ Thú trên điện thoại">
-          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAAC9ElEQVR4nO2czW3jMBCF31sSyJEGUoBLkTrYkoKUlA6kUlxAAPJogMLbA0lZdk7ZGLZjjg6GaPCDSICenzcjU/j2Nf/5PgMYZJBBBhlkkEHPCbFeHhyTr8MxeXDEQiC1CeNdlmfQDSFIkjBIkqKTpiBpgpMUASk6YYhOm3nTg+/JoGtAaTUAWIghLsS8A8h9Lt+S9PdbnkE3g/zFmAgAELInwqfXPPp8nScZ9DugyxOB4eNFAJxYhloopCs8yaDfBZXoAcC8z8BMUopOHOGKhiUpX0K3W55Bt4ZmkuQOwHDw4Ft04pg8gJZwkCTvtTyDbp1rnC4gZNSUAgAQ8uUUyzWeGtpknxgiUPyH2t12ZrDsswcIJ8vQ7tYTASdNIeMUZZiNeH6onQO4aiOGuIaS0QmDcvlO0+o/7EQ8P9RMQYamcORpCCRf74pPucvyDLqHjdgq1pvwUtFtwwqLI54eao4AriUSAE51jW2uEdcpD74ng64BFQ9BAnBiqXgGqXiNmSTHcDQ9ogNoFRtyVSWrrwBQc43mU6ZgekQP0Oo1AKD4irUk3hLPU2xhJ+L5obPsU3lzQE7ZZ+uZMD2iB2itfS4E0g5Aeq0VrflvhmYCHA6EED7b5Affk0E/gdrPPtQ4on4Umco1CVNnxQ2zEb1AM19E8kWY90eW8HKIAMf0InK3WK7RAXTWZ1msRb2pIQSqomlxRCfQKj8BrfzdSqFYPcm0aZuxE9ELtMYMBxIzPTQlj9JFU0Vt66HqBypBwnDwYGmjC8eNZsmxiZl3Wp5BN4eqKHFW8eSYfPUkxYkk687vAdrUPlGtQO2UaAqVaZZdQms1Q9KRet9nVNdh/RGdQu2drqJH1A5s1zr2SWLeWRzRI6QJC/kWnfS+1sCLeUjWnd8D9PWdrviai2aJEEGkV2HeARg+WsHj0fdk0E+gdiKCgPoy30IgAAR81rzPIEIEANMjeoC+5hqhSdkTgG3HpazPsgeI9s9kBhlkkEEGGWTQf0L/AGlioL8ytyYZAAAAAElFTkSuQmCC" alt="Mã QR dẫn tới trang game Lào Cai Kỳ Thú" width="410" height="410" />
-          <span>📱 Quét mã QR để chơi<br />trên điện thoại</span>
         </div>
       </section>
 
