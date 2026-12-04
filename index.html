@@ -1381,6 +1381,30 @@
         body.day-live[data-day-buoi="Tối"] .fx-fireglow{animation:none;}
         #day-fx{transition:none;}
       }
+      /* ---------- Lưu tiến độ: thẻ "học tiếp" + bảng tiến độ ---------- */
+      .resume-card{background:var(--surface);border:1.5px solid var(--line);border-top:5px solid var(--vang);
+        border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin:26px 0 6px;}
+      .resume-card h2{margin:0 0 6px;font-size:1.35rem;color:var(--cham-deep);}
+      @media (prefers-color-scheme: dark){ .resume-card h2{color:var(--cham);} }
+      .resume-card .rs-sub{margin:0 0 8px;color:var(--ink-soft);font-size:1rem;line-height:1.5;}
+      .resume-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:13px 0;border-top:1px dashed var(--line);}
+      .resume-row:first-of-type{border-top:none;}
+      .resume-row .rs-txt{flex:1 1 260px;font-size:1.05rem;line-height:1.5;}
+      .resume-row .rs-txt b{color:var(--cham-deep);}
+      @media (prefers-color-scheme: dark){ .resume-row .rs-txt b{color:var(--cham);} }
+      .resume-row .rs-btns{display:flex;gap:10px;flex-wrap:wrap;}
+      .resume-row .btn,.resume-row .btn.ghost{min-height:48px;padding:9px 20px;font-size:.98rem;}
+      .prog-summary{background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--radius);
+        padding:18px 22px;margin:0 0 22px;}
+      .prog-summary h3{margin:0 0 10px;font-size:1.15rem;color:var(--cham-deep);}
+      @media (prefers-color-scheme: dark){ .prog-summary h3{color:var(--cham);} }
+      .prog-summary p{margin:5px 0;font-size:1.02rem;line-height:1.55;}
+      .prog-summary .pbar{display:inline-block;vertical-align:middle;width:150px;height:10px;border-radius:6px;
+        background:var(--line);overflow:hidden;margin:0 8px;}
+      .prog-summary .pbar i{display:block;height:100%;background:var(--xanh);border-radius:6px;}
+      .reset-zone{margin:26px 0 6px;text-align:center;}
+      .reset-zone .btn{min-height:50px;}
+      .reset-zone p{color:var(--ink-soft);font-size:.95rem;margin:8px 0 0;}
     </style>
   </head>
   <body>
@@ -1432,7 +1456,7 @@
             <button class="btn secondary" data-go="bando">Xem bản đồ tỉnh</button>
           </div>
         </div>
-
+        <div id="home-resume"></div>
       </section>
 
       <!-- ============ HỌC ============ -->
@@ -1799,6 +1823,7 @@
       <!-- ============ HỘ CHIẾU VĂN HÓA ============ -->
       <section class="view" id="view-hochieu">
         <h2 class="section-title">Hộ chiếu văn hóa</h2>
+        <div id="passport-progress"></div>
         <div id="passport-banner"></div>
         <div id="passport-stars"></div>
         <div class="passport-grid" id="passport-grid"></div>
@@ -2275,7 +2300,7 @@
             if (!res || !res.ok) return null;
             return caches.keys().then(function (names) {
               var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v105");
+              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v106");
               return caches.open(target).then(function (c) {
                 try { return c.put(abs, res); } catch (e) { return null; }
               });
@@ -2577,12 +2602,25 @@
 
       /* ---------- Tiến độ học tập + Hộ chiếu (lưu trên thiết bị) ---------- */
       var LS_KEY = "vhLaoCaiMoi_hoChieu_v1";
-      var store = { read: {}, best: {}, stamps: [], stars: {}, gameBest: {} };
+      var store = {
+        read: {}, best: {}, stamps: [], stars: {}, gameBest: {},
+        /* Lưu khi đang học (v106): vị trí đang xem dở, phiên ôn luyện đang
+           làm dở, ngân hàng câu đã trả lời sai, thống kê ôn luyện, phiên
+           mini-game đang chơi dở và tiến độ 4 game lớn (game báo về qua
+           postMessage). Tất cả nằm chung một khóa localStorage với hộ
+           chiếu nên máy cũ nâng cấp lên không mất dữ liệu đã lưu. */
+        pos: null, quizRun: null, cauSai: [], quizStats: { bai: 0, cau: 0, dung: 0 },
+        miniRun: null, big: {}
+      };
       try {
         var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
         if (saved && typeof saved === "object") {
           store.read = saved.read || {}; store.best = saved.best || {}; store.stamps = saved.stamps || [];
           store.stars = saved.stars || {}; store.gameBest = saved.gameBest || {};
+          store.pos = saved.pos || null; store.quizRun = saved.quizRun || null;
+          store.cauSai = saved.cauSai || []; store.miniRun = saved.miniRun || null;
+          store.big = saved.big || {};
+          if (saved.quizStats) store.quizStats = saved.quizStats;
         }
       } catch (e) {}
       function saveStore() { try { localStorage.setItem(LS_KEY, JSON.stringify(store)); } catch (e) {} }
@@ -2644,6 +2682,82 @@
         return false;
       }
 
+      /* ---------- Lưu vị trí đang học: mở lại app là quay về đúng chỗ dở ----------
+         curView/curMapTab do showView/setMapTab cập nhật; mỗi lần chuyển
+         mục, mở hồ sơ hay đổi mạch đều ghi lại vị trí vào store.pos. */
+      var curView = "home", curMapTab = "xa";
+      function luuViTri() {
+        /* Trang chủ KHÔNG ghi đè vị trí: pos luôn giữ chỗ học dở gần nhất
+           (hồ sơ/mục đang xem) để thẻ "Học tiếp chỗ đang dở" và nút Học tiếp
+           còn quay về đúng chỗ kể cả sau khi ghé trang chủ hoặc tải lại
+           trang tại trang chủ. Trước đây ghi vô điều kiện nên vào trang chủ
+           là pos thành {view:"home"} và vị trí học dở bị mất. */
+        if (curView === "home") return;
+        var p = { view: curView, ts: Date.now() };
+        if (curView === "hoso" && curEthnic) { p.dt = curEthnic.id; p.mach = curMach; }
+        if (curView === "bando") p.mapTab = curMapTab;
+        store.pos = p; saveStore();
+      }
+      function restoreSavedPos() {
+        var p = store.pos;
+        if (!p || !p.view || p.view === "home") return;
+        if (p.view === "hoso") {
+          var dt = p.dt ? timDanToc(p.dt) : null;
+          if (dt) {
+            curEthnic = dt;
+            curMach = THU_TU_MACH.indexOf(p.mach) >= 0 ? p.mach : "trangPhuc";
+            renderProfile();
+            showView("hoso");
+          } else showView("hoc");
+          return;
+        }
+        if (!$("#view-" + p.view)) return;
+        showView(p.view);
+        if (p.view === "bando" && p.mapTab) setMapTab(p.mapTab);
+      }
+      /* Thẻ "Học tiếp chỗ đang dở" ở trang chủ: gom mọi thứ đang dở dang
+         (hồ sơ đang đọc, bài ôn luyện chưa xong, mini-game chưa xong,
+         câu sai chờ ôn) thành các hàng có nút bấm quay lại đúng chỗ. */
+      function renderHomeResume() {
+        var box = $("#home-resume"); if (!box) return;
+        var rows = "";
+        var p = store.pos;
+        if (p && p.view === "hoso" && p.dt) {
+          var dt = timDanToc(p.dt);
+          if (dt) rows += '<div class="resume-row"><div class="rs-txt">Đang học dở hồ sơ <b>' + esc(dt.ten) + "</b> — mục " +
+            esc(NHAN_MACH[p.mach] || "") + " · đã đọc " + soMachDaDoc(dt.id) + "/" + THU_TU_MACH.length + ' mạch</div>' +
+            '<div class="rs-btns"><button class="btn" data-resume-pos>Học tiếp</button></div></div>';
+        }
+        if (store.quizRun) {
+          var qr = store.quizRun;
+          rows += '<div class="resume-row"><div class="rs-txt">Bài ôn luyện đang làm dở: <b>' + esc(qr.title) + "</b> — câu " +
+            Math.min(qr.idx + 1, qr.items.length) + "/" + qr.items.length + " · đang đúng " + qr.score + ' câu</div>' +
+            '<div class="rs-btns"><button class="btn" data-resume-quiz>Làm tiếp bài</button>' +
+            '<button class="btn ghost" data-drop-quiz>Bỏ bài này</button></div></div>';
+        }
+        if (store.miniRun) {
+          rows += '<div class="resume-row"><div class="rs-txt">Mini-game đang chơi dở: <b>' + esc(GAME_NAMES[store.miniRun.key] || "") + "</b> — " +
+            esc(miniRunText(store.miniRun)) + '</div>' +
+            '<div class="rs-btns"><button class="btn" data-resume-mini>Chơi tiếp</button>' +
+            '<button class="btn ghost" data-drop-mini>Bỏ ván này</button></div></div>';
+        }
+        if (store.cauSai && store.cauSai.length) {
+          rows += '<div class="resume-row"><div class="rs-txt">Có <b>' + store.cauSai.length + ' câu</b> em từng trả lời sai đang chờ ôn lại cho nhớ lâu</div>' +
+            '<div class="rs-btns"><button class="btn" data-start-quiz="__causai">Ôn lại câu sai</button></div></div>';
+        }
+        box.innerHTML = rows
+          ? '<div class="resume-card"><h2>Học tiếp chỗ đang dở</h2>' +
+            '<p class="rs-sub">Tiến độ được lưu ngay trên máy này — tắt app rồi mở lại vẫn học tiếp được, không cần mạng.</p>' + rows + "</div>"
+          : "";
+      }
+      function miniRunText(mr) {
+        if (!mr) return "";
+        if (mr.key === "doanTrangPhuc") return "câu " + Math.min(mr.idx + 1, mr.qs.length) + "/" + mr.qs.length + " · đang đúng " + mr.score + " câu";
+        if (mr.key === "noiLeHoi") return "đã nối " + mr.done + "/" + mr.pairs.length + " cặp lễ hội – dân tộc";
+        if (mr.key === "sapXepCom") return "đang sắp xếp " + mr.steps.length + " bước làm cốm" + (mr.checks ? " · đã kiểm tra " + mr.checks + " lần" : "");
+        return "";
+      }
+
       /* ---------- Điều hướng ---------- */
       var NAV_OF = { home: "home", hoc: "hoc", hoso: "hoc", motnha: "bando", bando: "bando", sosanh: "sosanh", onluyen: "onluyen", trochoi: "trochoi", gialang: "gialang", songngu: "songngu", motngay: "motngay", hochieu: "hochieu", trungbay: "trungbay", thayco: "home" };
       /* Tab trong mục Bản đồ: "xa" = Các xã, phường tỉnh Lào Cai — tab chung
@@ -2653,6 +2767,8 @@
       function setMapTab(which) {
         var p3 = $("#mappanel-3d"), px = $("#mappanel-xa"), pn = $("#mappanel-nha"), pd = $("#mappanel-dantoc");
         if (which !== "nha" && which !== "dantoc") which = "xa";
+        curMapTab = which;
+        if (curView === "bando") luuViTri();
         var xa = which === "xa", nha = which === "nha", dt = which === "dantoc";
         if (p3) p3.hidden = !xa;
         if (px) px.hidden = !xa;
@@ -2753,6 +2869,9 @@
         if (name === "trungbay") renderGallery();
         if (name === "hoc" || name === "home") renderCards();
         if (name === "bando") setMapTab(wantNha ? "nha" : "xa");
+        if (name === "home") renderHomeResume();
+        curView = name;
+        luuViTri();
       }
       document.addEventListener("click", function (ev) {
         var lb = ev.target.closest("[data-langbtn]");
@@ -2770,7 +2889,17 @@
         var op = ev.target.closest("[data-open-profile]");
         if (op) { openProfile(op.getAttribute("data-open-profile")); return; }
         var sq = ev.target.closest("[data-start-quiz]");
-        if (sq) { showView("onluyen"); startQuiz(sq.getAttribute("data-start-quiz")); }
+        if (sq) { showView("onluyen"); startQuiz(sq.getAttribute("data-start-quiz")); return; }
+        var rp = ev.target.closest("[data-resume-pos]");
+        if (rp) { restoreSavedPos(); return; }
+        var rq = ev.target.closest("[data-resume-quiz]");
+        if (rq) { showView("onluyen"); resumeQuiz(); return; }
+        var dq = ev.target.closest("[data-drop-quiz]");
+        if (dq) { boQuizRun(); return; }
+        var rm = ev.target.closest("[data-resume-mini]");
+        if (rm) { showView("trochoi"); resumeMiniGame(); return; }
+        var dmn = ev.target.closest("[data-drop-mini]");
+        if (dmn) { boMiniRun(); return; }
       });
 
       /* ---------- So sánh: nghe sự kiện đổi lựa chọn bằng ủy quyền ----------
@@ -2885,7 +3014,7 @@
           '<button class="btn ghost" data-go="hochieu">Xem Hộ chiếu văn hóa</button>' +
           "</div>";
         $$("#mach-tabs .tab").forEach(function (b) {
-          b.addEventListener("click", function () { curMach = b.getAttribute("data-mach"); danhDauDaDoc(curMach); });
+          b.addEventListener("click", function () { curMach = b.getAttribute("data-mach"); danhDauDaDoc(curMach); luuViTri(); });
         });
         wireVideos();
         if (curMach === "danCa") probeAudio(dt);
@@ -3974,6 +4103,28 @@
       /* ---------- Ôn luyện ---------- */
       var quiz = null;
       function renderQuizPick() {
+        var head = "";
+        if (store.quizRun) {
+          var qr = store.quizRun;
+          head += '<div class="resume-card" style="grid-column:1/-1;margin:0;"><h2>Bài đang làm dở</h2>' +
+            '<div class="resume-row"><div class="rs-txt"><b>' + esc(qr.title) + "</b> — đã làm " + qr.idx + "/" + qr.items.length +
+            " câu · đang đúng " + qr.score + ' câu. Đóng app rồi mở lại vẫn làm tiếp được.</div>' +
+            '<div class="rs-btns"><button class="btn" data-resume-quiz>Làm tiếp bài</button>' +
+            '<button class="btn ghost" data-drop-quiz>Bỏ bài này</button></div></div></div>';
+        }
+        var qs = store.quizStats || { bai: 0, cau: 0, dung: 0 };
+        if (qs.bai > 0) {
+          head += '<div class="prog-summary" style="grid-column:1/-1;margin:0;"><h3>Tiến độ ôn luyện của em</h3>' +
+            "<p>Đã hoàn thành <b>" + qs.bai + " bài</b> · đã trả lời <b>" + qs.cau + " câu</b> · đúng <b>" + qs.dung + " câu</b> (" +
+            Math.round(qs.dung / Math.max(1, qs.cau) * 100) + "%)" +
+            (store.cauSai.length ? " · còn <b>" + store.cauSai.length + " câu sai</b> chờ ôn lại" : "") + "</p></div>";
+        }
+        if (store.cauSai.length) {
+          head += '<button class="quiz-card" data-start-quiz="__causai">' +
+            "<h3>Ôn lại câu đã sai</h3><p>" + store.cauSai.length + " câu em từng trả lời sai — ôn lại cho nhớ lâu</p>" +
+            "<p>Trả lời đúng trong bài ôn này thì câu đó ra khỏi danh sách</p>" +
+            '<span class="go" style="font-weight:700;color:var(--do);">Bắt đầu →</span></button>';
+        }
         var cards = DU_LIEU_DAN_TOC.map(function (dt) {
           var best = store.best[dt.id];
           var got = store.stamps.indexOf(dt.id) >= 0;
@@ -3989,7 +4140,7 @@
           "<h3>Đề tổng hợp</h3><p>" + tong + " câu hỏi của tất cả các dân tộc, trộn ngẫu nhiên</p>" +
           "<p>Thử thách toàn diện kiến thức về tỉnh Lào Cai</p>" +
           '<span style="font-weight:700;color:var(--do);">Bắt đầu →</span></button>';
-        $("#quiz-pick").innerHTML = cards;
+        $("#quiz-pick").innerHTML = head + cards;
       }
       function shuffle(a) {
         for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
@@ -4016,20 +4167,76 @@
         var list = [], title = "";
         if (mode === "__tonghop") {
           DU_LIEU_DAN_TOC.forEach(function (dt) {
-            dt.quiz.forEach(function (q) { list.push({ q: q, nguon: dt.ten }); });
+            dt.quiz.forEach(function (q, qi) { list.push({ q: q, nguon: dt.ten, d: dt.id, qi: qi }); });
           });
           shuffle(list); title = "Đề tổng hợp";
+        } else if (mode === "__causai") {
+          /* Bài ôn lại CHỈ gồm các câu học sinh từng trả lời sai (ngân hàng
+             store.cauSai); trả lời đúng ở bài này thì câu ra khỏi ngân hàng. */
+          (store.cauSai || []).forEach(function (ref) {
+            var dt = timDanToc(ref.d);
+            if (dt && dt.quiz[ref.qi]) list.push({ q: dt.quiz[ref.qi], nguon: dt.ten, d: dt.id, qi: ref.qi });
+          });
+          shuffle(list); title = "Ôn lại câu đã sai";
         } else {
           var dt = timDanToc(mode); if (!dt) return;
-          list = dt.quiz.map(function (q) { return { q: q, nguon: dt.ten }; });
+          list = dt.quiz.map(function (q, qi) { return { q: q, nguon: dt.ten, d: dt.id, qi: qi }; });
           title = dt.ten;
         }
         if (!list.length) return;
         chuanBiDapAnXaoTron(list);
-        quiz = { mode: mode, title: title, list: list, idx: 0, score: 0, answered: false };
+        quiz = { mode: mode, title: title, list: list, idx: 0, score: 0, answered: false, answers: [] };
+        $("#quiz-home").style.display = "none";
+        $("#quiz-run").style.display = "block";
+        saveQuizRun();
+        renderQuestion();
+      }
+      /* Lưu phiên ôn luyện đang dở: thứ tự câu (theo dân tộc + số thứ tự
+         câu trong dữ liệu), bản đáp án đã xáo của từng câu, câu đang làm,
+         điểm và đáp án đã chọn — đủ để mở lại app làm tiếp đúng câu dở. */
+      function saveQuizRun() {
+        if (!quiz) return;
+        store.quizRun = {
+          mode: quiz.mode, title: quiz.title, idx: quiz.idx, score: quiz.score,
+          items: quiz.list.map(function (it) { return { d: it.d, qi: it.qi, view: it.view || null }; }),
+          answers: quiz.answers || []
+        };
+        saveStore();
+      }
+      function resumeQuiz() {
+        var run = store.quizRun;
+        if (!run || !run.items || !run.items.length) { renderQuizPick(); return; }
+        var list = [];
+        run.items.forEach(function (it) {
+          var dt = timDanToc(it.d);
+          if (dt && dt.quiz[it.qi]) list.push({ q: dt.quiz[it.qi], nguon: dt.ten, d: it.d, qi: it.qi, view: it.view || undefined });
+        });
+        if (!list.length) { store.quizRun = null; saveStore(); renderQuizPick(); return; }
+        quiz = {
+          mode: run.mode, title: run.title, list: list,
+          idx: Math.min(run.idx || 0, list.length - 1), score: run.score || 0,
+          answered: false, answers: run.answers || []
+        };
         $("#quiz-home").style.display = "none";
         $("#quiz-run").style.display = "block";
         renderQuestion();
+      }
+      function boQuizRun() {
+        store.quizRun = null; saveStore();
+        quiz = null;
+        var r = $("#quiz-run"), h = $("#quiz-home");
+        if (r) r.style.display = "none";
+        if (h) h.style.display = "block";
+        renderQuizPick();
+        renderHomeResume();
+      }
+      function themCauSai(d, qi) {
+        if (d == null || qi == null) return;
+        var co = store.cauSai.some(function (r) { return r.d === d && r.qi === qi; });
+        if (!co) store.cauSai.push({ d: d, qi: qi });
+      }
+      function xoaCauSai(d, qi) {
+        store.cauSai = store.cauSai.filter(function (r) { return !(r.d === d && r.qi === qi); });
       }
       function renderQuestion() {
         var item = quiz.list[quiz.idx], q = item.view || item.q;
@@ -4048,14 +4255,32 @@
         $$("#quiz-run .ans").forEach(function (b) {
           b.addEventListener("click", function () { answerQuiz(parseInt(b.getAttribute("data-ans"), 10)); });
         });
+        /* Khôi phục phiên dở: câu hiện tại đã trả lời ở lần mở trước thì
+           hiện lại đúng trạng thái đã chọn + giải thích + nút đi tiếp. */
+        var daLam = quiz.answers && quiz.answers[quiz.idx];
+        if (daLam) paintAnswered(daLam.pick);
       }
       function answerQuiz(i) {
         if (!quiz || quiz.answered) return;
-        quiz.answered = true;
         var qItem = quiz.list[quiz.idx];
         var q = qItem.view || qItem.q;
         var dung = i === q.dapAnDung;
         if (dung) quiz.score++;
+        if (!quiz.answers) quiz.answers = [];
+        quiz.answers[quiz.idx] = { pick: i, dung: dung };
+        /* Sai thì ghi vào ngân hàng câu sai để ôn lại sau; đang ôn bài
+           câu sai mà trả lời đúng thì câu đó ra khỏi ngân hàng. */
+        if (!dung) themCauSai(qItem.d, qItem.qi);
+        else if (quiz.mode === "__causai") xoaCauSai(qItem.d, qItem.qi);
+        saveQuizRun();
+        paintAnswered(i);
+      }
+      function paintAnswered(i) {
+        if (!quiz) return;
+        quiz.answered = true;
+        var qItem = quiz.list[quiz.idx];
+        var q = qItem.view || qItem.q;
+        var dung = i === q.dapAnDung;
         $$("#quiz-run .ans").forEach(function (b, bi) {
           b.disabled = true;
           if (bi === q.dapAnDung) b.classList.add("right");
@@ -4068,19 +4293,24 @@
           '<div style="margin-top:16px;text-align:right;"><button class="btn" id="quiz-next">' +
           (last ? "Xem kết quả" : "Câu tiếp theo →") + "</button></div>";
         $("#quiz-next").addEventListener("click", function () {
-          if (last) finishQuiz(); else { quiz.idx++; renderQuestion(); }
+          if (last) finishQuiz(); else { quiz.idx++; saveQuizRun(); renderQuestion(); }
         });
       }
       function finishQuiz() {
         var pct = Math.round(quiz.score / quiz.list.length * 100);
         var moiNhanDau = false;
-        if (quiz.mode !== "__tonghop") {
+        /* Bài đã xong: cộng vào thống kê ôn luyện và xóa phiên dở dang. */
+        store.quizStats.bai++;
+        store.quizStats.cau += quiz.list.length;
+        store.quizStats.dung += quiz.score;
+        store.quizRun = null;
+        if (quiz.mode !== "__tonghop" && quiz.mode !== "__causai") {
           if (store.best[quiz.mode] == null || pct > store.best[quiz.mode]) store.best[quiz.mode] = pct;
           saveStore();
           moiNhanDau = kiemTraConDau(quiz.mode);
-        }
+        } else saveStore();
         var nhanXet = pct >= 90 ? "Xuất sắc! Em đã nắm rất chắc văn hóa của " + quiz.title + "."
-          : pct >= 60 ? "Tốt lắm! Em đã đạt mức cần thiết" + (quiz.mode !== "__tonghop" ? " cho con dấu của dân tộc này." : ".")
+          : pct >= 60 ? "Tốt lắm! Em đã đạt mức cần thiết" + (quiz.mode !== "__tonghop" && quiz.mode !== "__causai" ? " cho con dấu của dân tộc này." : ".")
           : "Đừng nản nhé! Hãy quay lại đọc kỹ hồ sơ rồi làm lại bài, em sẽ tiến bộ ngay.";
         $("#quiz-run").innerHTML =
           '<div class="quiz-box"><div class="quiz-result">' +
@@ -4090,6 +4320,7 @@
           '<div class="cta-row">' +
           '<button class="btn" id="quiz-retry">Làm lại bài này</button>' +
           '<button class="btn ghost" id="quiz-back">Chọn bài khác</button>' +
+          (store.cauSai.length ? '<button class="btn secondary" data-start-quiz="__causai">Ôn lại ' + store.cauSai.length + ' câu đã sai</button>' : "") +
           (moiNhanDau ? '<button class="btn secondary" data-go="hochieu">Xem Hộ chiếu</button>' : "") +
           "</div></div></div>";
         var mode = quiz.mode;
@@ -4352,6 +4583,44 @@
 
       /* ---------- Hộ chiếu văn hóa ---------- */
       function renderPassport() {
+        /* Bảng tiến độ tổng hợp: gom mọi thứ đã lưu trên máy (mạch đã đọc,
+           ôn luyện, câu sai, game) để học sinh và thầy cô nhìn một chỗ. */
+        var ppEl = $("#passport-progress");
+        if (ppEl) {
+          var tongMach = DU_LIEU_DAN_TOC.length * THU_TU_MACH.length;
+          var daDoc = DU_LIEU_DAN_TOC.reduce(function (s, d) { return s + soMachDaDoc(d.id); }, 0);
+          var qs = store.quizStats || { bai: 0, cau: 0, dung: 0 };
+          var bigLines = Object.keys(BIG_GAMES).map(function (k) {
+            var b = store.big[k];
+            if (!b || !b.plays) return "";
+            return "<p><b>" + esc(BIG_GAMES[k].title) + "</b> — đã chơi " + b.plays + " lần" +
+              (b.best != null ? " · điểm cao nhất " + b.best : "") +
+              (b.note ? " · " + esc(b.note) : "") + (b.done ? " · ★ đã hoàn thành" : "") + "</p>";
+          }).join("");
+          ppEl.innerHTML = '<div class="prog-summary"><h3>Tiến độ của em trên máy này</h3>' +
+            '<p>Kiến thức: đã đọc <b>' + daDoc + "/" + tongMach + '</b> mạch<span class="pbar"><i style="width:' +
+            Math.round(daDoc / Math.max(1, tongMach) * 100) + '%"></i></span>· Con dấu: <b>' + store.stamps.length + "/" + DU_LIEU_DAN_TOC.length + "</b></p>" +
+            (qs.bai ? "<p>Ôn luyện: đã hoàn thành <b>" + qs.bai + " bài</b> · " + qs.cau + " câu · đúng " + qs.dung + " câu (" +
+              Math.round(qs.dung / Math.max(1, qs.cau) * 100) + "%)" +
+              (store.cauSai.length ? " · còn <b>" + store.cauSai.length + " câu sai</b> chờ ôn lại" : "") + "</p>" : "") +
+            bigLines +
+            '<div class="reset-zone" id="pp-reset-zone">' +
+            '<button class="btn ghost" id="pp-reset" type="button">Làm mới từ đầu — xóa tiến độ đã lưu trên máy này</button>' +
+            "<p>Dùng khi lớp khác dùng chung một máy: xóa vị trí đang học, điểm ôn luyện, con dấu, sao và tiến độ game đã lưu.</p></div></div>";
+          var rzBtn = $("#pp-reset");
+          if (rzBtn) rzBtn.addEventListener("click", function () {
+            var zone = $("#pp-reset-zone"); if (!zone) return;
+            zone.innerHTML = '<p style="font-weight:700;font-size:1.05rem;">Xóa toàn bộ tiến độ đã lưu trên máy này?</p>' +
+              '<div class="cta-row" style="justify-content:center;">' +
+              '<button class="btn" id="pp-reset-yes" type="button">Xóa hết, làm lại từ đầu</button>' +
+              '<button class="btn ghost" id="pp-reset-no" type="button">Thôi, giữ lại</button></div>';
+            $("#pp-reset-yes").addEventListener("click", function () {
+              try { localStorage.removeItem(LS_KEY); } catch (e) {}
+              window.location.reload();
+            });
+            $("#pp-reset-no").addEventListener("click", renderPassport);
+          });
+        }
         var dayStars = (typeof DU_LIEU_MOT_NGAY !== "undefined" ? DU_LIEU_MOT_NGAY : []).map(function (d) {
           var got = !!store.stars["ngay-" + d.id];
           return '<div class="star-card' + (got ? " got" : "") + '"><span class="star-ico">' + (got ? "★" : "☆") + "</span>" +
@@ -4394,6 +4663,36 @@
         var r = $("#game-run"); if (r) r.style.display = "none";
         var h = $("#games-home"); if (h) h.style.display = "block";
         renderGamesHome();
+      }
+      /* Lưu phiên mini-game đang chơi dở (cả 3 mini-game đều có trạng thái
+         dạng dữ liệu thuần nên ghi thẳng vào store.miniRun). Thoát ra trang
+         Trò chơi hay tắt app giữa ván đều không mất ván đang chơi. */
+      function saveMiniRun() {
+        if (!game) return;
+        var g = game, mr = null;
+        if (g.key === "doanTrangPhuc") mr = { key: g.key, qs: g.qs, idx: g.idx, score: g.score, pool: g.pool, answers: g.answers || [] };
+        else if (g.key === "noiLeHoi") mr = { key: g.key, pairs: g.pairs, fes: g.fes, dts: g.dts, sel: g.sel, matched: g.matched, sai: g.sai, firstTry: g.firstTry, done: g.done };
+        else if (g.key === "sapXepCom") mr = { key: g.key, steps: g.steps, order: g.order, checks: g.checks };
+        if (mr) { store.miniRun = mr; saveStore(); }
+      }
+      function resumeMiniGame() {
+        var mr = store.miniRun;
+        if (!mr) { backToGamesHome(); return; }
+        if (mr.key === "doanTrangPhuc") {
+          game = { key: mr.key, qs: mr.qs, idx: mr.idx, score: mr.score, pool: mr.pool, answered: false, answers: mr.answers || [] };
+          openGameRun(); renderCostumeQ();
+        } else if (mr.key === "noiLeHoi") {
+          game = { key: mr.key, pairs: mr.pairs, fes: mr.fes, dts: mr.dts, sel: mr.sel, matched: mr.matched, sai: mr.sai, firstTry: mr.firstTry, done: mr.done };
+          openGameRun(); renderMatch();
+        } else if (mr.key === "sapXepCom") {
+          game = { key: mr.key, steps: mr.steps, order: mr.order, checks: mr.checks };
+          openGameRun(); renderOrder();
+        } else { store.miniRun = null; saveStore(); backToGamesHome(); }
+      }
+      function boMiniRun() {
+        store.miniRun = null; saveStore();
+        backToGamesHome();
+        renderHomeResume();
       }
       /* Bốn game lớn cài THẲNG trong app: file game nằm trong assets/,
          service worker đã lưu sẵn nên chơi được cả khi không có mạng.
@@ -4557,7 +4856,7 @@
           }).then(function (names) {
             if (!resRef || !names) return null;
             var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-            if (!vh.length) vh = ["vh-laocai-v105"];
+            if (!vh.length) vh = ["vh-laocai-v106"];
             var abs = new URL(u, window.location.href).href;
             return Promise.all(vh.map(function (n) {
               return caches.open(n).then(function (c) {
@@ -4605,7 +4904,7 @@
         if (!/^https?:\/\//i.test(absUrl)) return;
         caches.keys().then(function (names) {
           var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-          if (!vh.length) vh = ["vh-laocai-v105"];
+          if (!vh.length) vh = ["vh-laocai-v106"];
           vh.forEach(function (n) {
             caches.open(n).then(function (c) {
               try {
@@ -4922,6 +5221,9 @@
       document.addEventListener("fullscreenchange", function () { setTimeout(applyGameRotation, 60); });
       function openBigGame(key) {
         var g = BIG_GAMES[key]; if (!g) return;
+        /* Ghi nhận lượt chơi vào tiến độ game (lưu trên máy). */
+        var bgRec = store.big[key] || (store.big[key] = { plays: 0 });
+        bgRec.plays++; bgRec.last = Date.now(); saveStore();
         var ov = $("#biggame-overlay"), fr = $("#biggame-frame");
         $("#biggame-title").textContent = g.title;
         bgCurrentKey = key;
@@ -4962,22 +5264,61 @@
         fr.removeAttribute("srcdoc");
         if (bgThreeBlobUrl) { try { URL.revokeObjectURL(bgThreeBlobUrl); } catch (e) {} bgThreeBlobUrl = null; }
         document.body.style.overflow = "";
+        /* Vẽ lại thẻ game ngay khi thoát: lượt chơi vừa ghi và các mốc
+           game báo về trong lúc chơi (điểm cao nhất, ải đã qua) hiện lên
+           thẻ game + sẵn sàng cho Hộ chiếu, khỏi phải rời mục Trò chơi
+           rồi quay lại mới thấy. */
+        renderGamesHome();
       }
       var bgCloseBtn = $("#biggame-close");
       if (bgCloseBtn) bgCloseBtn.addEventListener("click", closeBigGame);
+      /* Cầu nối tiến độ game lớn: mỗi game tự báo về (postMessage) khi đạt
+         mốc — qua ải, xong nhiệm vụ, hết ván — kèm điểm và mô tả mốc.
+         Chỉ nhận tin từ ĐÚNG khung game của app và đúng định dạng
+         vhGameProgress; lưu vào store.big để hiện lên thẻ game và Hộ
+         chiếu, mở lại app vẫn còn. */
+      window.addEventListener("message", function (e) {
+        var fr = $("#biggame-frame");
+        if (!fr || e.source !== fr.contentWindow) return;
+        var d = e.data;
+        if (!d || d.vhGameProgress !== 1 || !BIG_GAMES[d.game]) return;
+        var b = store.big[d.game] || (store.big[d.game] = { plays: 0 });
+        if (typeof d.score === "number" && (b.best == null || d.score > b.best)) b.best = d.score;
+        if (typeof d.level === "number" && (b.level == null || d.level > b.level)) b.level = d.level;
+        if (d.done) b.done = true;
+        if (typeof d.note === "string" && d.note) b.note = d.note;
+        b.last = Date.now();
+        saveStore();
+      });
       var bgFsBtn = $("#biggame-fs");
       if (bgFsBtn) bgFsBtn.addEventListener("click", function () {
         if (document.fullscreenElement) exitGameFullscreen();
         else enterGameFullscreen();
       });
+      /* Dòng tiến độ của một game lớn: số lần chơi, điểm cao nhất và mốc
+         tiến độ mới nhất (ải đã qua / mẻ cốm / nhiệm vụ…) do chính game
+         báo về qua postMessage — xem bộ nghe vhGameProgress bên dưới. */
+      function bigProgressHTML(key) {
+        var b = store.big && store.big[key];
+        if (!b || !b.plays) return "";
+        var parts = ["Đã chơi " + b.plays + " lần trên máy này"];
+        if (b.best != null) parts.push("Điểm cao nhất: " + b.best);
+        if (b.note) parts.push(b.note);
+        if (b.done) parts.push("★ Đã hoàn thành");
+        return '<p style="color:var(--xanh);font-weight:700;">' + esc(parts.join(" · ")) + "</p>";
+      }
       function renderGamesHome() {
         var ext = '<div class="game-card"><h3>Lào Cai Kỳ Thú</h3><p>Game phiêu lưu 4 cửa ải, khám phá văn hóa và di sản Lào Cai. Chơi ngay trong app, không cần mạng.</p>' +
+          bigProgressHTML("kythu") +
           '<button class="btn" data-biggame="kythu">Chơi ngay trong app</button></div>';
         ext += '<div class="game-card"><h3>Xòe Thái: Trọn Một Vòng Yêu</h3><p>Game phiêu lưu 3D trong lễ hội Mường Lò: làm nhiệm vụ, đánh quái, nhảy xòe cùng đồng bào Thái. Chơi ngay trong app, không cần mạng.</p>' +
+          bigProgressHTML("xoe") +
           '<button class="btn" data-biggame="xoe">Chơi ngay trong app</button></div>';
         ext += '<div class="game-card"><h3>Hương Cốm Bản Thái</h3><p>Game 3D Làng Nghề Cốm Tây Bắc: vào bản làng người Thái, tự tay làm cốm qua 5 bước — tuốt lúa nếp non, rang chảo gang bếp củi, giã cối chày gỗ, sảy vỏ trấu và gói cốm lá dong. Chơi ngay trong app, không cần mạng.</p>' +
+          bigProgressHTML("huongcom") +
           '<button class="btn" data-biggame="huongcom">Chơi ngay trong app</button></div>';
         ext += '<div class="game-card"><h3>Hành Trình Sắc Màu Lào Cai</h3><p>Game đố vui về 10 phường của tỉnh Lào Cai mới: trả lời câu hỏi, giữ chuỗi đúng liên tiếp để ghi điểm, dùng nút gợi ý khi bí, xem thông tin từng phường và ôn tập lại kiến thức. Chơi ngay trong app, không cần mạng.</p>' +
+          bigProgressHTML("sacmau") +
           '<button class="btn" data-biggame="sacmau">Chơi ngay trong app</button></div>';
         ext += '<div class="game-card"><h3>Chợ phiên vùng cao</h3><p>Game khám phá chợ phiên vùng cao của đồng bào các dân tộc.</p>' +
           (GAME_URLS.choPhienVungCao
@@ -4993,7 +5334,14 @@
           { key: "noiLeHoi", mo: "Bấm chọn một lễ hội, rồi bấm đúng dân tộc tổ chức lễ hội đó để nối thành một cặp." },
           { key: "sapXepCom", mo: "Kéo – thả các bước làm cốm Tú Lệ trong một cột cho đúng thứ tự từ đầu đến cuối." }
         ];
-        $("#mini-games").innerHTML = minis.map(function (m) {
+        var miniHead = "";
+        if (store.miniRun) {
+          miniHead = '<div class="resume-card" style="grid-column:1/-1;margin:0;"><h2>Mini-game đang chơi dở</h2>' +
+            '<div class="resume-row"><div class="rs-txt"><b>' + esc(GAME_NAMES[store.miniRun.key] || "") + "</b> — " + esc(miniRunText(store.miniRun)) + '</div>' +
+            '<div class="rs-btns"><button class="btn" data-resume-mini>Chơi tiếp</button>' +
+            '<button class="btn ghost" data-drop-mini>Bỏ ván này</button></div></div></div>';
+        }
+        $("#mini-games").innerHTML = miniHead + minis.map(function (m) {
           var best = store.gameBest[m.key];
           return '<div class="game-card"><h3>' + GAME_NAMES[m.key] + "</h3><p>" + m.mo + "</p>" +
             (store.stars[m.key]
@@ -5018,6 +5366,7 @@
         else if (key === "sapXepCom") startGameOrder();
       }
       function finishMiniGame(key, pct) {
+        store.miniRun = null;
         if (store.gameBest[key] == null || pct > store.gameBest[key]) store.gameBest[key] = pct;
         var moiSao = false;
         if (pct >= 60 && !store.stars[key]) { store.stars[key] = true; moiSao = true; }
@@ -5049,7 +5398,7 @@
         shuffle(qs);
         var pool = ["Người Tày", "Người Giáy", "Người Hà Nhì", "Người Nùng", "Người Mường"];
         DU_LIEU_DAN_TOC.forEach(function (dt) { if (pool.indexOf(dt.ten) < 0) pool.push(dt.ten); });
-        game = { key: "doanTrangPhuc", qs: qs, idx: 0, score: 0, pool: pool, answered: false };
+        game = { key: "doanTrangPhuc", qs: qs, idx: 0, score: 0, pool: pool, answered: false, answers: [] };
         renderCostumeQ();
       }
       function renderCostumeQ() {
@@ -5071,24 +5420,38 @@
         $$("#game-run .ans").forEach(function (b) {
           b.addEventListener("click", function () {
             if (g.answered) return;
-            g.answered = true;
             var chon = opts[parseInt(b.getAttribute("data-o"), 10)];
             var dung = chon === item.dung;
             if (dung) g.score++;
-            $$("#game-run .ans").forEach(function (x, xi) {
-              x.disabled = true;
-              if (opts[xi] === item.dung) x.classList.add("right");
-              else if (x === b) x.classList.add("wrong");
-            });
-            var last = g.idx === g.qs.length - 1;
-            $("#game-explain").innerHTML =
-              '<div class="explain' + (dung ? "" : " bad") + '"><b>' + (dung ? "Đúng rồi! " : "Chưa đúng. ") + "</b>Đây là trang phục của <b>" + esc(item.dung) + "</b>.</div>" +
-              '<div style="margin-top:16px;text-align:right;"><button class="btn" id="game-next">' + (last ? "Xem kết quả" : "Câu tiếp theo →") + "</button></div>";
-            $("#game-next").addEventListener("click", function () {
-              if (last) finishMiniGame(g.key, Math.round(g.score / g.qs.length * 100));
-              else { g.idx++; renderCostumeQ(); }
-            });
+            if (!g.answers) g.answers = [];
+            g.answers[g.idx] = { chon: chon, dung: dung };
+            saveMiniRun();
+            paintCostumeAnswered(opts, chon);
           });
+        });
+        /* Khôi phục ván dở: câu hiện tại đã trả lời ở lần mở trước thì
+           hiện lại đúng trạng thái đã chọn. Chưa trả lời thì lưu phiên. */
+        var daLam = g.answers && g.answers[g.idx];
+        if (daLam) paintCostumeAnswered(opts, daLam.chon);
+        else saveMiniRun();
+      }
+      function paintCostumeAnswered(opts, chon) {
+        var g = game; if (!g) return;
+        var item = g.qs[g.idx];
+        var dung = chon === item.dung;
+        g.answered = true;
+        $$("#game-run .ans").forEach(function (x, xi) {
+          x.disabled = true;
+          if (opts[xi] === item.dung) x.classList.add("right");
+          else if (opts[xi] === chon) x.classList.add("wrong");
+        });
+        var last = g.idx === g.qs.length - 1;
+        $("#game-explain").innerHTML =
+          '<div class="explain' + (dung ? "" : " bad") + '"><b>' + (dung ? "Đúng rồi! " : "Chưa đúng. ") + "</b>Đây là trang phục của <b>" + esc(item.dung) + "</b>.</div>" +
+          '<div style="margin-top:16px;text-align:right;"><button class="btn" id="game-next">' + (last ? "Xem kết quả" : "Câu tiếp theo →") + "</button></div>";
+        $("#game-next").addEventListener("click", function () {
+          if (last) finishMiniGame(g.key, Math.round(g.score / g.qs.length * 100));
+          else { g.idx++; renderCostumeQ(); }
         });
       }
 
@@ -5131,6 +5494,7 @@
         $$("#game-run [data-dt]").forEach(function (b) {
           b.addEventListener("click", function () { matchTry(b); });
         });
+        saveMiniRun();
       }
       function matchTry(btn) {
         var g = game;
@@ -5149,6 +5513,7 @@
           renderMatch();
         } else {
           g.sai[pair.id] = true;
+          saveMiniRun();
           btn.classList.add("shake");
           $("#game-explain").innerHTML = '<div class="explain bad"><b>Chưa đúng.</b> “' + esc(pair.le) + "” không phải của " + esc(chon) + ". Em thử lại nhé.</div>";
           setTimeout(function () { btn.classList.remove("shake"); }, 420);
@@ -5203,6 +5568,7 @@
         });
         var chk = $("#order-check");
         if (chk) chk.addEventListener("click", orderCheck);
+        saveMiniRun();
       }
       /* Kéo–thả bằng Pointer Events trên tay cầm: thẻ được kéo đi theo
          ngón tay / con trỏ, các thẻ còn lại tự dạt ra nhường chỗ; thả ra
@@ -5263,6 +5629,7 @@
           return;
         }
         $("#game-explain").innerHTML = '<div class="explain bad"><b>Chưa đúng hết.</b> Đã có ' + dung + "/" + g.order.length + " bước nằm đúng vị trí. Em kéo lại các bước còn sai rồi kiểm tra tiếp nhé.</div>";
+        saveMiniRun();
       }
 
       /* ---------- Một ngày cùng dân tộc (nhập vai) ---------- */
@@ -6457,6 +6824,9 @@
             }).catch(function () {});
           } catch (e) {}
         }
+        /* Khôi phục vị trí đang học dở của lần mở trước (hồ sơ + mạch,
+           hoặc mục đang xem) — xem restoreSavedPos. */
+        restoreSavedPos();
       }
 
       init();
