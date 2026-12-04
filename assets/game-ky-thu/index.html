@@ -1734,6 +1734,7 @@
     function saveToLeaderboard() {
       if (state.lbSaved) return;
       state.lbSaved = true;
+      if (window.__vhReport) __vhReport({ game: "kythu", score: state.score, level: 4, done: true, note: "Đã mở RƯƠNG KHO BÁU — hoàn thành cả 4 ải" });
       try {
         var arr = loadLeaderboard();
         arr.push({ name: state.name || 'Người chơi', score: state.score, revives: state.revives || 0, date: Date.now() });
@@ -2366,6 +2367,7 @@
       levelState.chestsOpened++;
       if (levelState.chestsOpened >= 5 && !state.keys[state.level]) {
         state.keys[state.level] = true;
+        if (window.__vhReport) __vhReport({ game: "kythu", score: state.score, level: state.keys.filter(Boolean).length, note: "Đã qua " + state.keys.filter(Boolean).length + "/4 ải" });
         sfx('gate');
         showToast('🔑 Nhận được CHÌA KHÓA ẢI ' + (state.level + 1) + '!', state.level < 3 ? 'Em đã mở đủ 5 rương câu hỏi. Hãy đến cổng cuối ải để sang ải tiếp theo!' : 'Chìa khóa ải 4 đã sẵn sàng — cùng 12 mảnh ghép và 4 chìa khóa, em có thể mở RƯƠNG KHO BÁU cuối hành trình!', 4600);
       }
@@ -4335,5 +4337,19 @@
     }
     requestAnimationFrame(loop);
     </script>
-  </body>
+    <script>
+    /* Báo tiến độ về app chính khi game chạy trong app (khung nhúng):
+       app lưu điểm cao nhất + mốc đã qua vào Hộ chiếu trên máy. Khi mở
+       game trực tiếp ngoài app thì hàm này không làm gì. */
+    window.__vhReport = function (d) {
+      try {
+        if (window.parent && window.parent !== window) {
+          d.vhGameProgress = 1;
+          window.parent.postMessage(d, "*");
+        }
+      } catch (e) {}
+    };
+  </script>
+</body>
+
 </html>
