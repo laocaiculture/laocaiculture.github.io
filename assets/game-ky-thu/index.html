@@ -643,7 +643,32 @@
         .ethnic-btn span{display:none;}
       }
     </style>
-  </head>
+  <style>
+      /* v105 — ĐIỆN THOẠI NGANG: PHÓNG TO GIAO DIỆN. Cỡ chữ của game tính
+         theo vh cho màn TV/máy tính (cao 700–1080px); trên điện thoại
+         ngang, khung game chỉ cao ~330–430px nên chữ co xuống 8–13px,
+         quá nhỏ để đọc. Lớp này chỉ áp cho màn ngang thấp (điện thoại):
+         nâng các cỡ chữ nhỏ nhất thêm ~30%, chip/nút HUD lên tối thiểu
+         14,5px và cao 44px cho dễ bấm. TV/máy tính giữ nguyên. */
+      @media (orientation: landscape) and (max-height: 540px){
+        .title-badge{font-size:3.9vh;}
+        .level-chips span{font-size:4.2vh;}
+        .char-card p{font-size:4.1vh;}
+        .intro-goals span{font-size:4.1vh;}
+        .ethnic-btn b{font-size:4.4vh;}
+        .ethnic-btn span{font-size:3.5vh;}
+        .preview-cap{font-size:3.5vh;}
+        #costume-title{font-size:4.3vh;}
+        #costume-desc{font-size:3.9vh;line-height:1.45;}
+        #q-text{font-size:5.4vh;}
+        .q-answer{font-size:clamp(16px,2.2vw,22px);}
+        .hud-chip{font-size:14.5px;padding:.3em .7em;}
+        .hud-btn{height:44px;font-size:14.5px;padding:0 .7em;}
+        #btn-music{width:44px;height:44px;}
+        #toast .toast-body{font-size:15px;}
+      }
+    </style>
+</head>
   <body>
     <div id="stage">
       <!-- MÀN BẮT ĐẦU -->
