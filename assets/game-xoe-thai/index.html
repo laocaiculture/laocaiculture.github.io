@@ -385,6 +385,29 @@
         #combo .n{font-size:32px;}
         #toast .t1{font-size:24px;}
         #startscreen .hero{min-height:42svh;}
+        /* v107 — CHỐNG CHỒNG CHÉO HUD ở khổ ngang thấp (~330–430px),
+           theo ảnh chụp iPhone 04/12: (1) nút "Nói" và cụm nút tròn
+           dưới-phải từng đè lên chữ trong bảng nhiệm vụ vì bảng nhiệm
+           vụ ở góc phải-trên cao xuống tận giữa khung; (2) hàng biểu
+           tượng hệ thống chạy ngang qua dòng chữ "Máy chủ: Mường Lò ·
+           Trực tuyến…"; (3) minimap + bảng nhiệm vụ chen nhau ở góc
+           phải. Bố cục mới: bảng nhiệm vụ dời sang dải giữa-trên (kế
+           khung người chơi), cao tối đa 148px và CUỘN ĐƯỢC bên trong;
+           góc phải-trên chỉ còn minimap thu nhỏ; hàng biểu tượng hệ
+           thống dời xuống dưới khung người chơi ở mép trái; thanh vùng
+           (tên + dòng máy chủ) ẩn ở khổ này cho khỏi bị đè chữ. */
+        /* Thanh vùng thu gọn dời xuống DƯỚI minimap ở góc phải-trên:
+           vẫn thấy tên vùng + dòng máy chủ/số người trực tuyến, nhưng
+           không còn nằm ngang giữa khung để hàng biểu tượng đè lên. */
+        #zonebar{left:auto; right:10px; top:112px; transform:none; width:176px; padding:4px 8px;}
+        #zonename{font-size:14px;}
+        #zoneline{font-size:10.5px; line-height:1.35;}
+        #sysbtns{top:108px; left:10px; right:auto; max-width:212px; justify-content:flex-start;}
+        #minimap{width:64px; height:64px;}
+        #questbox{position:fixed; left:266px; top:8px; width:min(300px, calc(100vw - 460px)); max-height:148px; overflow-y:auto; scrollbar-width:thin;}
+        body.touch #goldbox{top:auto; bottom:10px;}
+        body.touch #autorun{top:166px;}
+        #bosshp{top:auto; bottom:148px; width:min(56vw,400px);}
       }
       @media (prefers-reduced-motion: reduce){
         #loading .spin{animation:none;}
@@ -437,6 +460,15 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         .slot{width:52px;height:52px;}
         .cls h3{font-size:15px;}
         .cls p{font-size:12.5px;}
+        /* v107 — chốt vị trí HUD khổ ngang thấp (khối này nằm sau nên
+           thắng các lớp co gọn trước): thanh vùng thu gọn nằm dưới
+           minimap (top 112px, ngay dưới minimap 96px + lề), cột biểu
+           tượng hệ thống nằm dưới khung người chơi (top 108px) và đủ
+           rộng cho 5 nút/hàng để không tràn xuống cần điều khiển. */
+        #zonebar{top:112px; width:176px;}
+        #zonename{font-size:14px;}
+        #zoneline{font-size:10.5px;}
+        #sysbtns{top:108px; max-width:212px;}
       }
     </style>
 </head>
@@ -1571,9 +1603,9 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       scene=new THREE.Scene();
       scene.background=new THREE.Color(0x0d0a24);
       scene.fog=new THREE.Fog(0x1c1836,70,320);
-      camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.5,620);
+      camera=new THREE.PerspectiveCamera(58,(($("stage")&&$("stage").clientWidth)||innerWidth)/(($("stage")&&$("stage").clientHeight)||innerHeight),.5,620);
       renderer=new THREE.WebGLRenderer({antialias:true});
-      renderer.setSize(innerWidth,innerHeight);
+      renderer.setSize(($("stage")&&$("stage").clientWidth)||innerWidth,($("stage")&&$("stage").clientHeight)||innerHeight);
       /* Điện thoại (cạnh ngắn < 600px): bắt đầu ở 1.25 thay vì 1.5 để
          vào game là mượt ngay, khỏi chờ bộ tự giảm chất lượng hạ dần;
          máy lớn giữ 1.5 như cũ. Bộ tự giảm chất lượng theo FPS ở vòng
@@ -3165,7 +3197,26 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     function ptrMove(e){ if(!dragging) return; const dx=e.clientX-lx, dy=e.clientY-ly; lx=e.clientX; ly=e.clientY; camYaw-=dx*.0052; camPitch=clamp(camPitch+dy*.004,.15,1.25); }
     addEventListener("pointerdown",ptrDown); addEventListener("pointermove",ptrMove); addEventListener("pointerup",()=>dragging=false);
     addEventListener("wheel",e=>{ camDist=clamp(camDist+e.deltaY*.02,9,26); },{passive:true});
-    addEventListener("resize",()=>{ if(!renderer) return; camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth,innerHeight); });
+    /* Đồng bộ renderer + tỉ lệ camera theo KÍCH THƯỚC THẬT của sân
+       khấu (#stage phủ kín khung game), không theo innerWidth/
+       innerHeight: khi app cha xoay khung game 90° bằng CSS trên
+       iPhone, hai số inner* trong khung con có thể giữ tỉ lệ DỌC cũ
+       khiến canvas bị kéo méo (nhà cao bất thường — ảnh chụp 04/12).
+       Đo clientWidth/clientHeight của #stage thì luôn đúng tỉ lệ
+       hiển thị. ResizeObserver + vòng rà 700ms bắt cả những lần đổi
+       khung mà sự kiện resize không bắn vào khung con. */
+    function stageW(){ const s=$("stage"); return (s&&s.clientWidth)||innerWidth; }
+    function stageH(){ const s=$("stage"); return (s&&s.clientHeight)||innerHeight; }
+    const _syncV=(typeof THREE!=="undefined")?new THREE.Vector2():null;
+    function syncRendererSize(){
+      if(!renderer||!camera) return;
+      const w=stageW(), h=stageH(); if(!w||!h) return;
+      renderer.getSize(_syncV);
+      if(_syncV.x!==w||_syncV.y!==h){ camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h); }
+    }
+    addEventListener("resize",syncRendererSize);
+    if(window.ResizeObserver){ try{ new ResizeObserver(()=>syncRendererSize()).observe($("stage")); }catch(e){} }
+    setInterval(syncRendererSize,700);
     // touch joystick
     const joyVec={x:0,y:0}; let joyId=null;
     function setupTouch(){
@@ -4021,6 +4072,182 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
           m.innerHTML += "<br /><br />Đang lâu hơn thường lệ — nếu vẫn không vào được, hãy tải lại trang.";
         }
       }, 25000);
+    </script>
+    <script>
+    /* ===== v109 — LƯU VÁN ĐANG CHƠI DỞ · nút LƯU VÁN thủ công =====
+       Trạng thái ván (nhân vật đã chọn, nhiệm vụ chính + các đếm bước
+       nhiệm vụ trong G, chỉ số P, vị trí nhân vật, vật phẩm đã nhặt,
+       đèn đã thắp, cổng đã mở) gửi về app qua postMessage để app giữ
+       chung kho lưu với Hộ chiếu, đồng thời ghi một bản vào
+       localStorage của game làm lớp dự phòng. Mở lại game: màn chọn
+       nhân vật hiện "Chơi tiếp ván đã lưu / Chơi ván mới". Hoàn thành
+       Đại Xòe (màn Chiến Thắng) thì xóa ván dở. */
+    (function () {
+      'use strict';
+      var GAME = 'xoe', LSKEY = 'vhVanDo_xoe';
+      var loadedSave = null, lastSig = '', resumeBox = null;
+      function post(d) { try { if (window.parent && window.parent !== window) window.parent.postMessage(d, '*'); } catch (e) {} }
+      function localWrite(s) { try { if (s) localStorage.setItem(LSKEY, JSON.stringify(s)); else localStorage.removeItem(LSKEY); } catch (e) {} }
+      function localRead() { try { var s = localStorage.getItem(LSKEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+      function write(s) { s.t = Date.now(); localWrite(s); post({ vhGameSave: 1, game: GAME, save: s }); loadedSave = s; }
+      function clear() { localWrite(null); post({ vhGameSave: 1, game: GAME, save: null }); loadedSave = null; lastSig = ''; if (resumeBox) resumeBox.style.display = 'none'; }
+      function load(cb) {
+        var local = localRead();
+        if (!(window.parent && window.parent !== window)) { cb(local); return; }
+        var done = false;
+        function onMsg(e) {
+          var d = e.data; if (!d || d.vhGameSaveData !== 1 || d.game !== GAME) return;
+          window.removeEventListener('message', onMsg); if (done) return; done = true;
+          var remote = d.save || null, best = remote;
+          if (local && (!remote || (local.t || 0) > (remote.t || 0))) best = local;
+          cb(best);
+        }
+        window.addEventListener('message', onMsg);
+        post({ vhGameLoad: 1, game: GAME });
+        setTimeout(function () { if (done) return; done = true; window.removeEventListener('message', onMsg); cb(local); }, 900);
+      }
+      function plainClone(o) {
+        var out = {};
+        if (!o) return out;
+        for (var k in o) {
+          try {
+            var v = o[k];
+            if (v == null || typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean') out[k] = v;
+            else if (typeof v === 'object') { var j = JSON.stringify(v); if (j && j.length < 3000) out[k] = JSON.parse(j); }
+          } catch (e) {}
+        }
+        return out;
+      }
+      function flags(arr) { return (arr || []).map(function (x) { return x.taken ? 1 : 0; }); }
+      function capture() {
+        if (typeof G === 'undefined' || !G.started || G.dead || G.finaleDone) return null;
+        /* Ván mới tinh (nhiệm vụ đầu, chưa làm gì) thì không lưu. */
+        if ((G.quest || 0) === 0 && (G.kills || 0) === 0 && (G.gold || 0) === 0 && (G.threads || 0) === 0 &&
+            (P.xp || 0) === 0 && (P.level || 1) <= 1 && (G.tea || 0) === 0 && (G.crystal || 0) === 0 && (G.rice || 0) === 0) return null;
+        var s = {
+          selClass: selClass, G: plainClone(G),
+          P: { hp: P.hp, maxhp: P.maxhp, mp: P.mp, maxmp: P.maxmp, atk: P.atk, spd: P.spd, baseSpd: P.baseSpd, level: P.level, xp: P.xp, xpNext: P.xpNext, face: P.face },
+          pos: null,
+          taken: { threads: flags(threads), flowers: flags(flowers), teabuds: flags(teabuds), crystals: flags(crystals), sheaves: flags(sheaves) },
+          lamps: (typeof lampPosts !== 'undefined' ? lampPosts : []).map(function (l) { return l.lit ? 1 : 0; }),
+          stalls: (typeof stallQuest !== 'undefined' ? stallQuest : []).map(function (x) { return x.visited ? 1 : 0; }),
+          gates: (typeof gates !== 'undefined' ? gates : []).map(function (g) { return g.open ? 1 : 0; })
+        };
+        if (typeof player !== 'undefined' && player && player.position) s.pos = { x: Math.round(player.position.x * 10) / 10, y: Math.round(player.position.y * 10) / 10, z: Math.round(player.position.z * 10) / 10 };
+        return s;
+      }
+      function sig(s) {
+        return s ? [s.G.quest, s.G.gold, s.P.level, s.P.xp, s.G.kills, s.G.threads, s.G.tea, s.G.crystal, s.G.rice, s.pos ? Math.round(s.pos.x / 6) + ',' + Math.round(s.pos.z / 6) : ''].join('|') : '';
+      }
+      function autoSave() { var s = capture(); if (!s) return; var g = sig(s); if (g === lastSig) return; lastSig = g; write(s); }
+      function applyTaken(arr, fl) {
+        if (!arr || !fl) return;
+        for (var i = 0; i < arr.length && i < fl.length; i++) if (fl[i]) { arr[i].taken = true; if (arr[i].g) arr[i].g.visible = false; }
+      }
+      function respawnQuestContext() {
+        try {
+          if (G.quest === 4 && !(G.eliteDead > 0) && typeof spawnElite === 'function') spawnElite();
+          else if (G.quest === 5 && G.bossSpawned && !G.bossDead && typeof spawnBoss === 'function') spawnBoss();
+          else if (G.quest === 6 && G.finale && !G.finaleDone && typeof startFinale === 'function') startFinale();
+          else if (G.quest === 7 && (G.questKills || 0) < 4 && typeof spawnRemnants === 'function') spawnRemnants();
+          else if (G.quest === 13 && (G.questKills || 0) < 5 && typeof spawnRegionPack === 'function') spawnRegionPack('teamist', [[128, -63], [144, -49], [128, -50], [144, -62], [136, -46]], 170, 18, ['wraith', 'spirit', 'spider'], 0x3fa34d);
+          else if (G.quest === 17 && (G.questKills || 0) < 5 && typeof spawnRegionPack === 'function') spawnRegionPack('cloudmist', [[-32, 147], [-16, 133], [-32, 133], [-16, 147], [-24, 154]], 210, 21, ['wraith', 'spirit', 'wraith'], 0x9fc8e8);
+          else if (G.quest === 21 && (G.questKills || 0) < 5 && typeof spawnRegionPack === 'function') spawnRegionPack('ricemist', [[-141, -59], [-155, -45], [-141, -45], [-155, -59], [-148, -38]], 250, 24, ['brute', 'spirit', 'brute'], 0xd8a02e);
+        } catch (e) {}
+      }
+      function applySave(s) {
+        if (!s) return;
+        selClass = s.selClass || 'thai_nu';
+        var cls = document.querySelectorAll('.cls');
+        for (var i = 0; i < cls.length; i++) cls[i].classList.toggle('sel', cls[i].getAttribute('data-cls') === selClass);
+        startGame();
+        var g = plainClone(s.G);
+        delete g.started; delete g.cutscene; delete g.dlgOpen; delete g.dead; delete g.over;
+        Object.assign(G, g);
+        G.started = true; G.dead = false; G.dlgOpen = false; /* G.cutscene giữ nguyên của startGame: học sinh bấm qua đoạn mở đầu như thường */
+        Object.assign(P, s.P || {});
+        if (!(P.hp > 0)) P.hp = Math.round(P.maxhp / 2);
+        applyTaken(threads, s.taken && s.taken.threads);
+        applyTaken(flowers, s.taken && s.taken.flowers);
+        applyTaken(teabuds, s.taken && s.taken.teabuds);
+        applyTaken(crystals, s.taken && s.taken.crystals);
+        applyTaken(sheaves, s.taken && s.taken.sheaves);
+        if (s.lamps) lampPosts.forEach(function (l, i) {
+          if (s.lamps[i] && !l.lit) { l.lit = true; try { l.lamp.material = new THREE.MeshBasicMaterial({ color: 0xffc46a }); } catch (e) {} if (l.light) l.light.intensity = 1.4; }
+        });
+        if (s.stalls) stallQuest.forEach(function (x, i) { if (s.stalls[i]) x.visited = true; });
+        if (s.gates) gates.forEach(function (gt, i) {
+          if (s.gates[i] && !gt.open) { gt.open = true; if (gt.barrier) gt.barrier.visible = false; if (gt.label) gt.label.visible = false; }
+        });
+        if (s.pos && typeof player !== 'undefined' && player) player.position.set(s.pos.x, s.pos.y || 0, s.pos.z);
+        var bk = document.getElementById('buffKhan'); if (bk) bk.classList.toggle('on', !!G.hasKhan);
+        var bv = document.getElementById('buffVang'); if (bv) bv.classList.toggle('on', !!G.hasKhanVang);
+        var bg2 = document.getElementById('buffGiay'); if (bg2) bg2.classList.toggle('on', !!G.hasGiay);
+        var lb = document.getElementById('lvlbadge'); if (lb) lb.textContent = String(P.level);
+        var gd = document.getElementById('gold'); if (gd) gd.textContent = String(G.gold || 0);
+        respawnQuestContext();
+        if (typeof updateBars === 'function') updateBars();
+        if (typeof updateQuestUI === 'function') updateQuestUI();
+        lastSig = sig(capture());
+      }
+      function showResume(s) {
+        var startBtn = document.getElementById('btnStart');
+        if (!startBtn) return;
+        if (!resumeBox) {
+          resumeBox = document.createElement('div');
+          resumeBox.id = 'vh-resume';
+          resumeBox.style.cssText = 'margin:14px auto;max-width:560px;background:rgba(10,8,26,.88);border:1.5px solid rgba(238,194,94,.7);border-radius:18px;padding:14px 16px;text-align:center;position:relative;z-index:5;';
+          resumeBox.innerHTML = '<p id="vh-resume-txt" style="margin:0 0 10px;color:#ffe9b0;font-weight:700;font-size:.95rem;line-height:1.5;"></p>' +
+            '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
+            '<button type="button" id="vh-resume-btn" style="min-height:48px;padding:10px 20px;border:none;border-radius:14px;background:#e4572e;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;">▶ Chơi tiếp ván đã lưu</button>' +
+            '<button type="button" id="vh-new-btn" style="min-height:48px;padding:10px 20px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;border:1.5px solid rgba(255,255,255,.5);">↻ Chơi ván mới</button></div>';
+          startBtn.parentNode.insertBefore(resumeBox, startBtn);
+          resumeBox.querySelector('#vh-resume-btn').addEventListener('click', function () {
+            if (!loadedSave) return;
+            var sv = loadedSave;
+            resumeBox.style.display = 'none';
+            applySave(sv);
+            if (typeof toast === 'function') toast('▶ Đã khôi phục ván đã lưu', 'Tiếp tục nhiệm vụ ' + ((sv.G && sv.G.quest != null ? sv.G.quest : 0) + 1) + '/' + QUESTS.length + ' · Lv ' + (sv.P ? sv.P.level : 1) + ' · ' + (sv.G ? sv.G.gold || 0 : 0) + ' xu lễ hội.');
+          });
+          resumeBox.querySelector('#vh-new-btn').addEventListener('click', function () {
+            clear();
+            document.getElementById('btnStart').click();
+          });
+        }
+        loadedSave = s;
+        var q = (s.G && s.G.quest != null) ? s.G.quest : 0;
+        var cname = (typeof CLASSES !== 'undefined' && CLASSES[s.selClass]) ? CLASSES[s.selClass].name : 'nhân vật đã chọn';
+        resumeBox.querySelector('#vh-resume-txt').textContent = '💾 Em có một ván đang chơi dở: ' + cname + ' · Lv ' + (s.P ? s.P.level : 1) + ' · nhiệm vụ chính ' + (q + 1) + '/' + QUESTS.length + ' · ' + ((s.G && s.G.gold) || 0) + ' xu lễ hội. Chơi tiếp đúng chỗ đã dừng, hay chơi ván mới từ đầu?';
+        resumeBox.style.display = 'block';
+      }
+      function init() {
+        /* Nút LƯU VÁN trong cột biểu tượng hệ thống của HUD. */
+        var sys = document.getElementById('sysbtns');
+        if (sys && !document.getElementById('vh-save-btn')) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.id = 'vh-save-btn'; b.className = 'sysbtn';
+          b.title = 'Lưu ván đang chơi để lần sau chơi tiếp';
+          b.textContent = '💾';
+          sys.appendChild(b);
+          b.addEventListener('click', function () {
+            var s = capture();
+            if (!s) { if (typeof toast === 'function') toast('Chưa lưu được', 'Hãy vào trong bản rồi bấm Lưu ván nhé!'); return; }
+            lastSig = sig(s); write(s);
+            if (typeof toast === 'function') toast('💾 Đã lưu ván!', 'Nhiệm vụ ' + (s.G.quest + 1) + '/' + QUESTS.length + ' · Lv ' + s.P.level + ' — lần sau mở game chọn "Chơi tiếp ván đã lưu" nhé.');
+          });
+        }
+        /* Mốc an toàn: qua nhiệm vụ mới thì tự lưu; xong Đại Xòe
+           (finishFinale → màn Chiến Thắng) thì xóa ván dở. */
+        if (typeof advanceQuest === 'function') { var _aq = advanceQuest; advanceQuest = function () { var r = _aq.apply(this, arguments); autoSave(); return r; }; }
+        if (typeof finishFinale === 'function') { var _ff = finishFinale; finishFinale = function () { var r = _ff.apply(this, arguments); clear(); return r; }; }
+        load(function (s) { if (s && s.G && typeof s.G.quest === 'number') showResume(s); });
+        setInterval(autoSave, 5000);
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') autoSave(); });
+        window.addEventListener('beforeunload', autoSave);
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
     </script>
     <script>
     /* Báo tiến độ về app chính khi game chạy trong app (khung nhúng):
