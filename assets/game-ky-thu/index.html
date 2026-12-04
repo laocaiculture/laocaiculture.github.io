@@ -666,6 +666,16 @@
         .hud-btn{height:44px;font-size:14.5px;padding:0 .7em;}
         #btn-music{width:44px;height:44px;}
         #toast .toast-body{font-size:15px;}
+        /* v108 — màn GIỚI THIỆU ẢI ở khổ ngang thấp: nút "Vào ải" ghim
+           sticky ở mép dưới từng PHỦ LÊN dòng chữ hướng dẫn khi cuộn
+           (điểm nhỏ kiểm chứng v107). Nay đổi cấu trúc trong khổ này:
+           màn giới thiệu KHÔNG cuộn toàn trang nữa — phần luật chơi
+           (.intro-goals) tự cuộn bên trong vùng còn lại, cửa hàng giữ
+           nguyên vùng cuộn riêng, nút "Vào ải" nằm trong luồng ở cuối
+           màn nên luôn nhìn thấy và KHÔNG đè lên bất kỳ dòng chữ nào. */
+        #screen-intro{overflow:hidden; justify-content:flex-start;}
+        #screen-intro .intro-goals{flex:1 1 auto; min-height:0; overflow-y:auto; scrollbar-width:thin; margin-bottom:10px; width:min(96%,880px);}
+        #screen-intro #btn-enter{position:static;}
       }
     </style>
 </head>
@@ -4336,6 +4346,166 @@
       if (state.screen === 'screen-game' && levelState) { update(dt); render3D(dt); }
     }
     requestAnimationFrame(loop);
+    </script>
+    <script>
+    /* ===== v109 — LƯU VÁN ĐANG CHƠI DỞ · nút LƯU VÁN thủ công =====
+       Trạng thái lượt chơi (ải, điểm, xu, mạng, vật phẩm/rương/mảnh đã
+       nhặt theo state.collected, thứ tự câu hỏi, túi đồ, vị trí nhân
+       vật + đồng hồ ải) gửi về app qua postMessage để app giữ chung
+       kho lưu với Hộ chiếu, đồng thời ghi một bản vào localStorage
+       của game làm lớp dự phòng. Mở lại game: màn Bắt đầu hiện
+       "Chơi tiếp ván đã lưu / Chơi ván mới". Thua hết mạng hoặc mở
+       rương kho báu (hoàn thành 4 ải) thì xóa ván dở. */
+    (function () {
+      'use strict';
+      var GAME = 'kythu', LSKEY = 'vhVanDo_kythu';
+      var loadedSave = null, lastSig = '', pendingPos = null, resumeBox = null;
+      function post(d) { try { if (window.parent && window.parent !== window) window.parent.postMessage(d, '*'); } catch (e) {} }
+      function localWrite(s) { try { if (s) localStorage.setItem(LSKEY, JSON.stringify(s)); else localStorage.removeItem(LSKEY); } catch (e) {} }
+      function localRead() { try { var s = localStorage.getItem(LSKEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+      function write(s) { s.t = Date.now(); localWrite(s); post({ vhGameSave: 1, game: GAME, save: s }); loadedSave = s; }
+      function clear() { localWrite(null); post({ vhGameSave: 1, game: GAME, save: null }); loadedSave = null; lastSig = ''; pendingPos = null; if (resumeBox) resumeBox.style.display = 'none'; }
+      function load(cb) {
+        var local = localRead();
+        if (!(window.parent && window.parent !== window)) { cb(local); return; }
+        var done = false;
+        function onMsg(e) {
+          var d = e.data; if (!d || d.vhGameSaveData !== 1 || d.game !== GAME) return;
+          window.removeEventListener('message', onMsg); if (done) return; done = true;
+          var remote = d.save || null, best = remote;
+          if (local && (!remote || (local.t || 0) > (remote.t || 0))) best = local;
+          cb(best);
+        }
+        window.addEventListener('message', onMsg);
+        post({ vhGameLoad: 1, game: GAME });
+        setTimeout(function () { if (done) return; done = true; window.removeEventListener('message', onMsg); cb(local); }, 900);
+      }
+      function clone(o) { return JSON.parse(JSON.stringify(o || {})); }
+      var introLevel = null; /* ải đích của màn giới thiệu đang mở (state.level chỉ đổi khi vào ải thật) */
+      function capture() {
+        if (typeof state === 'undefined' || !state.char) return null;
+        if (state.screen !== 'screen-game' && state.screen !== 'screen-intro') return null;
+        /* Lượt mới tinh (ải 1, chưa điểm/xu/vật phẩm nào) thì không lưu. */
+        var anyCollected = false;
+        try { for (var grp in state.collected) { for (var kk in state.collected[grp]) { anyCollected = true; break; } if (anyCollected) break; } } catch (e) {}
+        if (state.level === 0 && state.score === 0 && state.coins === 0 && !anyCollected &&
+            !state.keys.some(Boolean) && state.shardsGot === 0 && state.totalItems === 0 &&
+            Object.keys(state.bagItems || {}).length === 0 &&
+            !(state.screen === 'screen-game' && typeof levelState !== 'undefined' && levelState && (levelState.timer > 3 || levelState.itemsGot > 0 || levelState.chestsOpened > 0 || (levelState.player && (Math.abs(levelState.player.x - 60) + Math.abs(levelState.player.z) > 30))))) return null;
+        var atIntro = state.screen === 'screen-intro';
+        var s = {
+          level: atIntro && introLevel != null ? introLevel : state.level, score: state.score, coins: state.coins, lives: state.lives,
+          totalItems: state.totalItems, totalCorrect: state.totalCorrect, revives: state.revives,
+          biteStacks: state.biteStacks, difficulty: state.difficulty, ethnic: state.ethnic,
+          char: state.char, name: state.name, keys: state.keys.slice(), shardsGot: state.shardsGot,
+          unlockedCards: clone(state.unlockedCards), correctByLevel: state.correctByLevel.slice(),
+          questsDone: state.questsDone.slice(), qOrder: clone(state.qOrder),
+          collected: clone(state.collected), bagItems: clone(state.bagItems), shop: clone(shop),
+          timer: 0, px: null, py: null, pz: null
+        };
+        if (!atIntro && typeof levelState !== 'undefined' && levelState) {
+          s.timer = Math.round(levelState.timer || 0);
+          if (levelState.player) { s.px = Math.round(levelState.player.x); s.py = Math.round(levelState.player.y); s.pz = Math.round(levelState.player.z); }
+        }
+        return s;
+      }
+      function sig(s) {
+        return s ? [s.level, s.score, s.coins, s.lives, s.totalItems, s.shardsGot, s.keys.join(''), s.px == null ? '' : Math.round(s.px / 10), Math.round((s.timer || 0) / 5)].join('|') : '';
+      }
+      function autoSave() { var s = capture(); if (!s) return; var g = sig(s); if (g === lastSig) return; lastSig = g; write(s); }
+      function applySave(s) {
+        state.level = s.level; state.score = s.score; state.coins = s.coins; state.lives = s.lives;
+        state.totalItems = s.totalItems; state.totalCorrect = s.totalCorrect; state.revives = s.revives || 0;
+        state.biteStacks = s.biteStacks || 0; state.difficulty = s.difficulty || 'hard';
+        state.ethnic = s.ethnic || 'hmong'; state.char = s.char || 'male'; state.name = s.name || '';
+        state.keys = s.keys || [false, false, false, false]; state.shardsGot = s.shardsGot || 0;
+        state.unlockedCards = s.unlockedCards || {}; state.correctByLevel = s.correctByLevel || [0, 0, 0, 0];
+        state.questsDone = s.questsDone || [false, false, false, false]; state.qOrder = s.qOrder || null;
+        state.collected = s.collected || { coins: {}, items: {}, shards: {}, secrets: {}, chests: {} };
+        state.bagItems = s.bagItems || {};
+        if (s.shop) { for (var k in s.shop) shop[k] = s.shop[k]; }
+        state.lbSaved = false;
+        pendingPos = { level: s.level, timer: s.timer || 0, px: s.px, py: s.py, pz: s.pz };
+      }
+      function showResume(s) {
+        var actions = document.querySelector('#screen-start .start-actions');
+        if (!actions) return;
+        if (!resumeBox) {
+          resumeBox = document.createElement('div');
+          resumeBox.id = 'vh-resume';
+          resumeBox.style.cssText = 'margin:0 auto 14px;max-width:560px;background:rgba(255,248,234,.96);border:3px solid #d8b36a;border-radius:18px;padding:14px 16px;text-align:center;box-shadow:0 10px 26px rgba(60,35,0,.25);';
+          resumeBox.innerHTML = '<p id="vh-resume-txt" style="margin:0 0 10px;color:#5d3a12;font-weight:800;font-size:1rem;line-height:1.5;"></p>' +
+            '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
+            '<button type="button" id="vh-resume-btn" class="btn gold" style="min-height:48px;">▶ Chơi tiếp ván đã lưu</button>' +
+            '<button type="button" id="vh-new-btn" class="btn" style="min-height:48px;">↻ Chơi ván mới</button></div>';
+          actions.parentNode.insertBefore(resumeBox, actions);
+          resumeBox.querySelector('#vh-resume-btn').addEventListener('click', function () {
+            if (!loadedSave) return;
+            applySave(loadedSave);
+            resumeBox.style.display = 'none';
+            showLevelIntro(state.level);
+            showToast('▶ Đã khôi phục ván đã lưu', 'Tiếp tục ải ' + (state.level + 1) + ' với ' + state.score + ' điểm · ' + state.lives + ' mạng — bấm "Vào ải" để chơi tiếp!');
+          });
+          resumeBox.querySelector('#vh-new-btn').addEventListener('click', function () {
+            clear();
+            var b = document.getElementById('btn-start'); if (b) b.click();
+          });
+        }
+        loadedSave = s;
+        resumeBox.querySelector('#vh-resume-txt').textContent = '💾 ' + (s.name ? s.name + ' ơi, em' : 'Em') + ' có một ván đang chơi dở: ải ' + ((s.level || 0) + 1) + '/4 · ' + s.score + ' điểm · ' + s.coins + ' xu · còn ' + s.lives + ' mạng. Chơi tiếp đúng chỗ đã dừng, hay chơi ván mới từ đầu?';
+        resumeBox.style.display = 'block';
+      }
+      function init() {
+        /* Nút LƯU VÁN trên thanh HUD trong lúc chơi (trước nút nhạc). */
+        var music = document.getElementById('btn-music');
+        if (music && !document.getElementById('vh-save-btn')) {
+          var b = document.createElement('button');
+          b.type = 'button'; b.id = 'vh-save-btn';
+          b.className = 'hud-chip';
+          b.title = 'Lưu ván đang chơi để lần sau chơi tiếp';
+          b.style.cssText = 'pointer-events:auto;cursor:pointer;font-family:inherit;';
+          b.innerHTML = '💾 <b>Lưu ván</b>';
+          music.parentNode.insertBefore(b, music);
+          b.addEventListener('click', function () {
+            var s = capture();
+            if (!s) { showToast('Chưa lưu được', 'Hãy vào trong ải rồi bấm Lưu ván nhé!'); return; }
+            lastSig = sig(s); write(s);
+            showToast('💾 Đã lưu ván!', 'Ải ' + (s.level + 1) + ' · ' + s.score + ' điểm · ' + s.lives + ' mạng — lần sau mở game chọn "Chơi tiếp ván đã lưu" nhé.');
+          });
+        }
+        /* Mốc an toàn: vào ải = điểm kiểm tra (kèm khôi phục vị trí +
+           đồng hồ ải nếu đang chơi tiếp); bắt đầu lượt mới / thua hết
+           mạng / hoàn thành cả 4 ải thì xóa ván dở. */
+        if (typeof startLevel === 'function') {
+          var _sl = startLevel;
+          startLevel = function (idx) {
+            _sl(idx);
+            if (pendingPos && pendingPos.level === idx && typeof levelState !== 'undefined' && levelState) {
+              if (pendingPos.px != null && levelState.player) {
+                levelState.player.x = pendingPos.px; levelState.player.y = pendingPos.py || 0; levelState.player.z = pendingPos.pz || 0;
+              }
+              levelState.timer = pendingPos.timer || 0;
+              pendingPos = null;
+              if (typeof updateHUD === 'function') updateHUD();
+            }
+            autoSave();
+          };
+        }
+        if (typeof showLevelIntro === 'function') {
+          var _sli = showLevelIntro;
+          showLevelIntro = function (idx) { _sli(idx); introLevel = idx; autoSave(); };
+        }
+        if (typeof resetRun === 'function') { var _rr = resetRun; resetRun = function () { _rr(); clear(); }; }
+        if (typeof gameOver === 'function') { var _go = gameOver; gameOver = function () { clear(); return _go.apply(this, arguments); }; }
+        if (typeof saveToLeaderboard === 'function') { var _lb = saveToLeaderboard; saveToLeaderboard = function () { clear(); return _lb.apply(this, arguments); }; }
+        load(function (s) { if (s && typeof s.level === 'number' && s.char) showResume(s); });
+        setInterval(function () { if (state.playing && !state.paused) autoSave(); }, 4000);
+        document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') autoSave(); });
+        window.addEventListener('beforeunload', autoSave);
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
     </script>
     <script>
     /* Báo tiến độ về app chính khi game chạy trong app (khung nhúng):
