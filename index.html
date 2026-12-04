@@ -702,6 +702,50 @@
       #biggame-overlay.lc-rot #biggame-title{font-size:.95rem;}
       #biggame-overlay.lc-rot #biggame-close,
       #biggame-overlay.lc-rot #biggame-fs{padding:6px 12px;font-size:.9rem;}
+      /* v107 — THANH ĐẦU PHỦ LÊN KHUNG GAME khi xoay ngang ép (.lc-rot)
+         hoặc điện thoại nằm ngang thật (màn thấp): trước đây thanh đầu
+         chiếm một dải riêng (khi xoay 90° thành dải dọc bên phải chứa
+         tiêu đề + nút Thoát) nên khung game không lấp đầy màn hình và
+         canvas bị lệch tỉ lệ. Nay thanh đầu nằm PHỦ trên mép trên của
+         khung game (nền mờ dần xuống trong suốt, không bắt chạm trừ
+         trên chính các nút), khung game chiếm trọn 100% lớp phủ. */
+      #biggame-overlay.lc-rot #biggame-bar{
+        position:absolute;top:0;left:0;right:0;z-index:6;
+        background:linear-gradient(180deg, rgba(7,24,14,.85), rgba(7,24,14,.45) 70%, rgba(7,24,14,0));
+        padding:5px 10px;pointer-events:none;
+      }
+      #biggame-overlay.lc-rot #biggame-title{font-size:.85rem;text-shadow:0 1px 5px rgba(0,0,0,.85);}
+      #biggame-overlay.lc-rot #biggame-close,
+      #biggame-overlay.lc-rot #biggame-fs{pointer-events:auto;min-height:44px;padding:5px 12px;font-size:.88rem;box-shadow:0 2px 10px rgba(0,0,0,.45);}
+      /* v108 — DỜI CỤM NÚT APP KHỎI GÓC PHẢI-TRÊN của khung ngang:
+         minimap của Xòe Thái chiếm x738–834, y10–106 (khung 844×390,
+         minimap 96px ở right:10) — nút Thoát cũ nằm đúng góc đó, che
+         ~41% minimap (đo kiểm chứng v107: chồng 3.744/9.216 px²). Nay
+         hai nút XẾP DỌC ở cột ngay bên trái minimap, mép phải nút cách
+         mép phải khung 114px (= minimap 96 + lề 10 + hở 8, đúng với
+         mọi bề rộng khung): Thoát game ở dải trên trống y5–49 (bảng
+         nhiệm vụ của Xòe kết thúc ở x~506, nút bắt đầu ở x~600);
+         Toàn màn hình ngay dưới y60–104 — vẫn ở trên thanh vùng
+         (top:112) của Xòe, và rời khỏi hàng trên cùng nơi Kỳ Thú đặt
+         thẻ Mạng, Sắc Màu đặt thẻ điểm. Tiêu đề vẫn ở góc trái như cũ. */
+      #biggame-overlay.lc-rot #biggame-close{position:absolute;top:5px;right:114px;}
+      #biggame-overlay.lc-rot #biggame-fs{position:absolute;top:60px;right:114px;background:rgba(10,26,17,.55);}
+      @media (orientation: landscape) and (max-height: 540px){
+        #biggame-overlay #biggame-bar{
+          position:absolute;top:0;left:0;right:0;z-index:6;
+          background:linear-gradient(180deg, rgba(7,24,14,.85), rgba(7,24,14,.45) 70%, rgba(7,24,14,0));
+          padding:5px 10px;pointer-events:none;
+        }
+        #biggame-overlay #biggame-title{font-size:.85rem;text-shadow:0 1px 5px rgba(0,0,0,.85);}
+        #biggame-overlay #biggame-close,
+        #biggame-overlay #biggame-fs{pointer-events:auto;min-height:44px;padding:5px 12px;font-size:.88rem;box-shadow:0 2px 10px rgba(0,0,0,.45);}
+        /* v108 — như khối .lc-rot ở trên: cụm nút xếp dọc ở cột bên
+           trái minimap (mép phải cách mép phải khung 114px), Thoát
+           game y5–49, Toàn màn hình y60–104, khỏi vùng minimap và
+           khỏi hàng thẻ Mạng / thẻ điểm của các game. */
+        #biggame-overlay #biggame-close{position:absolute;top:5px;right:114px;}
+        #biggame-overlay #biggame-fs{position:absolute;top:60px;right:114px;background:rgba(10,26,17,.55);}
+      }
       #biggame-bar{position:relative;z-index:3;}
       /* Màn hình chờ khi mở game lớn: trước đây khung game chỉ là một màu
          đen trống trong lúc tải mấy MB hình/3D, học sinh tưởng app bị treo.
@@ -724,6 +768,17 @@
         background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
         padding:28px;box-shadow:var(--shadow);max-width:880px;
       }
+      /* v110 — hộp lựa chọn Chơi tiếp / Chơi ván mới của mini-game,
+         cùng kiểu với hộp của 4 game lớn. */
+      .mini-resume-box{
+        background:var(--bg-soft);border:3px solid var(--vang);border-radius:18px;
+        padding:18px 20px;text-align:center;max-width:560px;margin:6px auto;
+      }
+      .mini-resume-txt{margin:0 0 14px;font-weight:700;font-size:1.05rem;line-height:1.55;color:var(--ink);}
+      .mini-resume-txt b{color:var(--cham-deep);}
+      @media (prefers-color-scheme: dark){ .mini-resume-txt b{color:var(--cham);} }
+      .mini-resume-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+      .mini-resume-btns .btn{min-height:50px;}
       .desc-box{
         font-size:clamp(1.08rem,2.6vw,1.3rem);font-weight:600;line-height:1.55;
         background:var(--bg-soft);border-left:6px solid var(--vang);border-radius:12px;
@@ -2300,7 +2355,7 @@
             if (!res || !res.ok) return null;
             return caches.keys().then(function (names) {
               var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v106");
+              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v110");
               return caches.open(target).then(function (c) {
                 try { return c.put(abs, res); } catch (e) { return null; }
               });
@@ -2610,7 +2665,12 @@
            postMessage). Tất cả nằm chung một khóa localStorage với hộ
            chiếu nên máy cũ nâng cấp lên không mất dữ liệu đã lưu. */
         pos: null, quizRun: null, cauSai: [], quizStats: { bai: 0, cau: 0, dung: 0 },
-        miniRun: null, big: {}
+        miniRun: null, big: {},
+        /* v109 — VÁN ĐANG CHƠI DỞ của 4 game lớn: mỗi game tự gửi trạng
+           thái ván (vhGameSave) về app qua postMessage, app giữ ở đây
+           chung khóa lưu với Hộ chiếu; mở lại game, game xin lại
+           (vhGameLoad) và hiện "Chơi tiếp ván đã lưu / Chơi ván mới". */
+        bigSave: {}
       };
       try {
         var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
@@ -2620,6 +2680,7 @@
           store.pos = saved.pos || null; store.quizRun = saved.quizRun || null;
           store.cauSai = saved.cauSai || []; store.miniRun = saved.miniRun || null;
           store.big = saved.big || {};
+          store.bigSave = saved.bigSave || {};
           if (saved.quizStats) store.quizStats = saved.quizStats;
         }
       } catch (e) {}
@@ -3254,7 +3315,7 @@
          metadata XMP của Adobe trong 5 bản Khắp, chuẩn MP3 44,1 kHz
          thông thường, bản lớn nhất nhẹ đi ~1/3).
          v92 — PHÁT ĐƯỢC KHI MẤT MẠNG. Kiểm chứng thật ở v91: nhạc ĐÃ
-         nằm trong kho lưu trên máy (service worker ở sw.js đã
+         nằm trong kho lưu trên máy (service worker ở assets/sw.js đã
          precache đủ 9 file vào Cache Storage ngay từ lượt cài), nhưng
          nút Nghe vẫn báo "Chưa phát được" khi mất mạng — vì trang
          chính nằm NGOÀI phạm vi phủ của service worker (worker chỉ
@@ -4656,8 +4717,34 @@
         sapXepCom: "Sắp xếp bước làm cốm Tú Lệ"
       };
       var game = null;
-      function backBtnHTML() { return '<button class="back-btn" id="game-back">← Về trang Trò chơi</button>'; }
-      function wireGameBack() { var b = $("#game-back"); if (b) b.addEventListener("click", backToGamesHome); }
+      function backBtnHTML() { return '<button class="back-btn" id="game-back">← Về trang Trò chơi</button>' +
+        /* v109 — nút LƯU VÁN thủ công cho mini-game: học sinh tự bấm lưu
+           khi phải dừng giữa ván (hết tiết), kèm thông báo "Đã lưu ván". */
+        '<button class="back-btn" id="game-save" style="margin-left:8px;background:var(--xanh);color:#fff;border-color:var(--xanh);">💾 Lưu ván</button>'; }
+      /* Thông báo ngắn dùng chung cho nút Lưu ván (mini-game phía app). */
+      function vhToast(msg) {
+        var t = document.getElementById("vh-toast");
+        if (!t) {
+          t = document.createElement("div");
+          t.id = "vh-toast";
+          t.setAttribute("role", "status");
+          t.style.cssText = "position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(16px);background:#123524;color:#fff;font-weight:800;font-size:1rem;line-height:1.35;padding:12px 22px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.35);z-index:3000;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:92vw;text-align:center;";
+          document.body.appendChild(t);
+        }
+        t.textContent = msg;
+        if (t._h) clearTimeout(t._h);
+        requestAnimationFrame(function () { t.style.opacity = "1"; t.style.transform = "translateX(-50%) translateY(0)"; });
+        t._h = setTimeout(function () { t.style.opacity = "0"; t.style.transform = "translateX(-50%) translateY(16px)"; }, 2400);
+      }
+      function wireGameBack() {
+        var b = $("#game-back"); if (b) b.addEventListener("click", backToGamesHome);
+        var sv = $("#game-save");
+        if (sv) sv.addEventListener("click", function () {
+          if (!game || $("#game-run .quiz-result")) { vhToast("Ván đã kết thúc — không còn ván dở để lưu."); return; }
+          saveMiniRun();
+          vhToast("💾 Đã lưu ván! Lần sau mở game, chọn Chơi tiếp là chơi đúng chỗ này.");
+        });
+      }
       function backToGamesHome() {
         game = null;
         var r = $("#game-run"); if (r) r.style.display = "none";
@@ -4856,7 +4943,7 @@
           }).then(function (names) {
             if (!resRef || !names) return null;
             var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-            if (!vh.length) vh = ["vh-laocai-v106"];
+            if (!vh.length) vh = ["vh-laocai-v110"];
             var abs = new URL(u, window.location.href).href;
             return Promise.all(vh.map(function (n) {
               return caches.open(n).then(function (c) {
@@ -4904,7 +4991,7 @@
         if (!/^https?:\/\//i.test(absUrl)) return;
         caches.keys().then(function (names) {
           var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-          if (!vh.length) vh = ["vh-laocai-v106"];
+          if (!vh.length) vh = ["vh-laocai-v110"];
           vh.forEach(function (n) {
             caches.open(n).then(function (c) {
               try {
@@ -5009,6 +5096,9 @@
       var bgFrameEl = $("#biggame-frame");
       if (bgFrameEl) bgFrameEl.addEventListener("load", function () {
         bgFrameLoaded = true;
+        /* Game vừa nạp xong trong khung đã xoay: nhắc nó đo lại kích
+           thước khung để renderer/camere khớp tỉ lệ hiển thị thật. */
+        pokeGameResize();
         var r = bigGameFrameReady();
         if (r === true) { stopBigGameWatch(); showBigGameLoading(false); }
         /* r === "unknown": môi trường nhúng không cho đọc tài liệu trong
@@ -5047,7 +5137,7 @@
         "assets/game-xoe-thai/index.html",
         "assets/game-xoe-thai/assets/three.min.js",
         "assets/game-huong-com/index.html",
-        "assets/game-ky-thu/assets/three.min.js",
+        "assets/game-huong-com/assets/three.min.js",
         "assets/game-sac-mau/index.html"
       ];
       /* ĐỢT 2 — phần "trang trí" mở màn: phông chữ + ảnh nền/áp phích.
@@ -5056,19 +5146,19 @@
          truyền với phần khởi động. */
       var BIG_GAME_EXTRA_URLS = [
         "assets/game-ky-thu/assets/fonts/fonts.css",
-        "assets/game-ky-thu/assets/fonts/baloo-600-vietnamese.woff2",
-        "assets/game-ky-thu/assets/fonts/baloo-600-latin.woff2",
-        "assets/game-ky-thu/assets/fonts/nunito-500-vietnamese.woff2",
-        "assets/game-ky-thu/assets/fonts/nunito-500-latin.woff2",
+        "assets/game-ky-thu/assets/fonts/baloo-800-vietnamese.woff2",
+        "assets/game-ky-thu/assets/fonts/baloo-800-latin.woff2",
+        "assets/game-ky-thu/assets/fonts/nunito-700-vietnamese.woff2",
+        "assets/game-ky-thu/assets/fonts/nunito-700-latin.woff2",
         "assets/game-ky-thu/assets/bg-level1.webp",
         "assets/game-ky-thu/assets/hero-male.webp",
         "assets/game-ky-thu/assets/hero-female.webp",
         "assets/game-xoe-thai/assets/fonts/fonts.css",
         "assets/game-xoe-thai/assets/canh-muong-lo.jpg",
         "assets/game-xoe-thai/assets/poster.jpg",
-        "assets/game-xoe-thai/assets/fonts/fonts.css",
-        "assets/game-xoe-thai/assets/fonts/bevn-800-vietnamese.woff2",
-        "assets/game-xoe-thai/assets/fonts/bevn-800-latin.woff2",
+        "assets/game-sac-mau/assets/fonts/fonts.css",
+        "assets/game-sac-mau/assets/fonts/bevn-800-vietnamese.woff2",
+        "assets/game-sac-mau/assets/fonts/bevn-800-latin.woff2",
         "assets/game-sac-mau/assets/bia-mo-dau.jpg",
         "assets/game-sac-mau/assets/nen-vinh-danh.jpg",
         "assets/game-sac-mau/assets/phuong-nghia-lo.jpg",
@@ -5193,11 +5283,45 @@
         try { return (navigator.maxTouchPoints > 0) && Math.min(screen.width, screen.height) < 600; }
         catch (e) { return false; }
       }
+      function clearGameRotSize(ov) {
+        ov.style.width = ""; ov.style.height = ""; ov.style.transform = "";
+      }
+      /* Đẩy một sự kiện resize VÀO TRONG khung game sau khi khung đổi
+         kích thước/hướng: các game 3D nghe sự kiện này để cập nhật lại
+         renderer + tỉ lệ camera theo khung mới. Một số webview không
+         tự bắn resize vào khung con khi trang cha đổi kích thước bằng
+         CSS nên phải nhắc tay, kẻo canvas giữ tỉ lệ cũ và hình bị kéo
+         méo (nhà cao bất thường) như ảnh chụp iPhone 04/12. */
+      function pokeGameResize() {
+        var fr = $("#biggame-frame"); if (!fr) return;
+        [40, 320, 900].forEach(function (ms) {
+          setTimeout(function () {
+            try {
+              var w = fr.contentWindow;
+              if (w) w.dispatchEvent(new w.Event("resize"));
+            } catch (e) {}
+          }, ms);
+        });
+      }
       function applyGameRotation() {
         var ov = $("#biggame-overlay"); if (!ov) return;
-        if (!bgCurrentKey || !ov.classList.contains("on")) { ov.classList.remove("lc-rot"); return; }
+        if (!bgCurrentKey || !ov.classList.contains("on")) { ov.classList.remove("lc-rot"); clearGameRotSize(ov); return; }
         var portrait = window.innerHeight > window.innerWidth;
-        ov.classList.toggle("lc-rot", !!(gameIsPhone() && portrait));
+        var rot = !!(gameIsPhone() && portrait);
+        ov.classList.toggle("lc-rot", rot);
+        if (rot) {
+          /* Ghim kích thước lớp phủ xoay bằng SỐ PIXEL ĐO THẬT của
+             vùng hiển thị (rộng = chiều cao máy, cao = chiều rộng máy)
+             thay vì chỉ dựa vào dvh/dvw: trên iPhone Safari hai đơn vị
+             đó lệch nhau theo thanh công cụ khiến khung xoay không lấp
+             đầy màn hình và tỉ lệ khung lệch với tỉ lệ canvas. */
+          ov.style.width = window.innerHeight + "px";
+          ov.style.height = window.innerWidth + "px";
+          ov.style.transform = "translateX(" + window.innerWidth + "px) rotate(90deg)";
+        } else {
+          clearGameRotSize(ov);
+        }
+        pokeGameResize();
       }
       /* Trường hợp lai: máy VÀO ĐƯỢC fullscreen nhưng khóa hướng ngang
          bị từ chối (vd người dùng tắt tự xoay) — máy vẫn dọc mà lớp
@@ -5251,6 +5375,7 @@
         var ov = $("#biggame-overlay"), fr = $("#biggame-frame");
         ov.classList.remove("on");
         ov.classList.remove("lc-rot");
+        clearGameRotSize(ov);
         stopBigGameWatch();
         bgCurrentKey = null;
         setBigGameLoadingState("loading");
@@ -5281,7 +5406,26 @@
         var fr = $("#biggame-frame");
         if (!fr || e.source !== fr.contentWindow) return;
         var d = e.data;
-        if (!d || d.vhGameProgress !== 1 || !BIG_GAMES[d.game]) return;
+        if (!d || !BIG_GAMES[d.game]) return;
+        /* v109 — kênh LƯU VÁN DỞ của game lớn: game gửi trạng thái ván
+           (vhGameSave, save=null nghĩa là xóa ván — đã hoàn thành hoặc
+           chơi ván mới) và xin lại ván đã lưu khi mở game (vhGameLoad).
+           App giữ ván trong store.bigSave chung khóa localStorage với
+           Hộ chiếu nên tắt mạng / mở file offline vẫn khôi phục được. */
+        if (d.vhGameSave === 1) {
+          if (!store.bigSave) store.bigSave = {};
+          if (d.save) store.bigSave[d.game] = d.save;
+          else delete store.bigSave[d.game];
+          saveStore();
+          return;
+        }
+        if (d.vhGameLoad === 1) {
+          try {
+            e.source.postMessage({ vhGameSaveData: 1, game: d.game, save: (store.bigSave || {})[d.game] || null }, "*");
+          } catch (err) {}
+          return;
+        }
+        if (d.vhGameProgress !== 1) return;
         var b = store.big[d.game] || (store.big[d.game] = { plays: 0 });
         if (typeof d.score === "number" && (b.best == null || d.score > b.best)) b.best = d.score;
         if (typeof d.level === "number" && (b.level == null || d.level > b.level)) b.level = d.level;
@@ -5360,10 +5504,51 @@
         window.scrollTo({ top: 0 });
       }
       function startMiniGame(key) {
+        /* v110 — ĐÃ CÓ VÁN MINI ĐÃ LƯU thì KHÔNG bắt đầu ván mới ngay:
+           trước đây bấm "Chơi ngay" là các hàm vẽ ván mới gọi saveMiniRun()
+           và ghi đè im lặng lên ván đã lưu (học sinh mất ván dở không một
+           lời cảnh báo). Nay hiện hộp lựa chọn "Chơi tiếp ván đã lưu /
+           Chơi ván mới" giống 4 game lớn; chỉ khi học sinh tự chọn ván
+           mới thì ván cũ mới bị xóa. Mọi đường vào mini-game (nút "Chơi
+           ngay" ở mục Trò chơi, nút "Chơi lại" sau khi xong ván — lúc đó
+           ván dở đã được xóa nên vào thẳng) đều qua cổng này. */
+        if (store.miniRun && GAME_NAMES[store.miniRun.key]) { askMiniResume(key); return; }
+        beginMiniGame(key);
+      }
+      function beginMiniGame(key) {
         openGameRun();
         if (key === "doanTrangPhuc") startGameCostume();
         else if (key === "noiLeHoi") startGameMatch();
         else if (key === "sapXepCom") startGameOrder();
+      }
+      /* Hộp lựa chọn khi bấm "Chơi ngay" mà đang có ván mini đã lưu.
+         Ván đã lưu có thể thuộc chính game vừa bấm hoặc một mini-game
+         khác (kho chỉ giữ MỘT ván dở) — cả hai trường hợp đều hỏi trước,
+         không bao giờ tự xóa/ghi đè. */
+      function askMiniResume(wantKey) {
+        var mr = store.miniRun;
+        game = null;
+        openGameRun();
+        var txt = mr.key === wantKey
+          ? "💾 Em có một ván đang chơi dở: <b>" + esc(GAME_NAMES[mr.key]) + "</b> — " + esc(miniRunText(mr)) +
+            ". Chơi tiếp đúng chỗ đã dừng, hay chơi ván mới từ đầu?"
+          : "💾 Em đang có một ván chơi dở của game <b>" + esc(GAME_NAMES[mr.key]) + "</b> — " + esc(miniRunText(mr)) +
+            ". Chơi tiếp ván đó, hay bắt đầu game <b>" + esc(GAME_NAMES[wantKey] || "") + "</b> từ đầu? Chơi ván mới sẽ xóa ván dở kia.";
+        $("#game-run").innerHTML =
+          '<button class="back-btn" id="game-back">← Về trang Trò chơi</button>' +
+          '<div class="game-box"><div class="mini-resume-box">' +
+          '<p class="mini-resume-txt">' + txt + "</p>" +
+          '<div class="mini-resume-btns">' +
+          '<button type="button" class="btn" id="mini-resume-btn">▶ Chơi tiếp ván đã lưu</button>' +
+          '<button type="button" class="btn ghost" id="mini-new-btn">↻ Chơi ván mới</button>' +
+          "</div></div></div>";
+        var bk = $("#game-back");
+        if (bk) bk.addEventListener("click", backToGamesHome);
+        $("#mini-resume-btn").addEventListener("click", function () { resumeMiniGame(); });
+        $("#mini-new-btn").addEventListener("click", function () {
+          store.miniRun = null; saveStore();
+          beginMiniGame(wantKey);
+        });
       }
       function finishMiniGame(key, pct) {
         store.miniRun = null;
@@ -6819,7 +7004,7 @@
               } catch (e) {}
               location.reload();
             });
-            navigator.serviceWorker.register("sw.js").then(function (reg) {
+            navigator.serviceWorker.register("assets/sw.js").then(function (reg) {
               try { reg.update(); } catch (e) {}
             }).catch(function () {});
           } catch (e) {}
