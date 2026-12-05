@@ -601,6 +601,10 @@
         .vocab-table td.vm-mong{font-size:.97rem;}
         .vocab-table td.vt-thai{font-size:.97rem;}
       }
+      /* Dòng ghi nguồn dưới mỗi bảng từ vựng / nhóm thuật ngữ trong Góc
+         đa ngữ và khối nguồn ở đầu mỗi chế độ ngôn ngữ. */
+      .src-note{margin:0 0 14px;font-size:.86rem;color:var(--ink-soft);line-height:1.55;}
+      .bi-panel .src-note{margin-bottom:0;}
 
       .foot-note{text-align:center;color:var(--ink-soft);font-size:.9rem;margin-top:44px;text-shadow:0 1px 10px color-mix(in srgb,var(--bg) 85%,transparent),0 0 3px color-mix(in srgb,var(--bg) 80%,transparent);}
       .foot-note button{
@@ -1983,7 +1987,7 @@
       <!-- ============ GÓC ĐA NGỮ ============ -->
       <section class="view" id="view-songngu">
         <h2 class="section-title">Góc đa ngữ</h2>
-        <p class="section-sub">Thuật ngữ văn hóa bằng 4 thứ tiếng: <b>Việt · Thái · Mông · Dao</b>. Tiếng Việt và tiếng Thái đã có đủ nội dung, tiếng Mông đã có bảng từ vựng theo chủ đề; tiếng Dao đang cập nhật. Bấm chọn một ngôn ngữ để xem thuật ngữ theo ngôn ngữ đó.</p>
+        <p class="section-sub">Thuật ngữ văn hóa bằng 4 thứ tiếng: <b>Việt · Thái · Mông · Dao</b>. Cả 4 thứ tiếng đều đã có bảng từ vựng; mọi từ vựng chỉ lấy từ nguồn của tỉnh Lào Cai và ghi rõ nguồn ngay dưới mỗi bảng. Bấm chọn một ngôn ngữ để xem thuật ngữ theo ngôn ngữ đó.</p>
         <div class="lang-wrap" style="align-items:flex-start;margin-bottom:10px;">
           <div class="lang-toggle" role="group" aria-label="Chọn ngôn ngữ trong Góc đa ngữ">
             <button type="button" data-langbtn="vi">VIỆT</button>
@@ -2048,7 +2052,7 @@
 }</pre>
 
           <h3>Bổ sung tên gọi cho Góc đa ngữ</h3>
-          <p><b>Lưu ý phạm vi hiện tại:</b> Góc đa ngữ có 4 thứ tiếng <b>Việt · Thái · Mông · Dao</b>: nội dung <b>tiếng Thái</b> là thuật ngữ của Người Thái (trường <b>songNgu</b> trong hồ sơ Người Thái) kèm bảng từ vựng thường ngày 2 cột (mảng <b>TU_VUNG_THAI</b> trong dulieu.js, mỗi từ gồm <b>thai</b> — từ vựng tiếng Thái, <b>viet</b> — nghĩa tiếng Việt), <b>tiếng Mông</b> là bảng từ vựng 3 cột (mảng <b>TU_VUNG_MONG</b> trong dulieu.js, mỗi từ gồm <b>viet</b> — chữ tiếng Việt, <b>doc</b> — phiên âm cách đọc, <b>mong</b> — chữ Mông, <b>mach</b> — nhóm chủ đề). Tiếng Dao đang ở trạng thái <b>“đang cập nhật”</b> — chờ thầy cô có bản dịch đã kiểm chứng rồi mới nạp, app tuyệt đối không tự đoán dịch. Thuật ngữ đa ngữ CHỈ hiển thị trong mục Góc đa ngữ; hồ sơ dân tộc và các phần khác chỉ dùng tiếng Việt. Mỗi thuật ngữ cần ghi <b>mach</b> là mạch mà nó thuộc về (<i>trangPhuc, nhaO, leHoi, danCa, amThuc, nghe</i>) để app xếp vào đúng nhóm trong Góc đa ngữ. Ví dụ mẫu một thuật ngữ giữ nguyên tên gốc: <i>“Roóng Poọc”</i> — lễ hội xuống đồng. Thuật ngữ nào chưa rõ tên gốc thì <b>không thêm</b> — tuyệt đối không đoán tên.</p>
+          <p><b>Lưu ý phạm vi hiện tại:</b> Góc đa ngữ có 4 thứ tiếng <b>Việt · Thái · Mông · Dao</b>: nội dung <b>tiếng Thái</b> là thuật ngữ của Người Thái (trường <b>songNgu</b> trong hồ sơ Người Thái) kèm bảng từ vựng thường ngày 2 cột (mảng <b>TU_VUNG_THAI</b> trong dulieu.js, mỗi từ gồm <b>thai</b> — từ vựng tiếng Thái, <b>viet</b> — nghĩa tiếng Việt), <b>tiếng Mông</b> là bảng từ vựng 3 cột (mảng <b>TU_VUNG_MONG</b> trong dulieu.js, mỗi từ gồm <b>viet</b> — chữ tiếng Việt, <b>doc</b> — phiên âm cách đọc, <b>mong</b> — chữ Mông, <b>mach</b> — nhóm chủ đề, <b>nguon</b> — nguồn của từ), <b>tiếng Dao</b> là bảng từ vựng 14 mục (mảng <b>TU_VUNG_DAO</b> trong dulieu.js, mỗi mục gồm <b>viet</b>, <b>doc</b> — phiên âm theo nguồn Lào Cai, <b>nom</b> — chữ Nôm Dao, <b>mach</b>, <b>nguon</b>); phần từ giao tiếp hằng ngày của tiếng Dao đang bổ sung từ bộ tài liệu chữ Nôm Dao Yên Bái. Cả 4 thứ tiếng đều đã có bảng từ; mọi từ vựng đa ngữ CHỈ lấy từ nguồn của tỉnh Lào Cai và ghi nguồn ngay trong Góc đa ngữ (khối nguồn ở đầu mỗi chế độ ngôn ngữ và dòng “Nguồn: …” dưới mỗi bảng), app tuyệt đối không tự đoán dịch. Thuật ngữ đa ngữ CHỈ hiển thị trong mục Góc đa ngữ; hồ sơ dân tộc và các phần khác chỉ dùng tiếng Việt. Mỗi thuật ngữ cần ghi <b>mach</b> là mạch mà nó thuộc về (<i>trangPhuc, nhaO, leHoi, danCa, amThuc, nghe</i>) để app xếp vào đúng nhóm trong Góc đa ngữ. Ví dụ mẫu một thuật ngữ giữ nguyên tên gốc: <i>“Roóng Poọc”</i> — lễ hội xuống đồng. Thuật ngữ nào chưa rõ tên gốc thì <b>không thêm</b> — tuyệt đối không đoán tên.</p>
 
           <h3>Thêm file âm thanh thật (tiếng khèn, tiếng pí, hát Then…)</h3>
           <p>Trong mục <b>Dân ca &amp; nhạc cụ</b> của hồ sơ từng dân tộc có nút nghe âm thanh thật. Cách thêm file rất đơn giản, không cần sửa code:</p>
@@ -2360,7 +2364,7 @@
             if (!res || !res.ok) return null;
             return caches.keys().then(function (names) {
               var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v111");
+              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v112");
               return caches.open(target).then(function (c) {
                 try { return c.put(abs, res); } catch (e) { return null; }
               });
@@ -2694,10 +2698,12 @@
       /* ---------- Ngôn ngữ của Góc đa ngữ: VIỆT | THÁI | MÔNG | DAO (lưu trên thiết bị) ----------
          Nội dung đa ngữ CHỈ hiện trong mục Góc đa ngữ; mọi phần khác của app
          luôn dùng tiếng Việt, không còn nút đổi ngôn ngữ ở nơi khác.
-         Tiếng Mông ĐÃ có bảng từ vựng do thầy gửi (TU_VUNG_MONG trong
-         dulieu.js) — chế độ MÔNG hiện bảng đó, xem renderSongNguMong.
-         Tiếng Dao CHƯA có bản dịch — tuyệt đối không tự đoán dịch: chỉ
-         hiện dòng "Đang cập nhật", chờ thầy cô nạp bản dịch đã kiểm chứng. */
+         Tiếng Mông ĐÃ có bảng từ vựng (TU_VUNG_MONG trong dulieu.js) —
+         chế độ MÔNG hiện bảng đó, xem renderSongNguMong. Tiếng Dao ĐÃ có
+         bảng 14 mục nguồn Lào Cai (TU_VUNG_DAO) — chế độ DAO hiện bảng
+         đó, xem renderSongNguDao. Mọi từ vựng đa ngữ CHỈ lấy từ nguồn
+         của tỉnh Lào Cai, mỗi mục đều ghi trường nguon; tuyệt đối không
+         tự đoán dịch. */
       var LANG_KEY = "vhLaoCaiMoi_ngonNgu_v1";
       var CAC_NGON_NGU = ["vi", "thai", "hmong", "dao"];
       var langMode = "vi";
@@ -3320,7 +3326,7 @@
          metadata XMP của Adobe trong 5 bản Khắp, chuẩn MP3 44,1 kHz
          thông thường, bản lớn nhất nhẹ đi ~1/3).
          v92 — PHÁT ĐƯỢC KHI MẤT MẠNG. Kiểm chứng thật ở v91: nhạc ĐÃ
-         nằm trong kho lưu trên máy (service worker ở assets/sw.js đã
+         nằm trong kho lưu trên máy (service worker ở ./sw.js đã
          precache đủ 9 file vào Cache Storage ngay từ lượt cài), nhưng
          nút Nghe vẫn báo "Chưa phát được" khi mất mạng — vì trang
          chính nằm NGOÀI phạm vi phủ của service worker (worker chỉ
@@ -4948,7 +4954,7 @@
           }).then(function (names) {
             if (!resRef || !names) return null;
             var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-            if (!vh.length) vh = ["vh-laocai-v111"];
+            if (!vh.length) vh = ["vh-laocai-v112"];
             var abs = new URL(u, window.location.href).href;
             return Promise.all(vh.map(function (n) {
               return caches.open(n).then(function (c) {
@@ -4996,7 +5002,7 @@
         if (!/^https?:\/\//i.test(absUrl)) return;
         caches.keys().then(function (names) {
           var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-          if (!vh.length) vh = ["vh-laocai-v111"];
+          if (!vh.length) vh = ["vh-laocai-v112"];
           vh.forEach(function (n) {
             caches.open(n).then(function (c) {
               try {
@@ -6828,22 +6834,66 @@
       }
 
       /* ---------- Góc đa ngữ (mục riêng, 4 thứ tiếng: Việt · Thái · Mông · Dao) ---------- */
+      /* Dòng ghi nguồn dưới mỗi bảng/nhóm từ: gộp các nguồn duy nhất của
+         nhóm. Mọi từ vựng đa ngữ CHỈ lấy từ nguồn của tỉnh Lào Cai và
+         mỗi mục trong dulieu.js đều có trường nguon. */
+      function dongNguonHTML(terms) {
+        var seen = [], out = [];
+        terms.forEach(function (t) {
+          if (t.nguon && seen.indexOf(t.nguon) < 0) { seen.push(t.nguon); out.push(esc(t.nguon)); }
+        });
+        if (!out.length) return "";
+        return '<p class="src-note">Nguồn: ' + out.join("; ") + "</p>";
+      }
+      /* Khối nguồn ở đầu mỗi chế độ ngôn ngữ (NGUON_DA_NGU trong dulieu.js). */
+      function khoiNguonHTML(text) {
+        return text ? '<p class="src-note" style="margin-top:10px;">' + esc(text) + "</p>" : "";
+      }
       /* Chế độ MÔNG: bảng từ vựng tiếng Mông 3 cột (TU_VUNG_MONG trong
-         dulieu.js — dữ liệu thầy gửi, nhập đúng từng chữ), chia 6 nhóm
-         theo cùng 6 mạch như phần tiếng Thái. */
+         dulieu.js), chia 13 nhóm: 6 mạch chung như phần tiếng Thái và 7
+         nhóm bổ sung từ tài liệu bồi dưỡng Tiếng Hmông của Trường CĐSP
+         Lào Cai. Từ mới chưa có phiên âm riêng thì cột giữa hiện “—”. */
       function renderSongNguMong(box) {
-        var groups = THU_TU_MACH.map(function (k) {
+        var THU_TU_MONG = ["trangPhuc", "nhaO", "leHoi", "danCa", "amThuc", "nghe",
+          "nguoi", "giaoTiep", "doiSong", "conVat", "thienNhien", "amThucDoVat", "nhaHocDuong"];
+        var groups = THU_TU_MONG.map(function (k) {
           var terms = TU_VUNG_MONG.filter(function (t) { return t.mach === k; });
           if (!terms.length) return "";
           var rows = terms.map(function (t) {
-            return '<tr><td class="vm-viet">' + esc(t.viet) + '</td><td>' + esc(t.doc) + '</td><td class="vm-mong">' + esc(t.mong) + "</td></tr>";
+            return '<tr><td class="vm-viet">' + esc(t.viet) + '</td><td>' + (t.doc ? esc(t.doc) : "—") + '</td><td class="vm-mong">' + esc(t.mong) + "</td></tr>";
           }).join("");
-          return '<div class="cmp-block"><h3>' + machLabelHTML(k) + ' — ' + terms.length + ' từ</h3>' +
-            '<table class="vocab-table"><thead><tr><th>Chữ tiếng Việt</th><th>Phiên âm (cách đọc)</th><th>Chữ Mông</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+          var nhan = (typeof NHAN_MACH_MONG_BO_SUNG !== "undefined" && NHAN_MACH_MONG_BO_SUNG[k]) || machLabelHTML(k);
+          return '<div class="cmp-block"><h3>' + nhan + ' — ' + terms.length + ' từ</h3>' +
+            '<table class="vocab-table"><thead><tr><th>Chữ tiếng Việt</th><th>Phiên âm (cách đọc)</th><th>Chữ Mông</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+            dongNguonHTML(terms) + "</div>";
         }).join("");
         box.innerHTML =
           '<div class="bi-panel" style="margin-bottom:6px;"><h3>' + TU_VUNG_MONG.length + ' từ vựng tiếng Mông — chữ Việt, phiên âm và chữ Mông</h3>' +
-          '<p style="margin:6px 0 0;">Đọc cột giữa để biết cách phát âm, cột chữ Mông là chữ viết của từ đó.</p></div>' +
+          '<p style="margin:6px 0 0;">Đọc cột giữa để biết cách phát âm, cột chữ Mông là chữ viết của từ đó.</p>' +
+          khoiNguonHTML(typeof NGUON_DA_NGU !== "undefined" ? NGUON_DA_NGU.mong : "") + "</div>" +
+          groups;
+      }
+      /* Chế độ DAO: bảng từ vựng tiếng Dao (TU_VUNG_DAO trong dulieu.js) —
+         14 mục CHỈ từ nguồn tỉnh Lào Cai, chia 4 nhóm. Cột phiên âm ghi
+         theo đúng nguồn Lào Cai; mục nào nguồn không ghi chữ Nôm Dao thì
+         cột chữ Nôm hiện “—”. */
+      function renderSongNguDao(box) {
+        var THU_TU_DAO = ["giaoTiep", "trangPhuc", "leHoi", "vanHoa"];
+        var groups = THU_TU_DAO.map(function (k) {
+          var terms = TU_VUNG_DAO.filter(function (t) { return t.mach === k; });
+          if (!terms.length) return "";
+          var rows = terms.map(function (t) {
+            return '<tr><td class="vm-viet">' + esc(t.viet) + '</td><td class="vm-mong">' + esc(t.doc) + '</td><td>' + (t.nom ? esc(t.nom) : "—") + "</td></tr>";
+          }).join("");
+          var nhan = (typeof NHAN_MACH_DAO !== "undefined" && NHAN_MACH_DAO[k]) || machLabelHTML(k);
+          return '<div class="cmp-block"><h3>' + nhan + ' — ' + terms.length + ' mục</h3>' +
+            '<table class="vocab-table"><thead><tr><th>Chữ tiếng Việt</th><th>Phiên âm (theo nguồn Lào Cai)</th><th>Chữ Nôm Dao</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+            dongNguonHTML(terms) + "</div>";
+        }).join("");
+        box.innerHTML =
+          '<div class="bi-panel" style="margin-bottom:6px;"><h3>' + TU_VUNG_DAO.length + ' mục từ vựng tiếng Dao — nguồn Lào Cai</h3>' +
+          '<p style="margin:6px 0 0;">Cột phiên âm ghi theo đúng nguồn Lào Cai; cột chữ Nôm Dao chỉ hiện ở những mục mà nguồn có ghi chữ.</p>' +
+          khoiNguonHTML(typeof NGUON_DA_NGU !== "undefined" ? NGUON_DA_NGU.dao : "") + "</div>" +
           groups;
       }
       /* Bảng từ vựng tiếng Thái thường ngày 2 cột (TU_VUNG_THAI trong
@@ -6857,7 +6907,8 @@
           return '<tr><td class="vt-thai">' + esc(t.thai) + "</td><td>" + esc(t.viet) + "</td></tr>";
         }).join("");
         return '<div class="cmp-block"><h3>Từ vựng thường ngày — ' + TU_VUNG_THAI.length + ' từ</h3>' +
-          '<table class="vocab-table"><thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+          '<table class="vocab-table"><thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+          dongNguonHTML(TU_VUNG_THAI) + "</div>";
       }
       function renderSongNgu() {
         var box = $("#songngu-content"); if (!box) return;
@@ -6865,25 +6916,29 @@
           renderSongNguMong(box);
           return;
         }
+        if (langMode === "dao" && typeof TU_VUNG_DAO !== "undefined" && TU_VUNG_DAO.length) {
+          renderSongNguDao(box);
+          return;
+        }
         var dt = timDanToc("thai");
         if (!dt || !dt.songNgu || !dt.songNgu.length) {
           box.innerHTML = '<div class="empty-note">Thầy đang bổ sung nội dung này.</div>';
           return;
         }
-        var groups = THU_TU_MACH.map(function (k) {
+        var THU_TU_SONGNGU = ["xungGoi"].concat(THU_TU_MACH);
+        var groups = THU_TU_SONGNGU.map(function (k) {
           var terms = dt.songNgu.filter(function (t) { return t.mach === k; });
           if (!terms.length) return "";
-          return '<div class="cmp-block"><h3>' + machLabelHTML(k) + ' — ' + terms.length + ' thuật ngữ</h3>' +
-            '<div class="bi-grid cols3">' + terms.map(termPairHTML).join("") + "</div></div>";
+          var nhan = k === "xungGoi" ? "Người &amp; xưng gọi" : machLabelHTML(k);
+          return '<div class="cmp-block"><h3>' + nhan + ' — ' + terms.length + ' thuật ngữ</h3>' +
+            '<div class="bi-grid cols3">' + terms.map(termPairHTML).join("") + "</div>" +
+            dongNguonHTML(terms) + "</div>";
         }).join("");
-        var note = "";
-        if (langMode === "dao") {
-          note = '<div class="empty-note" style="margin-bottom:14px;">Phần <b>tiếng Dao</b> đang cập nhật — chờ bản dịch từ thầy cô. Trước mắt em xem thuật ngữ bằng tiếng Việt; khi có bản dịch đã kiểm chứng, dòng tiếng Dao sẽ được bổ sung.</div>';
-        }
         box.innerHTML =
           '<div class="bi-panel" style="margin-bottom:6px;"><h3>' + dt.songNgu.length + ' thuật ngữ văn hóa của Người Thái — tiếng Việt và tiếng Thái</h3>' +
-          '<p style="margin:6px 0 0;">Tiếng Mông đã có bảng từ vựng riêng (bấm nút MÔNG ở trên để xem); tiếng Dao đang cập nhật.</p></div>' +
-          note + groups + tuVungThaiHTML();
+          '<p style="margin:6px 0 0;">Tiếng Mông và tiếng Dao đã có bảng từ vựng riêng (bấm nút MÔNG / DAO ở trên để xem).</p>' +
+          khoiNguonHTML(typeof NGUON_DA_NGU !== "undefined" ? NGUON_DA_NGU.thai : "") + "</div>" +
+          groups + tuVungThaiHTML();
       }
 
       /* ---------- Khởi tạo ---------- */
