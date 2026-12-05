@@ -2011,6 +2011,11 @@
           Về trang chủ
         </button>
         <h2 class="section-title" style="margin-top:0;">Dành cho thầy cô — Thêm dân tộc mới</h2>
+        <div class="guide" style="margin-bottom:22px;">
+          <h3>Góp tài liệu cho kho tư liệu chung</h3>
+          <p>Quý thầy cô có tư liệu văn hóa các dân tộc Lào Cai (bài viết, ảnh, nhạc, trò chơi, hoạt động học tập) hãy gửi đóng góp tại đây. Mọi tài liệu đều được thầy Phạm Tất Thắng kiểm duyệt trước khi đưa vào ứng dụng; tài liệu được duyệt sẽ ghi rõ nguồn đóng góp. Cần kết nối mạng để gửi tài liệu.</p>
+          <p style="margin:16px 0 0;"><a class="btn" href="https://forms.gle/gSJAD1sg79u7MbRu9" target="_blank" rel="noopener">📤 Góp tài liệu cho Lào Cai Culture</a></p>
+        </div>
         <div class="guide">
           <h3>Bước 1 — Mở file dữ liệu</h3>
           <p>Mở file <b>dulieu.js</b> (nằm trong thư mục <b>assets</b> của app) bằng bất kỳ trình soạn thảo văn bản nào. Đầu file đã có sẵn phần hướng dẫn.</p>
@@ -2355,7 +2360,7 @@
             if (!res || !res.ok) return null;
             return caches.keys().then(function (names) {
               var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v110");
+              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v111");
               return caches.open(target).then(function (c) {
                 try { return c.put(abs, res); } catch (e) { return null; }
               });
@@ -4943,7 +4948,7 @@
           }).then(function (names) {
             if (!resRef || !names) return null;
             var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-            if (!vh.length) vh = ["vh-laocai-v110"];
+            if (!vh.length) vh = ["vh-laocai-v111"];
             var abs = new URL(u, window.location.href).href;
             return Promise.all(vh.map(function (n) {
               return caches.open(n).then(function (c) {
@@ -4991,7 +4996,7 @@
         if (!/^https?:\/\//i.test(absUrl)) return;
         caches.keys().then(function (names) {
           var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-          if (!vh.length) vh = ["vh-laocai-v110"];
+          if (!vh.length) vh = ["vh-laocai-v111"];
           vh.forEach(function (n) {
             caches.open(n).then(function (c) {
               try {
@@ -7004,7 +7009,7 @@
               } catch (e) {}
               location.reload();
             });
-            navigator.serviceWorker.register("assets/sw.js").then(function (reg) {
+            navigator.serviceWorker.register("./sw.js").then(function (reg) {
               try { reg.update(); } catch (e) {}
             }).catch(function () {});
           } catch (e) {}
