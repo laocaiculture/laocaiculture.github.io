@@ -3916,6 +3916,12 @@ const DON_VI_XA_PHUONG = [
     "chucVu": "Phó Bí thư Thường trực",
     "truSo": "HĐND-UBND",
     "diaChi": "Thôn Tòng Chú 3, xã Cốc San, tỉnh Lào Cai"
+   },
+   {
+    "ten": "Trần Thái Học",
+    "chucVu": "Phó Bí thư, Chủ tịch UBND xã",
+    "truSo": "Trung tâm Phục vụ hành chính công",
+    "diaChi": "Thôn Tòng Chú 3, xã Cốc San, tỉnh Lào Cai"
    }
   ]
  },
