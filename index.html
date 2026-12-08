@@ -601,10 +601,6 @@
         .vocab-table td.vm-mong{font-size:.97rem;}
         .vocab-table td.vt-thai{font-size:.97rem;}
       }
-      /* Dòng ghi nguồn dưới mỗi bảng từ vựng / nhóm thuật ngữ trong Góc
-         đa ngữ và khối nguồn ở đầu mỗi chế độ ngôn ngữ. */
-      .src-note{margin:0 0 14px;font-size:.86rem;color:var(--ink-soft);line-height:1.55;}
-      .bi-panel .src-note{margin-bottom:0;}
 
       .foot-note{text-align:center;color:var(--ink-soft);font-size:.9rem;margin-top:44px;text-shadow:0 1px 10px color-mix(in srgb,var(--bg) 85%,transparent),0 0 3px color-mix(in srgb,var(--bg) 80%,transparent);}
       .foot-note button{
@@ -706,50 +702,6 @@
       #biggame-overlay.lc-rot #biggame-title{font-size:.95rem;}
       #biggame-overlay.lc-rot #biggame-close,
       #biggame-overlay.lc-rot #biggame-fs{padding:6px 12px;font-size:.9rem;}
-      /* v107 — THANH ĐẦU PHỦ LÊN KHUNG GAME khi xoay ngang ép (.lc-rot)
-         hoặc điện thoại nằm ngang thật (màn thấp): trước đây thanh đầu
-         chiếm một dải riêng (khi xoay 90° thành dải dọc bên phải chứa
-         tiêu đề + nút Thoát) nên khung game không lấp đầy màn hình và
-         canvas bị lệch tỉ lệ. Nay thanh đầu nằm PHỦ trên mép trên của
-         khung game (nền mờ dần xuống trong suốt, không bắt chạm trừ
-         trên chính các nút), khung game chiếm trọn 100% lớp phủ. */
-      #biggame-overlay.lc-rot #biggame-bar{
-        position:absolute;top:0;left:0;right:0;z-index:6;
-        background:linear-gradient(180deg, rgba(7,24,14,.85), rgba(7,24,14,.45) 70%, rgba(7,24,14,0));
-        padding:5px 10px;pointer-events:none;
-      }
-      #biggame-overlay.lc-rot #biggame-title{font-size:.85rem;text-shadow:0 1px 5px rgba(0,0,0,.85);}
-      #biggame-overlay.lc-rot #biggame-close,
-      #biggame-overlay.lc-rot #biggame-fs{pointer-events:auto;min-height:44px;padding:5px 12px;font-size:.88rem;box-shadow:0 2px 10px rgba(0,0,0,.45);}
-      /* v108 — DỜI CỤM NÚT APP KHỎI GÓC PHẢI-TRÊN của khung ngang:
-         minimap của Xòe Thái chiếm x738–834, y10–106 (khung 844×390,
-         minimap 96px ở right:10) — nút Thoát cũ nằm đúng góc đó, che
-         ~41% minimap (đo kiểm chứng v107: chồng 3.744/9.216 px²). Nay
-         hai nút XẾP DỌC ở cột ngay bên trái minimap, mép phải nút cách
-         mép phải khung 114px (= minimap 96 + lề 10 + hở 8, đúng với
-         mọi bề rộng khung): Thoát game ở dải trên trống y5–49 (bảng
-         nhiệm vụ của Xòe kết thúc ở x~506, nút bắt đầu ở x~600);
-         Toàn màn hình ngay dưới y60–104 — vẫn ở trên thanh vùng
-         (top:112) của Xòe, và rời khỏi hàng trên cùng nơi Kỳ Thú đặt
-         thẻ Mạng, Sắc Màu đặt thẻ điểm. Tiêu đề vẫn ở góc trái như cũ. */
-      #biggame-overlay.lc-rot #biggame-close{position:absolute;top:5px;right:114px;}
-      #biggame-overlay.lc-rot #biggame-fs{position:absolute;top:60px;right:114px;background:rgba(10,26,17,.55);}
-      @media (orientation: landscape) and (max-height: 540px){
-        #biggame-overlay #biggame-bar{
-          position:absolute;top:0;left:0;right:0;z-index:6;
-          background:linear-gradient(180deg, rgba(7,24,14,.85), rgba(7,24,14,.45) 70%, rgba(7,24,14,0));
-          padding:5px 10px;pointer-events:none;
-        }
-        #biggame-overlay #biggame-title{font-size:.85rem;text-shadow:0 1px 5px rgba(0,0,0,.85);}
-        #biggame-overlay #biggame-close,
-        #biggame-overlay #biggame-fs{pointer-events:auto;min-height:44px;padding:5px 12px;font-size:.88rem;box-shadow:0 2px 10px rgba(0,0,0,.45);}
-        /* v108 — như khối .lc-rot ở trên: cụm nút xếp dọc ở cột bên
-           trái minimap (mép phải cách mép phải khung 114px), Thoát
-           game y5–49, Toàn màn hình y60–104, khỏi vùng minimap và
-           khỏi hàng thẻ Mạng / thẻ điểm của các game. */
-        #biggame-overlay #biggame-close{position:absolute;top:5px;right:114px;}
-        #biggame-overlay #biggame-fs{position:absolute;top:60px;right:114px;background:rgba(10,26,17,.55);}
-      }
       #biggame-bar{position:relative;z-index:3;}
       /* Màn hình chờ khi mở game lớn: trước đây khung game chỉ là một màu
          đen trống trong lúc tải mấy MB hình/3D, học sinh tưởng app bị treo.
@@ -772,17 +724,6 @@
         background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);
         padding:28px;box-shadow:var(--shadow);max-width:880px;
       }
-      /* v110 — hộp lựa chọn Chơi tiếp / Chơi ván mới của mini-game,
-         cùng kiểu với hộp của 4 game lớn. */
-      .mini-resume-box{
-        background:var(--bg-soft);border:3px solid var(--vang);border-radius:18px;
-        padding:18px 20px;text-align:center;max-width:560px;margin:6px auto;
-      }
-      .mini-resume-txt{margin:0 0 14px;font-weight:700;font-size:1.05rem;line-height:1.55;color:var(--ink);}
-      .mini-resume-txt b{color:var(--cham-deep);}
-      @media (prefers-color-scheme: dark){ .mini-resume-txt b{color:var(--cham);} }
-      .mini-resume-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
-      .mini-resume-btns .btn{min-height:50px;}
       .desc-box{
         font-size:clamp(1.08rem,2.6vw,1.3rem);font-weight:600;line-height:1.55;
         background:var(--bg-soft);border-left:6px solid var(--vang);border-radius:12px;
@@ -1987,7 +1928,7 @@
       <!-- ============ GÓC ĐA NGỮ ============ -->
       <section class="view" id="view-songngu">
         <h2 class="section-title">Góc đa ngữ</h2>
-        <p class="section-sub">Thuật ngữ văn hóa bằng 4 thứ tiếng: <b>Việt · Thái · Mông · Dao</b>. Cả 4 thứ tiếng đều đã có bảng từ vựng; mọi từ vựng chỉ lấy từ nguồn của tỉnh Lào Cai và ghi rõ nguồn ngay dưới mỗi bảng. Bấm chọn một ngôn ngữ để xem thuật ngữ theo ngôn ngữ đó.</p>
+        <p class="section-sub">Thuật ngữ văn hóa bằng 4 thứ tiếng: <b>Việt · Thái · Mông · Dao</b>. Tiếng Việt và tiếng Thái đã có đủ nội dung, tiếng Mông đã có bảng từ vựng theo chủ đề; tiếng Dao đang cập nhật. Bấm chọn một ngôn ngữ để xem thuật ngữ theo ngôn ngữ đó.</p>
         <div class="lang-wrap" style="align-items:flex-start;margin-bottom:10px;">
           <div class="lang-toggle" role="group" aria-label="Chọn ngôn ngữ trong Góc đa ngữ">
             <button type="button" data-langbtn="vi">VIỆT</button>
@@ -2015,11 +1956,6 @@
           Về trang chủ
         </button>
         <h2 class="section-title" style="margin-top:0;">Dành cho thầy cô — Thêm dân tộc mới</h2>
-        <div class="guide" style="margin-bottom:22px;">
-          <h3>Góp tài liệu cho kho tư liệu chung</h3>
-          <p>Quý thầy cô có tư liệu văn hóa các dân tộc Lào Cai (bài viết, ảnh, nhạc, trò chơi, hoạt động học tập) hãy gửi đóng góp tại đây. Mọi tài liệu đều được thầy Phạm Tất Thắng kiểm duyệt trước khi đưa vào ứng dụng; tài liệu được duyệt sẽ ghi rõ nguồn đóng góp. Cần kết nối mạng để gửi tài liệu.</p>
-          <p style="margin:16px 0 0;"><a class="btn" href="https://forms.gle/gSJAD1sg79u7MbRu9" target="_blank" rel="noopener">📤 Góp tài liệu cho Lào Cai Culture</a></p>
-        </div>
         <div class="guide">
           <h3>Bước 1 — Mở file dữ liệu</h3>
           <p>Mở file <b>dulieu.js</b> (nằm trong thư mục <b>assets</b> của app) bằng bất kỳ trình soạn thảo văn bản nào. Đầu file đã có sẵn phần hướng dẫn.</p>
@@ -2052,7 +1988,7 @@
 }</pre>
 
           <h3>Bổ sung tên gọi cho Góc đa ngữ</h3>
-          <p><b>Lưu ý phạm vi hiện tại:</b> Góc đa ngữ có 4 thứ tiếng <b>Việt · Thái · Mông · Dao</b>: nội dung <b>tiếng Thái</b> là thuật ngữ của Người Thái (trường <b>songNgu</b> trong hồ sơ Người Thái) kèm bảng từ vựng thường ngày 2 cột (mảng <b>TU_VUNG_THAI</b> trong dulieu.js, mỗi từ gồm <b>thai</b> — từ vựng tiếng Thái, <b>viet</b> — nghĩa tiếng Việt), <b>tiếng Mông</b> là bảng từ vựng 3 cột (mảng <b>TU_VUNG_MONG</b> trong dulieu.js, mỗi từ gồm <b>viet</b> — chữ tiếng Việt, <b>doc</b> — phiên âm cách đọc, <b>mong</b> — chữ Mông, <b>mach</b> — nhóm chủ đề, <b>nguon</b> — nguồn của từ), <b>tiếng Dao</b> là bảng từ vựng 14 mục (mảng <b>TU_VUNG_DAO</b> trong dulieu.js, mỗi mục gồm <b>viet</b>, <b>doc</b> — phiên âm theo nguồn Lào Cai, <b>nom</b> — chữ Nôm Dao, <b>mach</b>, <b>nguon</b>); phần từ giao tiếp hằng ngày của tiếng Dao đang bổ sung từ bộ tài liệu chữ Nôm Dao Yên Bái. Cả 4 thứ tiếng đều đã có bảng từ; mọi từ vựng đa ngữ CHỈ lấy từ nguồn của tỉnh Lào Cai và ghi nguồn ngay trong Góc đa ngữ (khối nguồn ở đầu mỗi chế độ ngôn ngữ và dòng “Nguồn: …” dưới mỗi bảng), app tuyệt đối không tự đoán dịch. Thuật ngữ đa ngữ CHỈ hiển thị trong mục Góc đa ngữ; hồ sơ dân tộc và các phần khác chỉ dùng tiếng Việt. Mỗi thuật ngữ cần ghi <b>mach</b> là mạch mà nó thuộc về (<i>trangPhuc, nhaO, leHoi, danCa, amThuc, nghe</i>) để app xếp vào đúng nhóm trong Góc đa ngữ. Ví dụ mẫu một thuật ngữ giữ nguyên tên gốc: <i>“Roóng Poọc”</i> — lễ hội xuống đồng. Thuật ngữ nào chưa rõ tên gốc thì <b>không thêm</b> — tuyệt đối không đoán tên.</p>
+          <p><b>Lưu ý phạm vi hiện tại:</b> Góc đa ngữ có 4 thứ tiếng <b>Việt · Thái · Mông · Dao</b>: nội dung <b>tiếng Thái</b> là thuật ngữ của Người Thái (trường <b>songNgu</b> trong hồ sơ Người Thái) kèm bảng từ vựng thường ngày 2 cột (mảng <b>TU_VUNG_THAI</b> trong dulieu.js, mỗi từ gồm <b>thai</b> — từ vựng tiếng Thái, <b>viet</b> — nghĩa tiếng Việt), <b>tiếng Mông</b> là bảng từ vựng 3 cột (mảng <b>TU_VUNG_MONG</b> trong dulieu.js, mỗi từ gồm <b>viet</b> — chữ tiếng Việt, <b>doc</b> — phiên âm cách đọc, <b>mong</b> — chữ Mông, <b>mach</b> — nhóm chủ đề). Tiếng Dao đang ở trạng thái <b>“đang cập nhật”</b> — chờ thầy cô có bản dịch đã kiểm chứng rồi mới nạp, app tuyệt đối không tự đoán dịch. Thuật ngữ đa ngữ CHỈ hiển thị trong mục Góc đa ngữ; hồ sơ dân tộc và các phần khác chỉ dùng tiếng Việt. Mỗi thuật ngữ cần ghi <b>mach</b> là mạch mà nó thuộc về (<i>trangPhuc, nhaO, leHoi, danCa, amThuc, nghe</i>) để app xếp vào đúng nhóm trong Góc đa ngữ. Ví dụ mẫu một thuật ngữ giữ nguyên tên gốc: <i>“Roóng Poọc”</i> — lễ hội xuống đồng. Thuật ngữ nào chưa rõ tên gốc thì <b>không thêm</b> — tuyệt đối không đoán tên.</p>
 
           <h3>Thêm file âm thanh thật (tiếng khèn, tiếng pí, hát Then…)</h3>
           <p>Trong mục <b>Dân ca &amp; nhạc cụ</b> của hồ sơ từng dân tộc có nút nghe âm thanh thật. Cách thêm file rất đơn giản, không cần sửa code:</p>
@@ -2364,7 +2300,7 @@
             if (!res || !res.ok) return null;
             return caches.keys().then(function (names) {
               var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v112");
+              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v106");
               return caches.open(target).then(function (c) {
                 try { return c.put(abs, res); } catch (e) { return null; }
               });
@@ -2674,12 +2610,7 @@
            postMessage). Tất cả nằm chung một khóa localStorage với hộ
            chiếu nên máy cũ nâng cấp lên không mất dữ liệu đã lưu. */
         pos: null, quizRun: null, cauSai: [], quizStats: { bai: 0, cau: 0, dung: 0 },
-        miniRun: null, big: {},
-        /* v109 — VÁN ĐANG CHƠI DỞ của 4 game lớn: mỗi game tự gửi trạng
-           thái ván (vhGameSave) về app qua postMessage, app giữ ở đây
-           chung khóa lưu với Hộ chiếu; mở lại game, game xin lại
-           (vhGameLoad) và hiện "Chơi tiếp ván đã lưu / Chơi ván mới". */
-        bigSave: {}
+        miniRun: null, big: {}
       };
       try {
         var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
@@ -2689,7 +2620,6 @@
           store.pos = saved.pos || null; store.quizRun = saved.quizRun || null;
           store.cauSai = saved.cauSai || []; store.miniRun = saved.miniRun || null;
           store.big = saved.big || {};
-          store.bigSave = saved.bigSave || {};
           if (saved.quizStats) store.quizStats = saved.quizStats;
         }
       } catch (e) {}
@@ -2698,12 +2628,10 @@
       /* ---------- Ngôn ngữ của Góc đa ngữ: VIỆT | THÁI | MÔNG | DAO (lưu trên thiết bị) ----------
          Nội dung đa ngữ CHỈ hiện trong mục Góc đa ngữ; mọi phần khác của app
          luôn dùng tiếng Việt, không còn nút đổi ngôn ngữ ở nơi khác.
-         Tiếng Mông ĐÃ có bảng từ vựng (TU_VUNG_MONG trong dulieu.js) —
-         chế độ MÔNG hiện bảng đó, xem renderSongNguMong. Tiếng Dao ĐÃ có
-         bảng 14 mục nguồn Lào Cai (TU_VUNG_DAO) — chế độ DAO hiện bảng
-         đó, xem renderSongNguDao. Mọi từ vựng đa ngữ CHỈ lấy từ nguồn
-         của tỉnh Lào Cai, mỗi mục đều ghi trường nguon; tuyệt đối không
-         tự đoán dịch. */
+         Tiếng Mông ĐÃ có bảng từ vựng do thầy gửi (TU_VUNG_MONG trong
+         dulieu.js) — chế độ MÔNG hiện bảng đó, xem renderSongNguMong.
+         Tiếng Dao CHƯA có bản dịch — tuyệt đối không tự đoán dịch: chỉ
+         hiện dòng "Đang cập nhật", chờ thầy cô nạp bản dịch đã kiểm chứng. */
       var LANG_KEY = "vhLaoCaiMoi_ngonNgu_v1";
       var CAC_NGON_NGU = ["vi", "thai", "hmong", "dao"];
       var langMode = "vi";
@@ -2759,12 +2687,6 @@
          mục, mở hồ sơ hay đổi mạch đều ghi lại vị trí vào store.pos. */
       var curView = "home", curMapTab = "xa";
       function luuViTri() {
-        /* Trang chủ KHÔNG ghi đè vị trí: pos luôn giữ chỗ học dở gần nhất
-           (hồ sơ/mục đang xem) để thẻ "Học tiếp chỗ đang dở" và nút Học tiếp
-           còn quay về đúng chỗ kể cả sau khi ghé trang chủ hoặc tải lại
-           trang tại trang chủ. Trước đây ghi vô điều kiện nên vào trang chủ
-           là pos thành {view:"home"} và vị trí học dở bị mất. */
-        if (curView === "home") return;
         var p = { view: curView, ts: Date.now() };
         if (curView === "hoso" && curEthnic) { p.dt = curEthnic.id; p.mach = curMach; }
         if (curView === "bando") p.mapTab = curMapTab;
@@ -3326,7 +3248,7 @@
          metadata XMP của Adobe trong 5 bản Khắp, chuẩn MP3 44,1 kHz
          thông thường, bản lớn nhất nhẹ đi ~1/3).
          v92 — PHÁT ĐƯỢC KHI MẤT MẠNG. Kiểm chứng thật ở v91: nhạc ĐÃ
-         nằm trong kho lưu trên máy (service worker ở ./sw.js đã
+         nằm trong kho lưu trên máy (service worker ở sw.js đã
          precache đủ 9 file vào Cache Storage ngay từ lượt cài), nhưng
          nút Nghe vẫn báo "Chưa phát được" khi mất mạng — vì trang
          chính nằm NGOÀI phạm vi phủ của service worker (worker chỉ
@@ -4728,34 +4650,8 @@
         sapXepCom: "Sắp xếp bước làm cốm Tú Lệ"
       };
       var game = null;
-      function backBtnHTML() { return '<button class="back-btn" id="game-back">← Về trang Trò chơi</button>' +
-        /* v109 — nút LƯU VÁN thủ công cho mini-game: học sinh tự bấm lưu
-           khi phải dừng giữa ván (hết tiết), kèm thông báo "Đã lưu ván". */
-        '<button class="back-btn" id="game-save" style="margin-left:8px;background:var(--xanh);color:#fff;border-color:var(--xanh);">💾 Lưu ván</button>'; }
-      /* Thông báo ngắn dùng chung cho nút Lưu ván (mini-game phía app). */
-      function vhToast(msg) {
-        var t = document.getElementById("vh-toast");
-        if (!t) {
-          t = document.createElement("div");
-          t.id = "vh-toast";
-          t.setAttribute("role", "status");
-          t.style.cssText = "position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(16px);background:#123524;color:#fff;font-weight:800;font-size:1rem;line-height:1.35;padding:12px 22px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.35);z-index:3000;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:92vw;text-align:center;";
-          document.body.appendChild(t);
-        }
-        t.textContent = msg;
-        if (t._h) clearTimeout(t._h);
-        requestAnimationFrame(function () { t.style.opacity = "1"; t.style.transform = "translateX(-50%) translateY(0)"; });
-        t._h = setTimeout(function () { t.style.opacity = "0"; t.style.transform = "translateX(-50%) translateY(16px)"; }, 2400);
-      }
-      function wireGameBack() {
-        var b = $("#game-back"); if (b) b.addEventListener("click", backToGamesHome);
-        var sv = $("#game-save");
-        if (sv) sv.addEventListener("click", function () {
-          if (!game || $("#game-run .quiz-result")) { vhToast("Ván đã kết thúc — không còn ván dở để lưu."); return; }
-          saveMiniRun();
-          vhToast("💾 Đã lưu ván! Lần sau mở game, chọn Chơi tiếp là chơi đúng chỗ này.");
-        });
-      }
+      function backBtnHTML() { return '<button class="back-btn" id="game-back">← Về trang Trò chơi</button>'; }
+      function wireGameBack() { var b = $("#game-back"); if (b) b.addEventListener("click", backToGamesHome); }
       function backToGamesHome() {
         game = null;
         var r = $("#game-run"); if (r) r.style.display = "none";
@@ -4954,7 +4850,7 @@
           }).then(function (names) {
             if (!resRef || !names) return null;
             var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-            if (!vh.length) vh = ["vh-laocai-v112"];
+            if (!vh.length) vh = ["vh-laocai-v106"];
             var abs = new URL(u, window.location.href).href;
             return Promise.all(vh.map(function (n) {
               return caches.open(n).then(function (c) {
@@ -5002,7 +4898,7 @@
         if (!/^https?:\/\//i.test(absUrl)) return;
         caches.keys().then(function (names) {
           var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-          if (!vh.length) vh = ["vh-laocai-v112"];
+          if (!vh.length) vh = ["vh-laocai-v106"];
           vh.forEach(function (n) {
             caches.open(n).then(function (c) {
               try {
@@ -5107,9 +5003,6 @@
       var bgFrameEl = $("#biggame-frame");
       if (bgFrameEl) bgFrameEl.addEventListener("load", function () {
         bgFrameLoaded = true;
-        /* Game vừa nạp xong trong khung đã xoay: nhắc nó đo lại kích
-           thước khung để renderer/camere khớp tỉ lệ hiển thị thật. */
-        pokeGameResize();
         var r = bigGameFrameReady();
         if (r === true) { stopBigGameWatch(); showBigGameLoading(false); }
         /* r === "unknown": môi trường nhúng không cho đọc tài liệu trong
@@ -5148,7 +5041,7 @@
         "assets/game-xoe-thai/index.html",
         "assets/game-xoe-thai/assets/three.min.js",
         "assets/game-huong-com/index.html",
-        "assets/game-huong-com/assets/three.min.js",
+        "assets/game-ky-thu/assets/three.min.js",
         "assets/game-sac-mau/index.html"
       ];
       /* ĐỢT 2 — phần "trang trí" mở màn: phông chữ + ảnh nền/áp phích.
@@ -5157,19 +5050,19 @@
          truyền với phần khởi động. */
       var BIG_GAME_EXTRA_URLS = [
         "assets/game-ky-thu/assets/fonts/fonts.css",
-        "assets/game-ky-thu/assets/fonts/baloo-800-vietnamese.woff2",
-        "assets/game-ky-thu/assets/fonts/baloo-800-latin.woff2",
-        "assets/game-ky-thu/assets/fonts/nunito-700-vietnamese.woff2",
-        "assets/game-ky-thu/assets/fonts/nunito-700-latin.woff2",
+        "assets/game-ky-thu/assets/fonts/baloo-600-vietnamese.woff2",
+        "assets/game-ky-thu/assets/fonts/baloo-600-latin.woff2",
+        "assets/game-ky-thu/assets/fonts/nunito-500-vietnamese.woff2",
+        "assets/game-ky-thu/assets/fonts/nunito-500-latin.woff2",
         "assets/game-ky-thu/assets/bg-level1.webp",
         "assets/game-ky-thu/assets/hero-male.webp",
         "assets/game-ky-thu/assets/hero-female.webp",
         "assets/game-xoe-thai/assets/fonts/fonts.css",
         "assets/game-xoe-thai/assets/canh-muong-lo.jpg",
         "assets/game-xoe-thai/assets/poster.jpg",
-        "assets/game-sac-mau/assets/fonts/fonts.css",
-        "assets/game-sac-mau/assets/fonts/bevn-800-vietnamese.woff2",
-        "assets/game-sac-mau/assets/fonts/bevn-800-latin.woff2",
+        "assets/game-xoe-thai/assets/fonts/fonts.css",
+        "assets/game-xoe-thai/assets/fonts/bevn-800-vietnamese.woff2",
+        "assets/game-xoe-thai/assets/fonts/bevn-800-latin.woff2",
         "assets/game-sac-mau/assets/bia-mo-dau.jpg",
         "assets/game-sac-mau/assets/nen-vinh-danh.jpg",
         "assets/game-sac-mau/assets/phuong-nghia-lo.jpg",
@@ -5294,45 +5187,11 @@
         try { return (navigator.maxTouchPoints > 0) && Math.min(screen.width, screen.height) < 600; }
         catch (e) { return false; }
       }
-      function clearGameRotSize(ov) {
-        ov.style.width = ""; ov.style.height = ""; ov.style.transform = "";
-      }
-      /* Đẩy một sự kiện resize VÀO TRONG khung game sau khi khung đổi
-         kích thước/hướng: các game 3D nghe sự kiện này để cập nhật lại
-         renderer + tỉ lệ camera theo khung mới. Một số webview không
-         tự bắn resize vào khung con khi trang cha đổi kích thước bằng
-         CSS nên phải nhắc tay, kẻo canvas giữ tỉ lệ cũ và hình bị kéo
-         méo (nhà cao bất thường) như ảnh chụp iPhone 04/12. */
-      function pokeGameResize() {
-        var fr = $("#biggame-frame"); if (!fr) return;
-        [40, 320, 900].forEach(function (ms) {
-          setTimeout(function () {
-            try {
-              var w = fr.contentWindow;
-              if (w) w.dispatchEvent(new w.Event("resize"));
-            } catch (e) {}
-          }, ms);
-        });
-      }
       function applyGameRotation() {
         var ov = $("#biggame-overlay"); if (!ov) return;
-        if (!bgCurrentKey || !ov.classList.contains("on")) { ov.classList.remove("lc-rot"); clearGameRotSize(ov); return; }
+        if (!bgCurrentKey || !ov.classList.contains("on")) { ov.classList.remove("lc-rot"); return; }
         var portrait = window.innerHeight > window.innerWidth;
-        var rot = !!(gameIsPhone() && portrait);
-        ov.classList.toggle("lc-rot", rot);
-        if (rot) {
-          /* Ghim kích thước lớp phủ xoay bằng SỐ PIXEL ĐO THẬT của
-             vùng hiển thị (rộng = chiều cao máy, cao = chiều rộng máy)
-             thay vì chỉ dựa vào dvh/dvw: trên iPhone Safari hai đơn vị
-             đó lệch nhau theo thanh công cụ khiến khung xoay không lấp
-             đầy màn hình và tỉ lệ khung lệch với tỉ lệ canvas. */
-          ov.style.width = window.innerHeight + "px";
-          ov.style.height = window.innerWidth + "px";
-          ov.style.transform = "translateX(" + window.innerWidth + "px) rotate(90deg)";
-        } else {
-          clearGameRotSize(ov);
-        }
-        pokeGameResize();
+        ov.classList.toggle("lc-rot", !!(gameIsPhone() && portrait));
       }
       /* Trường hợp lai: máy VÀO ĐƯỢC fullscreen nhưng khóa hướng ngang
          bị từ chối (vd người dùng tắt tự xoay) — máy vẫn dọc mà lớp
@@ -5386,7 +5245,6 @@
         var ov = $("#biggame-overlay"), fr = $("#biggame-frame");
         ov.classList.remove("on");
         ov.classList.remove("lc-rot");
-        clearGameRotSize(ov);
         stopBigGameWatch();
         bgCurrentKey = null;
         setBigGameLoadingState("loading");
@@ -5400,11 +5258,6 @@
         fr.removeAttribute("srcdoc");
         if (bgThreeBlobUrl) { try { URL.revokeObjectURL(bgThreeBlobUrl); } catch (e) {} bgThreeBlobUrl = null; }
         document.body.style.overflow = "";
-        /* Vẽ lại thẻ game ngay khi thoát: lượt chơi vừa ghi và các mốc
-           game báo về trong lúc chơi (điểm cao nhất, ải đã qua) hiện lên
-           thẻ game + sẵn sàng cho Hộ chiếu, khỏi phải rời mục Trò chơi
-           rồi quay lại mới thấy. */
-        renderGamesHome();
       }
       var bgCloseBtn = $("#biggame-close");
       if (bgCloseBtn) bgCloseBtn.addEventListener("click", closeBigGame);
@@ -5417,26 +5270,7 @@
         var fr = $("#biggame-frame");
         if (!fr || e.source !== fr.contentWindow) return;
         var d = e.data;
-        if (!d || !BIG_GAMES[d.game]) return;
-        /* v109 — kênh LƯU VÁN DỞ của game lớn: game gửi trạng thái ván
-           (vhGameSave, save=null nghĩa là xóa ván — đã hoàn thành hoặc
-           chơi ván mới) và xin lại ván đã lưu khi mở game (vhGameLoad).
-           App giữ ván trong store.bigSave chung khóa localStorage với
-           Hộ chiếu nên tắt mạng / mở file offline vẫn khôi phục được. */
-        if (d.vhGameSave === 1) {
-          if (!store.bigSave) store.bigSave = {};
-          if (d.save) store.bigSave[d.game] = d.save;
-          else delete store.bigSave[d.game];
-          saveStore();
-          return;
-        }
-        if (d.vhGameLoad === 1) {
-          try {
-            e.source.postMessage({ vhGameSaveData: 1, game: d.game, save: (store.bigSave || {})[d.game] || null }, "*");
-          } catch (err) {}
-          return;
-        }
-        if (d.vhGameProgress !== 1) return;
+        if (!d || d.vhGameProgress !== 1 || !BIG_GAMES[d.game]) return;
         var b = store.big[d.game] || (store.big[d.game] = { plays: 0 });
         if (typeof d.score === "number" && (b.best == null || d.score > b.best)) b.best = d.score;
         if (typeof d.level === "number" && (b.level == null || d.level > b.level)) b.level = d.level;
@@ -5515,51 +5349,10 @@
         window.scrollTo({ top: 0 });
       }
       function startMiniGame(key) {
-        /* v110 — ĐÃ CÓ VÁN MINI ĐÃ LƯU thì KHÔNG bắt đầu ván mới ngay:
-           trước đây bấm "Chơi ngay" là các hàm vẽ ván mới gọi saveMiniRun()
-           và ghi đè im lặng lên ván đã lưu (học sinh mất ván dở không một
-           lời cảnh báo). Nay hiện hộp lựa chọn "Chơi tiếp ván đã lưu /
-           Chơi ván mới" giống 4 game lớn; chỉ khi học sinh tự chọn ván
-           mới thì ván cũ mới bị xóa. Mọi đường vào mini-game (nút "Chơi
-           ngay" ở mục Trò chơi, nút "Chơi lại" sau khi xong ván — lúc đó
-           ván dở đã được xóa nên vào thẳng) đều qua cổng này. */
-        if (store.miniRun && GAME_NAMES[store.miniRun.key]) { askMiniResume(key); return; }
-        beginMiniGame(key);
-      }
-      function beginMiniGame(key) {
         openGameRun();
         if (key === "doanTrangPhuc") startGameCostume();
         else if (key === "noiLeHoi") startGameMatch();
         else if (key === "sapXepCom") startGameOrder();
-      }
-      /* Hộp lựa chọn khi bấm "Chơi ngay" mà đang có ván mini đã lưu.
-         Ván đã lưu có thể thuộc chính game vừa bấm hoặc một mini-game
-         khác (kho chỉ giữ MỘT ván dở) — cả hai trường hợp đều hỏi trước,
-         không bao giờ tự xóa/ghi đè. */
-      function askMiniResume(wantKey) {
-        var mr = store.miniRun;
-        game = null;
-        openGameRun();
-        var txt = mr.key === wantKey
-          ? "💾 Em có một ván đang chơi dở: <b>" + esc(GAME_NAMES[mr.key]) + "</b> — " + esc(miniRunText(mr)) +
-            ". Chơi tiếp đúng chỗ đã dừng, hay chơi ván mới từ đầu?"
-          : "💾 Em đang có một ván chơi dở của game <b>" + esc(GAME_NAMES[mr.key]) + "</b> — " + esc(miniRunText(mr)) +
-            ". Chơi tiếp ván đó, hay bắt đầu game <b>" + esc(GAME_NAMES[wantKey] || "") + "</b> từ đầu? Chơi ván mới sẽ xóa ván dở kia.";
-        $("#game-run").innerHTML =
-          '<button class="back-btn" id="game-back">← Về trang Trò chơi</button>' +
-          '<div class="game-box"><div class="mini-resume-box">' +
-          '<p class="mini-resume-txt">' + txt + "</p>" +
-          '<div class="mini-resume-btns">' +
-          '<button type="button" class="btn" id="mini-resume-btn">▶ Chơi tiếp ván đã lưu</button>' +
-          '<button type="button" class="btn ghost" id="mini-new-btn">↻ Chơi ván mới</button>' +
-          "</div></div></div>";
-        var bk = $("#game-back");
-        if (bk) bk.addEventListener("click", backToGamesHome);
-        $("#mini-resume-btn").addEventListener("click", function () { resumeMiniGame(); });
-        $("#mini-new-btn").addEventListener("click", function () {
-          store.miniRun = null; saveStore();
-          beginMiniGame(wantKey);
-        });
       }
       function finishMiniGame(key, pct) {
         store.miniRun = null;
@@ -6834,66 +6627,22 @@
       }
 
       /* ---------- Góc đa ngữ (mục riêng, 4 thứ tiếng: Việt · Thái · Mông · Dao) ---------- */
-      /* Dòng ghi nguồn dưới mỗi bảng/nhóm từ: gộp các nguồn duy nhất của
-         nhóm. Mọi từ vựng đa ngữ CHỈ lấy từ nguồn của tỉnh Lào Cai và
-         mỗi mục trong dulieu.js đều có trường nguon. */
-      function dongNguonHTML(terms) {
-        var seen = [], out = [];
-        terms.forEach(function (t) {
-          if (t.nguon && seen.indexOf(t.nguon) < 0) { seen.push(t.nguon); out.push(esc(t.nguon)); }
-        });
-        if (!out.length) return "";
-        return '<p class="src-note">Nguồn: ' + out.join("; ") + "</p>";
-      }
-      /* Khối nguồn ở đầu mỗi chế độ ngôn ngữ (NGUON_DA_NGU trong dulieu.js). */
-      function khoiNguonHTML(text) {
-        return text ? '<p class="src-note" style="margin-top:10px;">' + esc(text) + "</p>" : "";
-      }
       /* Chế độ MÔNG: bảng từ vựng tiếng Mông 3 cột (TU_VUNG_MONG trong
-         dulieu.js), chia 13 nhóm: 6 mạch chung như phần tiếng Thái và 7
-         nhóm bổ sung từ tài liệu bồi dưỡng Tiếng Hmông của Trường CĐSP
-         Lào Cai. Từ mới chưa có phiên âm riêng thì cột giữa hiện “—”. */
+         dulieu.js — dữ liệu thầy gửi, nhập đúng từng chữ), chia 6 nhóm
+         theo cùng 6 mạch như phần tiếng Thái. */
       function renderSongNguMong(box) {
-        var THU_TU_MONG = ["trangPhuc", "nhaO", "leHoi", "danCa", "amThuc", "nghe",
-          "nguoi", "giaoTiep", "doiSong", "conVat", "thienNhien", "amThucDoVat", "nhaHocDuong"];
-        var groups = THU_TU_MONG.map(function (k) {
+        var groups = THU_TU_MACH.map(function (k) {
           var terms = TU_VUNG_MONG.filter(function (t) { return t.mach === k; });
           if (!terms.length) return "";
           var rows = terms.map(function (t) {
-            return '<tr><td class="vm-viet">' + esc(t.viet) + '</td><td>' + (t.doc ? esc(t.doc) : "—") + '</td><td class="vm-mong">' + esc(t.mong) + "</td></tr>";
+            return '<tr><td class="vm-viet">' + esc(t.viet) + '</td><td>' + esc(t.doc) + '</td><td class="vm-mong">' + esc(t.mong) + "</td></tr>";
           }).join("");
-          var nhan = (typeof NHAN_MACH_MONG_BO_SUNG !== "undefined" && NHAN_MACH_MONG_BO_SUNG[k]) || machLabelHTML(k);
-          return '<div class="cmp-block"><h3>' + nhan + ' — ' + terms.length + ' từ</h3>' +
-            '<table class="vocab-table"><thead><tr><th>Chữ tiếng Việt</th><th>Phiên âm (cách đọc)</th><th>Chữ Mông</th></tr></thead><tbody>' + rows + "</tbody></table>" +
-            dongNguonHTML(terms) + "</div>";
+          return '<div class="cmp-block"><h3>' + machLabelHTML(k) + ' — ' + terms.length + ' từ</h3>' +
+            '<table class="vocab-table"><thead><tr><th>Chữ tiếng Việt</th><th>Phiên âm (cách đọc)</th><th>Chữ Mông</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
         }).join("");
         box.innerHTML =
           '<div class="bi-panel" style="margin-bottom:6px;"><h3>' + TU_VUNG_MONG.length + ' từ vựng tiếng Mông — chữ Việt, phiên âm và chữ Mông</h3>' +
-          '<p style="margin:6px 0 0;">Đọc cột giữa để biết cách phát âm, cột chữ Mông là chữ viết của từ đó.</p>' +
-          khoiNguonHTML(typeof NGUON_DA_NGU !== "undefined" ? NGUON_DA_NGU.mong : "") + "</div>" +
-          groups;
-      }
-      /* Chế độ DAO: bảng từ vựng tiếng Dao (TU_VUNG_DAO trong dulieu.js) —
-         14 mục CHỈ từ nguồn tỉnh Lào Cai, chia 4 nhóm. Cột phiên âm ghi
-         theo đúng nguồn Lào Cai; mục nào nguồn không ghi chữ Nôm Dao thì
-         cột chữ Nôm hiện “—”. */
-      function renderSongNguDao(box) {
-        var THU_TU_DAO = ["giaoTiep", "trangPhuc", "leHoi", "vanHoa"];
-        var groups = THU_TU_DAO.map(function (k) {
-          var terms = TU_VUNG_DAO.filter(function (t) { return t.mach === k; });
-          if (!terms.length) return "";
-          var rows = terms.map(function (t) {
-            return '<tr><td class="vm-viet">' + esc(t.viet) + '</td><td class="vm-mong">' + esc(t.doc) + '</td><td>' + (t.nom ? esc(t.nom) : "—") + "</td></tr>";
-          }).join("");
-          var nhan = (typeof NHAN_MACH_DAO !== "undefined" && NHAN_MACH_DAO[k]) || machLabelHTML(k);
-          return '<div class="cmp-block"><h3>' + nhan + ' — ' + terms.length + ' mục</h3>' +
-            '<table class="vocab-table"><thead><tr><th>Chữ tiếng Việt</th><th>Phiên âm (theo nguồn Lào Cai)</th><th>Chữ Nôm Dao</th></tr></thead><tbody>' + rows + "</tbody></table>" +
-            dongNguonHTML(terms) + "</div>";
-        }).join("");
-        box.innerHTML =
-          '<div class="bi-panel" style="margin-bottom:6px;"><h3>' + TU_VUNG_DAO.length + ' mục từ vựng tiếng Dao — nguồn Lào Cai</h3>' +
-          '<p style="margin:6px 0 0;">Cột phiên âm ghi theo đúng nguồn Lào Cai; cột chữ Nôm Dao chỉ hiện ở những mục mà nguồn có ghi chữ.</p>' +
-          khoiNguonHTML(typeof NGUON_DA_NGU !== "undefined" ? NGUON_DA_NGU.dao : "") + "</div>" +
+          '<p style="margin:6px 0 0;">Đọc cột giữa để biết cách phát âm, cột chữ Mông là chữ viết của từ đó.</p></div>' +
           groups;
       }
       /* Bảng từ vựng tiếng Thái thường ngày 2 cột (TU_VUNG_THAI trong
@@ -6907,8 +6656,7 @@
           return '<tr><td class="vt-thai">' + esc(t.thai) + "</td><td>" + esc(t.viet) + "</td></tr>";
         }).join("");
         return '<div class="cmp-block"><h3>Từ vựng thường ngày — ' + TU_VUNG_THAI.length + ' từ</h3>' +
-          '<table class="vocab-table"><thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody>' + rows + "</tbody></table>" +
-          dongNguonHTML(TU_VUNG_THAI) + "</div>";
+          '<table class="vocab-table"><thead><tr><th>Từ vựng</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
       }
       function renderSongNgu() {
         var box = $("#songngu-content"); if (!box) return;
@@ -6916,29 +6664,25 @@
           renderSongNguMong(box);
           return;
         }
-        if (langMode === "dao" && typeof TU_VUNG_DAO !== "undefined" && TU_VUNG_DAO.length) {
-          renderSongNguDao(box);
-          return;
-        }
         var dt = timDanToc("thai");
         if (!dt || !dt.songNgu || !dt.songNgu.length) {
           box.innerHTML = '<div class="empty-note">Thầy đang bổ sung nội dung này.</div>';
           return;
         }
-        var THU_TU_SONGNGU = ["xungGoi"].concat(THU_TU_MACH);
-        var groups = THU_TU_SONGNGU.map(function (k) {
+        var groups = THU_TU_MACH.map(function (k) {
           var terms = dt.songNgu.filter(function (t) { return t.mach === k; });
           if (!terms.length) return "";
-          var nhan = k === "xungGoi" ? "Người &amp; xưng gọi" : machLabelHTML(k);
-          return '<div class="cmp-block"><h3>' + nhan + ' — ' + terms.length + ' thuật ngữ</h3>' +
-            '<div class="bi-grid cols3">' + terms.map(termPairHTML).join("") + "</div>" +
-            dongNguonHTML(terms) + "</div>";
+          return '<div class="cmp-block"><h3>' + machLabelHTML(k) + ' — ' + terms.length + ' thuật ngữ</h3>' +
+            '<div class="bi-grid cols3">' + terms.map(termPairHTML).join("") + "</div></div>";
         }).join("");
+        var note = "";
+        if (langMode === "dao") {
+          note = '<div class="empty-note" style="margin-bottom:14px;">Phần <b>tiếng Dao</b> đang cập nhật — chờ bản dịch từ thầy cô. Trước mắt em xem thuật ngữ bằng tiếng Việt; khi có bản dịch đã kiểm chứng, dòng tiếng Dao sẽ được bổ sung.</div>';
+        }
         box.innerHTML =
           '<div class="bi-panel" style="margin-bottom:6px;"><h3>' + dt.songNgu.length + ' thuật ngữ văn hóa của Người Thái — tiếng Việt và tiếng Thái</h3>' +
-          '<p style="margin:6px 0 0;">Tiếng Mông và tiếng Dao đã có bảng từ vựng riêng (bấm nút MÔNG / DAO ở trên để xem).</p>' +
-          khoiNguonHTML(typeof NGUON_DA_NGU !== "undefined" ? NGUON_DA_NGU.thai : "") + "</div>" +
-          groups + tuVungThaiHTML();
+          '<p style="margin:6px 0 0;">Tiếng Mông đã có bảng từ vựng riêng (bấm nút MÔNG ở trên để xem); tiếng Dao đang cập nhật.</p></div>' +
+          note + groups + tuVungThaiHTML();
       }
 
       /* ---------- Khởi tạo ---------- */
@@ -7064,7 +6808,7 @@
               } catch (e) {}
               location.reload();
             });
-            navigator.serviceWorker.register("./sw.js").then(function (reg) {
+            navigator.serviceWorker.register("sw.js").then(function (reg) {
               try { reg.update(); } catch (e) {}
             }).catch(function () {});
           } catch (e) {}
@@ -8370,7 +8114,7 @@ function initMap() {
   var rotBtn = document.getElementById('rotBtn');
   // --- Commune pins: blue dots always visible; names appear when zoomed in ---
   var COMMUNES = [["Phường Nghĩa Lộ", 21.5960699, 104.5135729], ["Phường Trung Tâm", 21.5980219, 104.5341317], ["Phường Cầu Thia", 21.5901461, 104.5189975], ["Phường Văn Phú", 21.6874558, 104.9185316], ["Phường Yên Bái", 21.7219975, 104.9120699], ["Phường Nam Cường", 21.7210445, 104.8727481], ["Phường Âu Lâu", 21.6980681, 104.8917816], ["Phường Cam Đường", 22.4462286, 104.0269971], ["Phường Lào Cai", 22.4877525, 103.9787232], ["Phường Sa Pa", 22.3333676, 103.8426607], ["Xã Hưng Khánh", 21.5982492, 104.7137774], ["Xã Lương Thịnh", 21.6427678, 104.7723883], ["Xã Liên Sơn", 21.6433958, 104.4976826], ["Xã Trấn Yên", 21.8116217, 104.8147081], ["Xã Châu Quế", 22.0347983, 104.455029], ["Xã Đông Cuông", 21.9829765, 104.602485], ["Xã Lâm Giang", 22.1067875, 104.4818024], ["Xã Mỏ Vàng", 21.7110158, 104.6251199], ["Xã Phong Dụ Thượng", 21.8240963, 104.4312532], ["Xã Phong Dụ Hạ", 21.8961499, 104.5099345], ["Xã Mậu A", 21.9015488, 104.7126756], ["Xã Tân Hợp", 21.8247871, 104.5744943], ["Xã Xuân Ái", 21.7980009, 104.7100147], ["Xã Bảo Ái", 21.8970181, 104.8547385], ["Xã Cảm Nhân", 22.0043956, 104.9303558], ["Xã Yên Thành", 21.8919277, 104.9756367], ["Xã Yên Bình", 21.773488, 104.952919], ["Xã Thác Bà", 21.7594515, 105.0360271], ["Xã Văn Chấn", 21.5735558, 104.6099002], ["Xã Tú Lệ", 21.7807254, 104.2768109], ["Xã Gia Hội", 21.700155, 104.3801803], ["Xã Nghĩa Tâm", 21.4107179, 104.8515686], ["Xã Sơn Lương", 21.7044095, 104.5094628], ["Xã Thượng Bằng La", 21.4083865, 104.7662161], ["Xã Cát Thịnh", 21.4639464, 104.6998624], ["Xã Chấn Thịnh", 21.5042038, 104.8141457], ["Xã Tà Xi Láng", 21.4700722, 104.6050493], ["Xã Trạm Tấu", 21.5562379, 104.4256214], ["Xã Hạnh Phúc", 21.4808756, 104.3503738], ["Xã Phình Hồ", 21.4526758, 104.5088904], ["Xã Lục Yên", 22.1179042, 104.7760461], ["Xã Tân Lĩnh", 22.0776229, 104.7509512], ["Xã Khánh Hòa", 22.1113309, 104.6383535], ["Xã Phúc Lợi", 22.0060922, 104.7072291], ["Xã Mường Lai", 22.0593065, 104.8440488], ["Xã Lâm Thượng", 22.2202309, 104.6836075], ["Xã Chế Tạo", 21.707405, 104.0314767], ["Xã Khao Mang", 21.9078898, 103.9748758], ["Xã Lao Chải", 21.816781, 104.0057699], ["Xã Púng Luông", 21.7421931, 104.189223], ["Xã Mù Cang Chải", 21.8514382, 104.1177209], ["Xã Nậm Có", 21.8592518, 104.2762537], ["Xã Việt Hồng", 21.6008972, 104.8524244], ["Xã Quy Mông", 21.7242786, 104.7661897], ["Xã Hợp Thành", 22.3756871, 103.9743436], ["Xã Cốc San", 22.4606452, 103.9244878], ["Xã Bảo Thắng", 22.3667147, 104.145232], ["Xã Gia Phú", 22.3419851, 104.0857351], ["Xã Tằng Loỏng", 22.2600519, 104.1377474], ["Xã Xuân Quang", 22.3661621, 104.2320321], ["Xã Phong Hải", 22.4775754, 104.1229667], ["Xã Tả Củ Tỷ", 22.6264016, 104.3935854], ["Xã Bản Liền", 22.4947457, 104.3834483], ["Xã Bắc Hà", 22.5244582, 104.3100208], ["Xã Lùng Phình", 22.6205018, 104.3384261], ["Xã Cốc Lầu", 22.3949357, 104.3532419], ["Xã Bảo Nhai", 22.4628556, 104.2176374], ["Xã Bát Xát", 22.5205056, 103.8645061], ["Xã Bản Xèo", 22.5161108, 103.7669318], ["Xã Trịnh Tường", 22.637658, 103.7441033], ["Xã Mường Hum", 22.4695507, 103.651324], ["Xã Dền Sáng", 22.571217, 103.6560446], ["Xã A Mú Sung", 22.7340502, 103.661683], ["Xã Y Tý", 22.661427, 103.6186928], ["Xã Bảo Yên", 22.2090434, 104.4652026], ["Xã Bảo Hà", 22.1927302, 104.3410621], ["Xã Phúc Khánh", 22.1691357, 104.5507784], ["Xã Xuân Hòa", 22.2919545, 104.5032129], ["Xã Nghĩa Đô", 22.416661, 104.4416963], ["Xã Thượng Hà", 22.2905667, 104.3767591], ["Xã Dương Quỳ", 22.0237994, 104.1674721], ["Xã Nậm Xé", 22.0428204, 104.0024107], ["Xã Minh Lương", 21.977667, 104.0940875], ["Xã Nậm Chày", 22.1162682, 104.096157], ["Xã Khánh Yên", 22.0124645, 104.2951647], ["Xã Chiềng Ken", 22.0014843, 104.3839391], ["Xã Võ Lao", 22.1753088, 104.1602487], ["Xã Văn Bàn", 22.1213407, 104.2540873], ["Xã Bản Lầu", 22.5968248, 104.0624679], ["Xã Pha Long", 22.7750326, 104.2161003], ["Xã Cao Sơn", 22.6237798, 104.1525951], ["Xã Mường Khương", 22.7303232, 104.098152], ["Xã Tả Van", 22.2436769, 103.8763125], ["Xã Tả Phìn", 22.3921948, 103.8681998], ["Xã Mường Bo", 22.2243586, 104.0248189], ["Xã Bản Hồ", 22.2414276, 103.94505], ["Xã Ngũ Chỉ Sơn", 22.4343748, 103.7863013], ["Xã Sín Chéng", 22.6614645, 104.2091195], ["Xã Si Ma Cai", 22.6768497, 104.2839456]];
-  var COMMUNE_INFO = {"Phường Nghĩa Lộ": {"ten": "Phường Nghĩa Lộ", "loai": "phường", "dt": "29,88 km²", "ds": "18.712 người", "giap": "Phường Nghĩa Lộ giáp xã Trạm Tấu, xã Gia Hội, xã Liên Sơn, phường Trung Tâm, phường Cầu Thia.", "ld": [["Lương Mạnh Hà", "Bí thư Đảng ủy phường"], ["Lò Thị Ánh Nguyệt", "Phó Bí thư Thường trực"], ["Mai Tiến Dũng", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Trung Tâm": {"ten": "Phường Trung Tâm", "loai": "phường", "dt": "43,15 km²", "ds": "26.888 người", "giap": "Phường Trung Tâm giáp xã Liên Sơn, xã Sơn Lương, xã Văn Chấn, xã Phình Hồ, phường Cầu Thia, phường Nghĩa Lộ.", "ld": [["Đỗ Thị Thanh Nga", "Bí thư Đảng ủy phường"], ["Chu Quốc Hoàng", "Phó Bí thư Thường trực"], ["Đinh Văn Trường", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Cầu Thia": {"ten": "Phường Cầu Thia", "loai": "phường", "dt": "31,84 km²", "ds": "25.234 người", "giap": "Phường Cầu Thia giáp xã Phình Hồ, xã Trạm Tấu, phường Nghĩa Lộ, phường Trung Tâm.", "ld": [["Mạc Văn Khải", "Bí thư Đảng ủy phường"], ["Đặng Tuấn Hùng", "Phó Bí thư Thường trực"], ["Hoàng Thị Lý", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Văn Phú": {"ten": "Phường Văn Phú", "loai": "phường", "dt": "51,46 km²", "ds": "26.573 người", "giap": "Phường Văn Phú giáp xã Yên Bình, phường Âu Lâu, phường Yên Bái, phường Nam Cường; tỉnh Phú Thọ.", "ld": [["Đỗ Văn Nghị", "Bí thư Đảng ủy phường"], ["Phạm Thế Hòa", "Phó Bí thư Thường trực"], ["Lê Anh Dũng", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Yên Bái": {"ten": "Phường Yên Bái", "loai": "phường", "dt": "16,92 km²", "ds": "70.391 người", "giap": "Phường Yên Bái giáp phường Nam Cường, phường Văn Phú, phường Âu Lâu.", "ld": [["Đoàn Hữu Phung", "Bí thư Đảng ủy phường"], ["Nguyễn Hoàng Hà", "Phó Bí thư Thường trực"], ["Phùng Tiến Thanh", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Nam Cường": {"ten": "Phường Nam Cường", "loai": "phường", "dt": "46,09 km²", "ds": "17.754 người", "giap": "Phường Nam Cường giáp xã Quy Mông, xã Trấn Yên, xã Yên Bình, phường Văn Phú, phường Yên Bái, phường Âu Lâu.", "ld": [["Nguyễn Ngọc Trúc", "Bí thư Đảng ủy phường"], ["Phạm Thị Mơ", "Phó Bí thư Thường trực"], ["Tạ Ngọc Hoa", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Âu Lâu": {"ten": "Phường Âu Lâu", "loai": "phường", "dt": "66,17 km²", "ds": "23.245 người", "giap": "Phường Âu Lâu giáp xã Việt Hồng, xã Lương Thịnh, xã Quy Mông, phường Nam Cường, phường Yên Bái, phường Văn Phú; tỉnh Phú Thọ.", "ld": [["Trần Việt Quý", "Bí thư Đảng ủy phường"], ["Đỗ Thị Lan Phương", "Phó Bí thư Thường trực"], ["Phạm Tiến Dũng", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Cam Đường": {"ten": "Phường Cam Đường", "loai": "phường", "dt": "59,9 km²", "ds": "67.877 người", "giap": "Phường Cam Đường giáp phường Lào Cai, xã Cốc San, xã Hợp Thành, xã Gia Phú và xã Bảo Thắng.", "ld": [["Vũ Hùng Dũng", "Bí thư Đảng ủy phường"], ["Nguyễn Thuần Hưng", "Phó Bí thư Thường trực"], ["Nguyễn Xuân Nhẫn", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Lào Cai": {"ten": "Phường Lào Cai", "loai": "phường", "dt": "", "ds": "", "giap": "", "ld": [["Nguyễn Quốc Huy", "Bí thư Đảng ủy phường"], ["Trần Văn Thiện", "Phó Bí thư Thường trực"], ["Nguyễn Văn Nhất", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Sa Pa": {"ten": "Phường Sa Pa", "loai": "phường", "dt": "54,63 km²", "ds": "22.882 người", "giap": "Phường Sa Pa giáp xã Ngũ Chỉ Sơn, xã Tả Phìn, xã Hợp Thành, xã Tả Van và tỉnh Lai Châu.", "ld": [["Tô Ngọc Liễn", "Bí thư Đảng ủy phường"], ["Nguyễn Anh Tuấn", "Phó Bí thư Thường trực"], ["Cao Bá Quý", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Xã Hưng Khánh": {"ten": "Xã Hưng Khánh", "loai": "xã", "dt": "", "ds": "", "giap": "Xã Hưng Khánh giáp xã Quy Mông, xã Lương Thịnh, xã Chấn Thịnh, xã Cát Thịnh, xã Văn Chấn, xã Mỏ Vàng.", "ld": [["Đào Ngọc Hùng", "Bí thư Đảng ủy xã"], ["Phạm Xuân Toàn", "Phó Bí thư Thường trực"], ["Nguyễn Tuấn Anh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lương Thịnh": {"ten": "Xã Lương Thịnh", "loai": "xã", "dt": "", "ds": "", "giap": "Xã Lương Thịnh giáp xã Quy Mông, xã Việt Hồng, xã Chấn Thịnh, xã Hưng Khánh, phường Âu Lâu.", "ld": [["Vũ Lê Chung Anh", "Bí thư Đảng ủy xã"], ["Nguyễn Cảnh Hiếu", "Phó Bí thư Thường trực"], ["Phạm Anh Đức", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Liên Sơn": {"ten": "Xã Liên Sơn", "loai": "xã", "dt": "23,58 km²", "ds": "13.315 người", "giap": "Xã Liên Sơn giáp xã Gia Hội, xã Sơn Lương, phường Trung Tâm, phường Nghĩa Lộ.", "ld": [["Vũ Đức Trung", "Bí thư Đảng ủy xã"], ["Tống Minh Hải", "Phó Bí thư Thường trực"], ["Nguyễn Thanh Xuân", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Trấn Yên": {"ten": "Xã Trấn Yên", "loai": "xã", "dt": "110,72 km²", "ds": "29.258 người", "giap": "Xã Trấn Yên giáp xã Quy Mông, xã Xuân Ái, xã Mậu A, xã Bảo Ái, xã Yên Bình, phường Nam Cường.", "ld": [["Trần Anh Tuấn", "Bí thư Đảng ủy xã"], ["Lê Tiến Mạnh", "Phó Bí thư Thường trực"], ["Nguyễn Thúc Mạnh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Châu Quế": {"ten": "Xã Châu Quế", "loai": "xã", "dt": "162,65 km²", "ds": "13.457 người", "giap": "Xã Châu Quế giáp xã Lâm Giang, xã Đông Cuông, xã Phong Dụ Hạ, xã Chiềng Ken, xã Bảo Hà.", "ld": [["Phạm Trung Kiên", "Bí thư Đảng ủy xã"], ["Vũ Đức Thuận", "Phó Bí thư Thường trực"], ["Lê Quang Đạo", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Đông Cuông": {"ten": "Xã Đông Cuông", "loai": "xã", "dt": "146,30 km²", "ds": "21.938 người", "giap": "Xã Đông Cuông giáp xã Khánh Hòa, xã Phúc Lợi, xã Mậu A, xã Tân Hợp, xã Phong Dụ Hạ, xã Châu Quế, xã Lâm Giang.", "ld": [["Hoàng Việt Hóa", "Bí thư Đảng ủy xã"], ["Nguyễn Thượng Phi", "Phó Bí thư Thường trực"], ["Lê Thành Hùng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lâm Giang": {"ten": "Xã Lâm Giang", "loai": "xã", "dt": "179,48 km²", "ds": "16.452 người", "giap": "Xã Lâm Giang giáp xã Khánh Hòa, xã Đông Cuông, xã Châu Quế, xã Bảo Hà, xã Bảo Yên, xã Phúc Khánh.", "ld": [["Nguyễn Anh Tiến", "Bí thư Đảng ủy xã"], ["Cao Mạnh Khởi", "Phó Bí thư Thường trực"], ["Ngô Quyết Chiến", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mỏ Vàng": {"ten": "Xã Mỏ Vàng", "loai": "xã", "dt": "167,55 km²", "ds": "10.043 người", "giap": "Xã Mỏ Vàng giáp xã Xuân Ái, xã Quy Mông, xã Hưng Khánh, xã Văn Chấn, xã Sơn Lương, xã Tân Hợp.", "ld": [["Triệu Tòn Triệu", "Bí thư Đảng ủy xã"], ["Hà Đình Thư", "Phó Bí thư Thường trực"], ["Đỗ Cao Quyền", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phong Dụ Thượng": {"ten": "Xã Phong Dụ Thượng", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Lương Trung Dũng", "Bí thư Đảng ủy xã"], ["Lò Văn Mạnh", "Phó Bí thư Thường trực"], ["Lương Văn Thu", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phong Dụ Hạ": {"ten": "Xã Phong Dụ Hạ", "loai": "xã", "dt": "138,39 km²", "ds": "8.025 người", "giap": "Xã Phong Dụ Hạ giáp xã Châu Quế, xã Đông Cuông, xã Tân Hợp, xã Phong Dụ Thượng, xã Chiềng Ken.", "ld": [["Đỗ Quang Trung", "Bí thư Đảng ủy xã"], ["Bàn Tòn Sơn", "Phó Bí thư Thường trực"], ["Đỗ Văn Thành", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mậu A": {"ten": "Xã Mậu A", "loai": "xã", "dt": "144,52 km²", "ds": "40.652 người", "giap": "Xã Mậu A giáp xã Đông Cuông, xã Phúc Lợi, xã Bảo Ái, xã Trấn Yên, xã Xuân Ái, xã Tân Hợp.", "ld": [["Hà Đức Anh", "Bí thư Đảng ủy xã"], ["Phạm Xuân Sơn", "Phó Bí thư Thường trực"], ["Chu Chính Sơn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tân Hợp": {"ten": "Xã Tân Hợp", "loai": "xã", "dt": "200,45 km²", "ds": "11.506 người", "giap": "Xã Tân Hợp giáp xã Đông Cuông, xã Mậu A, xã Xuân Ái, xã Mỏ Vàng, xã Sơn Lương, xã Phong Dụ Thượng, xã Phong Dụ Hạ.", "ld": [["Khổng Giang Lam", "Bí thư Đảng ủy xã"], ["Trần Sỹ Nguyên", "Phó Bí thư Thường trực"], ["Hà Trung Kiên", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Xuân Ái": {"ten": "Xã Xuân Ái", "loai": "xã", "dt": "123,93 km²", "ds": "24.747 người", "giap": "Xã Xuân Ái giáp xã Mậu A, xã Trấn Yên, xã Quy Mông, xã Mỏ Vàng, xã Tân Hợp", "ld": [["Lưu Trung Kiên", "Bí thư Đảng ủy xã"], ["Lê Huy", "Phó Bí thư Thường trực"], ["Nguyễn Thế Cường", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bảo Ái": {"ten": "Xã Bảo Ái", "loai": "xã", "dt": "163,41 km²", "ds": "24.303 người", "giap": "Xã Bảo Ái giáp xã Tân Lĩnh, xã Mường Lai, xã Yên Thành, xã Yên Bình, xã Trấn Yên, xã Mậu A, xã Phúc Lợi.", "ld": [["Nguyễn Lê Dũng", "Bí thư Đảng ủy xã"], ["Phan Thanh Yên", "Phó Bí thư Thường trực"], ["Tạ Quang Công", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Cảm Nhân": {"ten": "Xã Cảm Nhân", "loai": "xã", "dt": "151,77 km²", "ds": "17.340 người", "giap": "Xã Cảm Nhân giáp xã Yên Thành, xã Mường Lai; tỉnh Tuyên Quang.", "ld": [["Hoàng Thị Duyên", "Bí thư Đảng ủy xã"], ["Hứa Thị Chiên", "Phó Bí thư Thường trực"], ["Nguyễn Quang Vinh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Yên Thành": {"ten": "Xã Yên Thành", "loai": "xã", "dt": "141,32 km²", "ds": "15.491 người", "giap": "Xã Yên Thành giáp xã Thác Bà, xã Yên Bình, xã Bảo Ái, xã Cảm Nhân; tỉnh Tuyên Quang.", "ld": [["Dương Trung Kiên", "Bí thư Đảng ủy xã"], ["Trần Ngọc Đẳng", "Phó Bí thư Thường trực"], ["Vũ Quốc Hiếu", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Yên Bình": {"ten": "Xã Yên Bình", "loai": "xã", "dt": "150,83 km²", "ds": "29.373 người", "giap": "Xã Yên Bình giáp xã Trấn Yên, xã Bảo Ái, xã Yên Thành, xã Thác Bà, phường Nam Cường, phường Văn Phú; tỉnh Phú Thọ.", "ld": [["Lê Minh Đức", "Bí thư Đảng ủy xã"], ["Trần Thị Thúy Hải", "Phó Bí thư Thường trực"], ["Bùi Ngọc Hùng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Thác Bà": {"ten": "Xã Thác Bà", "loai": "xã", "dt": "142,54 km²", "ds": "35.122 người", "giap": "Xã Thác Bà giáp xã Yên Bình, xã Yên Thành; tỉnh Tuyên Quang; tỉnh Phú Thọ.", "ld": [["Nguyễn Ngọc Quỳnh", "Bí thư Đảng ủy xã"], ["Nguyễn Đức Long", "Phó Bí thư Thường trực"], ["Phạm Văn Hiền", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Văn Chấn": {"ten": "Xã Văn Chấn", "loai": "xã", "dt": "140,24 km²", "ds": "23.772 người", "giap": "Xã Văn Chấn giáp xã Sơn Lương, xã Mỏ Vàng, xã Hưng Khánh, xã Cát Thịnh, xã Tà Xi Láng, xã Phình Hồ, phường Trung Tâm.", "ld": [["Đặng Duy Hiển", "Bí thư Đảng ủy xã"], ["Hoàng Thị Huế", "Phó Bí thư Thường trực"], ["Nguyễn Hữu Lực", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tú Lệ": {"ten": "Xã Tú Lệ", "loai": "xã", "dt": "115,349 km²", "ds": "13.301 người", "giap": "Xã Tú Lệ giáp xã Nậm Có, xã Gia Hội, xã Púng Luông, xã Mù Cang Chải.", "ld": [["Lương Văn Thư", "Bí thư Đảng ủy xã"], ["Đỗ Văn Bách", "Phó Bí thư Thường trực"], ["Hoàng Trọng Nghĩa", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Gia Hội": {"ten": "Xã Gia Hội", "loai": "xã", "dt": "213,25 km²", "ds": "14.908 người", "giap": "Xã Gia Hội giáp xã Trạm Tấu, xã Púng Luông, xã Tú Lệ, xã Nậm Có, xã Phong Dụ Thượng, xã Sơn Lương, xã Liên Sơn, phường Nghĩa Lộ.", "ld": [["Hà Đức Hải", "Bí thư Đảng ủy xã"], ["Dương Thị Ngân", "Phó Bí thư Thường trực"], ["Hoàng Lê Huy", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Nghĩa Tâm": {"ten": "Xã Nghĩa Tâm", "loai": "xã", "dt": "133,10 km²", "ds": "18.979 người", "giap": "Xã Nghĩa Tâm giáp xã Thượng Bằng La, xã Chấn Thịnh; tỉnh Phú Thọ.", "ld": [["Hoàng Việt", "Bí thư Đảng ủy xã"], ["Lê Quang Đẳng", "Phó Bí thư Thường trực"], ["Vũ Hùng Anh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Sơn Lương": {"ten": "Xã Sơn Lương", "loai": "xã", "dt": "123,77 km²", "ds": "12.515 người", "giap": "Xã Sơn Lương giáp xã Phong Dụ Thượng, xã Tân Hợp, xã Mỏ Vàng, xã Văn Chấn, xã Liên Sơn, xã Gia Hội, phường Trung Tâm.", "ld": [["Trịnh Xuân Thành", "Bí thư Đảng ủy xã"], ["Lò Thị Thúy Nga", "Phó Bí thư Thường trực"], ["Phạm Nguyên Bình", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Thượng Bằng La": {"ten": "Xã Thượng Bằng La", "loai": "xã", "dt": "111,61 km²", "ds": "14.697 người", "giap": "Xã Thượng Bằng La giáp xã Cát Thịnh, xã Chấn Thịnh, xã Nghĩa Tâm; tỉnh Phú Thọ; tỉnh Sơn La.", "ld": [["Bùi Thị Doan", "Bí thư Đảng ủy xã"], ["Hoàng Quân Đoàn", "Phó Bí thư Thường trực"], ["Nguyễn Tuấn Anh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Cát Thịnh": {"ten": "Xã Cát Thịnh", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Nguyễn Duy Tuyên", "Bí thư Đảng ủy xã"], ["Hà Thị Thúy", "Phó Bí thư Thường trực"], ["Hà Biên Cương", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Chấn Thịnh": {"ten": "Xã Chấn Thịnh", "loai": "xã", "dt": "120,54 km²", "ds": "18.790 người", "giap": "Xã Chấn Thịnh giáp xã Nghĩa Tâm, xã Thượng Bằng La, xã Cát Thịnh, xã Hưng Khánh, xã Lương Thịnh, xã Việt Hồng; tỉnh Phú Thọ.", "ld": [["Phạm Thái Sơn", "Bí thư Đảng ủy xã"], ["Hoàng Đức Hạnh", "Phó Bí thư Thường trực"], ["Đồng Mạnh Linh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tà Xi Láng": {"ten": "Xã Tà Xi Láng", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Phạm Mạnh Tưởng", "Bí thư Đảng ủy xã"], ["Trần Bình Trọng", "Phó Bí thư Thường trực"], ["Thào Hoàng Long", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Trạm Tấu": {"ten": "Xã Trạm Tấu", "loai": "xã", "dt": "238,29 km²", "ds": "11.493 người", "giap": "Xã Trạm Tấu giáp xã Phình Hồ, xã Hạnh Phúc, xã Púng Luông, xã Gia Hội, phường Nghĩa Lộ, phường Cầu Thia; tỉnh Sơn La.", "ld": [["Trịnh Văn Xuê", "Bí thư Đảng ủy xã"], ["Mùa A Páo", "Phó Bí thư Thường trực"], ["Nguyễn Văn Hòe", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Hạnh Phúc": {"ten": "Xã Hạnh Phúc", "loai": "xã", "dt": "193,85 km²", "ds": "13.763 người", "giap": "Xã Hạnh Phúc giáp xã Trạm Tấu, xã Phình Hồ; tỉnh Sơn La.", "ld": [["Giàng A Tông", "Bí thư Đảng ủy xã"], ["Dương Phương Thảo", "Phó Bí thư Thường trực"], ["Nguyễn Quang Hải", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phình Hồ": {"ten": "Xã Phình Hồ", "loai": "xã", "dt": "226,02 km²", "ds": "10.957 người", "giap": "Xã Phình Hồ giáp xã Hạnh Phúc, xã Trạm Tấu, xã Văn Chấn, xã Tà Xi Láng, phường Cầu Thia, phường Trung Tâm; tỉnh Sơn La.", "ld": [["Nguyễn Thành Hưng", "Bí thư Đảng ủy xã"], ["Giàng A Chang", "Phó Bí thư Thường trực"], ["Hoàng Anh Tuấn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lục Yên": {"ten": "Xã Lục Yên", "loai": "xã", "dt": "79,94 km²", "ds": "30.159 người", "giap": "Xã Lục Yên giáp xã Mường Lai, xã Tân Lĩnh, xã Lâm Thượng; tỉnh Tuyên Quang.", "ld": [["Đinh Khắc Yên", "Bí thư Đảng ủy xã"], ["Nguyễn Duy Hiếu", "Phó Bí thư Thường trực"], ["Hoàng Trung Hải", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tân Lĩnh": {"ten": "Xã Tân Lĩnh", "loai": "xã", "dt": "147,75 km²", "ds": "20.155 người", "giap": "Xã Tân Lĩnh giáp xã Lâm Thượng, xã Lục Yên, xã Mường Lai, xã Bảo Ái, xã Phúc Lợi, xã Khánh Hòa, xã Phúc Khánh.", "ld": [["Trần Tiến Hưng", "Bí thư Đảng ủy xã"], ["Phan Thị Trung Kiên", "Phó Bí thư Thường trực"], ["Nguyễn Ngọc Sơn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Khánh Hòa": {"ten": "Xã Khánh Hòa", "loai": "xã", "dt": "149,77 km²", "ds": "17.589 người", "giap": "Xã Khánh Hòa giáp xã Tân Lĩnh, xã Phúc Lợi, xã Đông Cuông, xã Lâm Giang, xã Phúc Khánh.", "ld": [["Nông Thu Hà", "Bí thư Đảng ủy xã"], ["Lê Viết Đại", "Phó Bí thư Thường trực"], ["Phùng Trung Hải", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phúc Lợi": {"ten": "Xã Phúc Lợi", "loai": "xã", "dt": "160,71 km²", "ds": "15.369 người", "giap": "Xã Phúc Lợi giáp xã Khánh Hòa, xã Tân Lĩnh, xã Bảo Ái, xã Mậu A, xã Đông Cuông.", "ld": [["Hoàng Trung Chinh", "Bí thư Đảng ủy xã"], ["Đào Quang Dũng", "Phó Bí thư Thường trực"], ["Bùi Văn Khương", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mường Lai": {"ten": "Xã Mường Lai", "loai": "xã", "dt": "143,84 km²", "ds": "25.574 người", "giap": "Xã Mường Lai giáp xã Cảm Nhân, xã Bảo Ái, xã Tân Lĩnh, xã Lục Yên; tỉnh Tuyên Quang.", "ld": [["Hoàng Viễn", "Bí thư Đảng ủy xã"], ["Hoàng Chí Ngàn", "Phó Bí thư Thường trực"], ["Dư Mạnh Cường", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lâm Thượng": {"ten": "Xã Lâm Thượng", "loai": "xã", "dt": "128,00 km²", "ds": "19.576 người", "giap": "Xã Lâm Thượng giáp xã Lục Yên, xã Tân Lĩnh; xã Phúc Khánh; tỉnh Tuyên Quang.", "ld": [["Phạm Trung Kiên", "Bí thư Đảng ủy xã"], ["Đặng Thị Kim Liên", "Phó Bí thư Thường trực"], ["Trần Quốc Tuấn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Chế Tạo": {"ten": "Xã Chế Tạo", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Hảng A Ký", "Bí thư Đảng ủy xã"], ["Nguyễn Mạnh Cường", "Phó Bí thư Thường trực"], ["Giàng A Chua", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Khao Mang": {"ten": "Xã Khao Mang", "loai": "xã", "dt": "120,06 km²", "ds": "9.343 người", "giap": "Xã Khao Mang giáp xã Mù Cang Chải, xã Lao Chải, xã Nậm Xé, xã Minh Lương; tỉnh Lai Châu.", "ld": [["Phạm Văn Quynh", "Bí thư Đảng ủy xã"], ["Hoàng Thị Hương", "Phó Bí thư Thường trực"], ["Sùng A Bình", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lao Chải": {"ten": "Xã Lao Chải", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Đào Thị Thu Thủy", "Bí thư Đảng ủy xã"], ["Phạm Đức Thịnh", "Phó Bí thư Thường trực"], ["Hảng Đình Thu", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Púng Luông": {"ten": "Xã Púng Luông", "loai": "xã", "dt": "253,24 km²", "ds": "19.516 người", "giap": "Xã Púng Luông giáp xã Chế Tạo, xã Lao Chải, xã Mù Cang Chải, xã Tú Lệ, xã Gia Hội, xã Trạm Tấu; tỉnh Sơn La.", "ld": [["Giàng A Vừ", "Bí thư Đảng ủy xã"], ["Nguyễn Anh Thủy", "Phó Bí thư Thường trực"], ["Phạm Tiến Lâm", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mù Cang Chải": {"ten": "Xã Mù Cang Chải", "loai": "xã", "dt": "146,95 km²", "ds": "14.773 người", "giap": "Xã Mù Cang Chải giáp xã Nậm Có, xã Tú Lệ, xã Púng Luông, xã Lao Chải, xã Khao Mang, xã Minh Lương.", "ld": [["Giàng A Câu", "Bí thư Đảng ủy xã"], ["Nguyễn Cảnh Minh", "Phó Bí thư Thường trực"], ["Trần Ngọc Hiệp", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Nậm Có": {"ten": "Xã Nậm Có", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Khang A Chua", "Bí thư Đảng ủy xã"], ["Tô Văn Học", "Phó Bí thư Thường trực"], ["Sùng Thành Công", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Việt Hồng": {"ten": "Xã Việt Hồng", "loai": "xã", "dt": "", "ds": "", "giap": "Xã Việt Hồng giáp xã Chấn Thịnh, xã Lương Thịnh, phường Âu Lâu; tỉnh Phú Thọ.", "ld": [["Hoàng Mạnh Hà", "Bí thư Đảng ủy xã"], ["Nguyễn Thị Kim Xuân", "Phó Bí thư Thường trực"], ["Nguyễn Tiến Chiển", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Quy Mông": {"ten": "Xã Quy Mông", "loai": "xã", "dt": "", "ds": "", "giap": "Xã Quy Mông giáp xã Lương Thịnh, xã Hưng Khánh, xã Mỏ Vàng, xã Xuân Ái, xã Trấn Yên, phường Nam Cường, phường Âu Lâu.", "ld": [["Trần Ngọc Thư", "Bí thư Đảng ủy xã"], ["Nguyễn Quang Trung", "Phó Bí thư Thường trực"], ["Phạm Văn Hoàn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Hợp Thành": {"ten": "Xã Hợp Thành", "loai": "xã", "dt": "116,31 km²", "ds": "12.514 người", "giap": "Xã Hợp Thành giáp xã Cốc San, phường Cam Đường, xã Gia Phú, xã Bản Hồ, xã Tả Van, xã Tả Phìn và phường Sa Pa.", "ld": [["Đoàn Ngọc Tuyến", "Bí thư Đảng ủy xã"], ["Đoàn Văn Ngàn", "Phó Bí thư Thường trực"], ["Ngô Vũ Quốc", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Cốc San": {"ten": "Xã Cốc San", "loai": "xã", "dt": "57,19 km²", "ds": "11.085 người", "giap": "Xã Cốc San giáp xã Bát Xát, phường Lào Cai, phường Cam Đường, xã Hợp Thành và xã Tả Phìn.", "ld": [["Đặng Công Hải", "Bí thư Đảng ủy xã"], ["Giàng Thị Mai", "Phó Bí thư Thường trực"]]}, "Xã Bảo Thắng": {"ten": "Xã Bảo Thắng", "loai": "xã", "dt": "160,44 km²", "ds": "32.800 người", "giap": "Xã Bảo Thắng giáp phường Lào Cai, phường Cam Đường, xã Phong Hải, xã Gia Phú, xã Tằng Loỏng, xã Xuân Quang và xã Bảo Hà.", "ld": [["Lý Thị Vinh", "Bí thư Đảng ủy xã"], ["Nguyễn Đức Dũng", "Phó Bí thư Thường trực"], ["Nguyễn Trung Thành", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Gia Phú": {"ten": "Xã Gia Phú", "loai": "xã", "dt": "102,42 km²", "ds": "28.458 người", "giap": "Xã Gia Phú giáp phường Cam Đường, xã Hợp Thành, xã Bản Hồ, xã Mường Bo, xã Bảo Thắng và xã Tằng Loỏng.", "ld": [["Ngô Minh Quế", "Bí thư Đảng ủy xã"], ["Hoàng Anh Tuấn", "Phó Bí thư Thường trực"], ["Nguyễn Đức Bình", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tằng Loỏng": {"ten": "Xã Tằng Loỏng", "loai": "xã", "dt": "125,76 km²", "ds": "20.533 người", "giap": "Xã Tằng Loỏng giáp xã Gia Phú, xã Mường Bo, xã Võ Lao, xã Bảo Thắng và xã Bảo Hà.", "ld": [["Nguyễn Quang Úy", "Bí thư Đảng ủy xã"], ["Lê Trung Thành", "Phó Bí thư Thường trực"], ["Đỗ Bá Hùng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Xuân Quang": {"ten": "Xã Xuân Quang", "loai": "xã", "dt": "137,71 km²", "ds": "27.218 người", "giap": "Xã Xuân Quang giáp xã Phong Hải, xã Bảo Nhai, xã Cốc Lầu, xã Bảo Thắng, xã Thượng Hà và xã Bảo Hà.", "ld": [["Đỗ Đức Liệu", "Bí thư Đảng ủy xã"], ["Thào Thị Mỷ", "Phó Bí thư Thường trực"], ["Nguyễn Quang Ngọc", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phong Hải": {"ten": "Xã Phong Hải", "loai": "xã", "dt": "120,95 km²", "ds": "16.942 người", "giap": "Xã Phong Hải giáp phường Lào Cai, xã Bản Lầu, xã Cao Sơn, xã Bảo Nhai, xã Xuân Quang và xã Bảo Thắng.", "ld": [["Bùi Quang Hưng", "Bí thư Đảng ủy xã"], ["Phạm Văn Viên", "Phó Bí thư Thường trực"], ["Vũ Trung Dũng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tả Củ Tỷ": {"ten": "Xã Tả Củ Tỷ", "loai": "xã", "dt": "69,32 km²", "ds": "6.551 người", "giap": "Xã Tả Củ Tỷ giáp xã Lùng Phình, xã Bắc Hà và tỉnh Tuyên Quang.", "ld": [["Nguyễn Thị Nga", "Bí thư Đảng ủy xã"], ["Bùi Văn Vinh", "Phó Bí thư Thường trực"], ["Trần Ngọc Phú", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bản Liền": {"ten": "Xã Bản Liền", "loai": "xã", "dt": "76,69 km²", "ds": "4.221 người", "giap": "Xã Bản Liền giáp xã Bắc Hà, xã Nghĩa Đô, xã Cốc Lầu, xã Bảo Nhai và tỉnh Tuyên Quang.", "ld": [["Tráng A Sơn", "Bí thư Đảng ủy xã"], ["Vàng A Dương", "Phó Bí thư Thường trực"], ["Lương Mạnh Hà", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bắc Hà": {"ten": "Xã Bắc Hà", "loai": "xã", "dt": "179,72 km²", "ds": "30.521 người", "giap": "Xã Bắc Hà giáp xã Sín Chéng, xã Lùng Phình, xã Tả Củ Tỷ, xã Bản Liền, xã Bảo Nhai và xã Cao Sơn.", "ld": [["Nguyễn Duy Hòa", "Bí thư Đảng ủy xã"], ["Bùi Thị Lý", "Phó Bí thư Thường trực"], ["Bùi Minh Hải", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lùng Phình": {"ten": "Xã Lùng Phình", "loai": "xã", "dt": "101,01 km²", "ds": "12.131 người", "giap": "Xã Lùng Phình giáp xã Si Ma Cai, xã Sín Chéng, xã Bắc Hà, xã Tả Củ Tỷ và tỉnh Tuyên Quang.", "ld": [["Trần Hoàng Tuân", "Bí thư Đảng ủy xã"], ["Trần Xuân Hiếu", "Phó Bí thư Thường trực"], ["Lê Hải Yến", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Cốc Lầu": {"ten": "Xã Cốc Lầu", "loai": "xã", "dt": "135,81 km²", "ds": "8.800 người", "giap": "Xã Cốc Lầu giáp xã Bảo Nhai, xã Bản Liền, xã Nghĩa Đô, xã Xuân Hòa, xã Thượng Hà và xã Xuân Quang.", "ld": [["Lý Xuân Thành", "Bí thư Đảng ủy xã"], ["Nguyễn Xuân Giang", "Phó Bí thư Thường trực"], ["Phạm Văn Điều", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bảo Nhai": {"ten": "Xã Bảo Nhai", "loai": "xã", "dt": "156,02 km²", "ds": "17.394 người", "giap": "Xã Bảo Nhai giáp xã Cao Sơn, xã Bắc Hà, xã Bản Liền, xã Cốc Lầu, xã Xuân Quang và xã Phong Hải.", "ld": [["Trần Xuân Thảo", "Bí thư Đảng ủy xã"], ["Đinh Mạnh Ninh", "Phó Bí thư Thường trực"], ["Đặng Văn Phương", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bát Xát": {"ten": "Xã Bát Xát", "loai": "xã", "dt": "189,98 km²", "ds": "27.229 người", "giap": "Xã Bát Xát giáp xã Bản Xèo, xã Trịnh Tường, xã Ngũ Chỉ Sơn, xã Cốc San, xã Tả Phìn, phường Lào Cai và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Nguyễn Kiều Phương", "Bí thư Đảng ủy xã"], ["Vũ Hồng Phương", "Phó Bí thư Thường trực"], ["Nguyễn Mạnh Hùng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bản Xèo": {"ten": "Xã Bản Xèo", "loai": "xã", "dt": "78,34 km²", "ds": "8.560 người", "giap": "Xã Bản Xèo giáp xã Dền Sáng, xã Trịnh Tường, xã Bát Xát, xã Mường Hum và xã Ngũ Chỉ Sơn.", "ld": [["Bàn Thanh Thảo", "Bí thư Đảng ủy xã"], ["Ngô Quốc Cường", "Phó Bí thư Thường trực"], ["Nguyễn Việt Cường", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Trịnh Tường": {"ten": "Xã Trịnh Tường", "loai": "xã", "dt": "146,56 km²", "ds": "12.376 người", "giap": "Xã Trịnh Tường giáp xã A Mú Sung, xã Y Tý, xã Bát Xát, xã Bản Xèo, xã Dền Sáng và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Nguyễn Thế Tài", "Bí thư Đảng ủy xã"], ["Phạm Tất Cường", "Phó Bí thư Thường trực"], ["Nguyễn Bá Cảnh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mường Hum": {"ten": "Xã Mường Hum", "loai": "xã", "dt": "212,8 km²", "ds": "6.814 người", "giap": "Xã Mường Hum giáp xã Dền Sáng, xã Bản Xèo, xã Ngũ Chỉ Sơn và Giáp tỉnh Lai Châu.", "ld": [["Nguyễn Hồng Sơn", "Bí thư Đảng ủy xã"], ["Phạm Anh Xuân", "Phó Bí thư Thường trực"], ["Nguyễn Ngọc Minh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Dền Sáng": {"ten": "Xã Dền Sáng", "loai": "xã", "dt": "148,23 km²", "ds": "12.160 người", "giap": "Xã Dền Sáng giáp xã Y Tý, xã Trịnh Tường, xã Bản Xèo, xã Mường Hum và tỉnh Lai Châu.", "ld": [["Vàng Seo Say", "Bí thư Đảng ủy xã"], ["Lý Việt Hùng", "Phó Bí thư Thường trực"], ["Phạm Trung Kiên", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã A Mú Sung": {"ten": "Xã A Mú Sung", "loai": "xã", "dt": "", "ds": "", "giap": "Xã A Mú Sung giáp xã Y Tý, xã Trịnh Tường và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Trần Quốc Định", "Bí thư Đảng ủy xã"], ["Trần Văn Đằng", "Phó Bí thư Thường trực"], ["Nguyễn Thanh Trình", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Y Tý": {"ten": "Xã Y Tý", "loai": "xã", "dt": "127,58 km²", "ds": "10.304 người", "giap": "Xã Y Tý giáp xã A Mú Sung, xã Trịnh Tường, xã Dền Sáng; tỉnh Lai Châu và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Tô Văn Thanh", "Bí thư Đảng ủy xã"], ["Cao Văn Văn", "Phó Bí thư Thường trực"], ["Nguyễn Văn Tài", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bảo Yên": {"ten": "Xã Bảo Yên", "loai": "xã", "dt": "119,15 km²", "ds": "21.560 người", "giap": "Xã Bảo Yên giáp xã Bảo Hà, xã Thượng Hà, xã Xuân Hòa, xã Phúc Khánh, xã Lâm Giang và tỉnh Tuyên Quang.", "ld": [["Hoàng Quốc Bảo", "Bí thư Đảng ủy xã"], ["Lý Thị Bầu", "Phó Bí thư Thường trực"], ["Trần Trọng Thông", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bảo Hà": {"ten": "Xã Bảo Hà", "loai": "xã", "dt": "243,00 km²", "ds": "34.115 người", "giap": "Xã Bảo Hà giáp xã Bảo Thắng, xã Xuân Quang, xã Thượng Hà, xã Bảo Yên, xã Chiềng Ken, xã Văn Bàn, xã Võ Lao, xã Tằng Loỏng, xã Lâm Giang và xã Châu Quế.", "ld": [["Nguyễn Anh Dũng", "Bí thư Đảng ủy xã"], ["Phạm Thành Long", "Phó Bí thư Thường trực"], ["Trần Trung Kiên", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phúc Khánh": {"ten": "Xã Phúc Khánh", "loai": "xã", "dt": "114,04 km²", "ds": "8.534 người", "giap": "Xã Phúc Khánh giáp xã Bảo Yên, xã Lâm Thượng, xã Tân Lĩnh, xã Khánh Hoà, xã Lâm Giang và tỉnh Tuyên Quang.", "ld": [["Hoàng Quốc Hùng", "Bí thư Đảng ủy xã"], ["Phạm Anh Tuấn", "Phó Bí thư Thường trực Đảng ủy xã"], ["Trịnh Thị Duyên", "Phó Bí thư Đảng ủy, Chủ tịch UBND xã"], ["Đoàn Trần Sơn", "Phó Chủ tịch UBND xã, Giám đốc Trung tâm PVHCC"]]}, "Xã Xuân Hòa": {"ten": "Xã Xuân Hòa", "loai": "xã", "dt": "107,78 km²", "ds": "12.960 người", "giap": "Xã Xuân Hòa giáp xã Nghĩa Đô, xã Cốc Lầu, xã Thượng Hà, xã Bảo Yên và tỉnh Tuyên Quang.", "ld": [["Nguyễn Khắc Nam", "Bí thư Đảng ủy xã"], ["Nguyễn Sĩ Hồng", "Phó Bí thư Thường trực"], ["Nguyễn Văn Long", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Nghĩa Đô": {"ten": "Xã Nghĩa Đô", "loai": "xã", "dt": "159,42 km²", "ds": "13.906 người", "giap": "Xã Nghĩa Đô giáp xã Bản Liền, xã Cốc Lầu, xã Xuân Hòa và tỉnh Tuyên Quang.", "ld": [["Nguyễn Văn Phương", "Bí thư Đảng ủy xã"], ["Lý Văn Bảo", "Phó Bí thư Thường trực"], ["Đỗ Văn Lưu", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Thượng Hà": {"ten": "Xã Thượng Hà", "loai": "xã", "dt": "143,84 km²", "ds": "14.160 người", "giap": "Xã Thượng Hà giáp xã Cốc Lầu, xã Xuân Quang, xã Xuân Hòa, xã Bảo Yên và xã Bảo Hà.", "ld": [["Nguyễn Công Tư", "Bí thư Đảng ủy xã"], ["Hoàng Thanh Bình", "Phó Bí thư Thường trực"], ["Phạm Duy Thịnh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Dương Quỳ": {"ten": "Xã Dương Quỳ", "loai": "xã", "dt": "157,10 km²", "ds": "8.925 người", "giap": "Xã Dương Quỳ giáp xã Nậm Chày, xã Văn Bàn, xã Khánh Yên và xã Minh Lương.", "ld": [["Nguyễn Thị Trâm", "Bí thư Đảng ủy xã"], ["Đỗ Đăng Hảo", "Phó Bí thư Thường trực"], ["Phạm Đức Huấn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Nậm Xé": {"ten": "Xã Nậm Xé", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Hà Văn Toàn", "Bí thư Đảng ủy xã"], ["Nguyễn Trung Thành", "Phó Bí thư Thường trực"], ["Đinh Phúc Hạnh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Minh Lương": {"ten": "Xã Minh Lương", "loai": "xã", "dt": "206,58 km²", "ds": "9.155 người", "giap": "Xã Minh Lương giáp xã Nậm Chày, xã Nậm Xé, xã Khánh Yên, xã Dương Quỳ, xã Nậm Có, xã Mù Cang Chải và xã Khao Mang.", "ld": [["Đặng Xuân Phương", "Bí thư Đảng ủy xã"], ["Vàng A Tớ", "Phó Bí thư Thường trực"], ["Nguyễn Huy Việt", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Nậm Chày": {"ten": "Xã Nậm Chày", "loai": "xã", "dt": "142,13 km²", "ds": "5.605 người", "giap": "Xã Nậm Chày giáp xã Mường Bo, xã Nậm Xé, xã Võ Lao, xã Văn Bàn, xã Dương Quỳ và xã Minh Lương.", "ld": [["Lê Xuân Quỳnh", "Bí thư Đảng ủy xã"], ["Bùi Trung Kiên", "Phó Bí thư Thường trực"], ["La Xuân Thắm", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Khánh Yên": {"ten": "Xã Khánh Yên", "loai": "xã", "dt": "173,58 km²", "ds": "14.272 người", "giap": "Xã Khánh Yên giáp xã Văn Bàn, xã Chiềng Ken, xã Dương Quỳ, xã Minh Lương và xã Nậm Có.", "ld": [["La Tiến Thuật", "Bí thư Đảng ủy xã"], ["Lò Thị Huyền Trang", "Phó Bí thư Thường trực"], ["Nguyễn Hữu Thiện", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Chiềng Ken": {"ten": "Xã Chiềng Ken", "loai": "xã", "dt": "191,25 km²", "ds": "9.306 người", "giap": "Xã Chiềng Ken giáp xã Văn Bàn, xã Khánh Yên, xã Bảo Hà, xã Châu Quế, xã Phong Dụ Hạ, xã Phong Dụ Thượng và xã Nậm Có.", "ld": [["Lương Thanh Hương", "Bí thư Đảng ủy xã"], ["Nguyễn Văn Dần", "Phó Bí thư Thường trực"], ["Đinh Đắc Trí", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Võ Lao": {"ten": "Xã Võ Lao", "loai": "xã", "dt": "152,83 km²", "ds": "17.912 người", "giap": "Xã Võ Lao giáp xã Tằng Loỏng, xã Mường Bo, xã Nậm Chày, xã Bảo Hà và xã Văn Bàn.", "ld": [["Ngô Hoài Linh", "Bí thư Đảng ủy xã"], ["Hà Văn Thảo", "Phó Bí thư Thường trực"], ["Nguyễn Khánh Toàn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Văn Bàn": {"ten": "Xã Văn Bàn", "loai": "xã", "dt": "156,74 km²", "ds": "23.943 người", "giap": "Xã Văn Bàn giáp xã Võ Lao, xã Nậm Chày, xã Chiềng Ken, xã Dương Quỳ, xã Khánh Yên và xã Bảo Hà.", "ld": [["Nguyễn Anh Chuyên", "Bí thư Đảng ủy xã"], ["Trịnh Xuân Quyết", "Phó Bí thư Thường trực"], ["Vũ Xuân Thủy", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bản Lầu": {"ten": "Xã Bản Lầu", "loai": "xã", "dt": "125,29 km²", "ds": "18.559 người", "giap": "Xã Bản Lầu giáp xã Mường Khương, xã Cao Sơn, xã Phong Hải, phường Lào Cai và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Nguyễn Trọng Huân", "Bí thư Đảng ủy xã"], ["Tô Việt Thành", "Phó Bí thư Thường trực"], ["Giang Trung Dũng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Pha Long": {"ten": "Xã Pha Long", "loai": "xã", "dt": "105,56 km²", "ds": "14.449 người", "giap": "Xã Pha Long giáp xã Mường Khương, xã Sín Chéng, xã Si Ma Cai và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Hoàng Văn Quang", "Bí thư Đảng ủy xã"], ["Phạm Văn Năm", "Phó Bí thư Thường trực"], ["Phạm Tất Minh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Cao Sơn": {"ten": "Xã Cao Sơn", "loai": "xã", "dt": "164,54 km²", "ds": "14.025 người", "giap": "Xã Cao Sơn giáp xã Mường Khương, xã Sín Chéng, xã Bản Lầu, xã Phong Hải, xã Bảo Nhai và xã Bắc Hà.", "ld": [["Lý Xuân Thành", "Bí thư Đảng ủy xã"], ["Nguyễn Hoàng Chiến", "Phó Bí thư Thường trực"], ["Trần Hoàng Anh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mường Khương": {"ten": "Xã Mường Khương", "loai": "xã", "dt": "169,21 km²", "ds": "24.433 người", "giap": "Xã Mường Khương giáp xã Pha Long, xã Sín Chéng, xã Cao Sơn, xã Bản Lầu và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Giàng Seo Vần", "Bí thư Đảng ủy xã"], ["Đặng Quốc Đoàn", "Phó Bí thư Thường trực"], ["Nguyễn Hồng Hưng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tả Van": {"ten": "Xã Tả Van", "loai": "xã", "dt": "158,5 km²", "ds": "18.636 người", "giap": "Xã Tả Van giáp phường Sa Pa, xã Hợp Thành, xã Bản Hồ và tỉnh Lai Châu.", "ld": [["Đỗ Văn Tân", "Bí thư Đảng ủy xã"], ["Giàng A Sở", "Phó Bí thư Thường trực"], ["Phạm Bình Minh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tả Phìn": {"ten": "Xã Tả Phìn", "loai": "xã", "dt": "74,68 km²", "ds": "9.928 người", "giap": "Xã Tả Phìn giáp xã Ngũ Chỉ Sơn, xã Bát Xát, xã Cốc San, phường Sa Pa và xã Hợp Thành.", "ld": [["Thào A Sinh", "Bí thư Đảng ủy xã"], ["Vũ Đức Hòa", "Phó Bí thư Thường trực"], ["Vũ Xuân Quý", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mường Bo": {"ten": "Xã Mường Bo", "loai": "xã", "dt": "148,26 km²", "ds": "7.225 người", "giap": "Xã Mường Bo giáp xã Bản Hồ, xã Gia Phú, xã Tằng Loỏng, xã Võ Lao xã Nậm Chày và xã Nậm Xé.", "ld": [["Nguyễn Trung Kiên", "Bí thư Đảng ủy xã"], ["Nguyễn Trường Chinh", "Phó Bí thư Thường trực"], ["Đỗ Hiếu Thảo", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bản Hồ": {"ten": "Xã Bản Hồ", "loai": "xã", "dt": "166,19 km²", "ds": "9.351 người", "giap": "Xã Bản Hồ giáp xã Tả Van, xã Hợp Thành, xã Gia Phú, xã Nậm Xé, xã Mường Bo và tỉnh Lai Châu.", "ld": [["Nguyễn Việt Cường", "Bí thư Đảng ủy xã"], ["Trần Đình Long", "Phó Bí thư Thường trực"], ["Phạm Văn Quảng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Ngũ Chỉ Sơn": {"ten": "Xã Ngũ Chỉ Sơn", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Vàng Thị Bích Liên", "Bí thư Đảng ủy xã"], ["Đinh Huy Cường", "Phó Bí thư Thường trực"], ["Trần Mạnh Hùng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Sín Chéng": {"ten": "Xã Sín Chéng", "loai": "xã", "dt": "88,02 km²", "ds": "13.841 người", "giap": "Xã Sín Chéng giáp xã Pha Long, xã Cao Sơn, xã Si Ma Cai, xã Lùng Phình và xã Bắc Hà.", "ld": [["Hoàng Trường Minh", "Bí thư Đảng ủy xã"], ["Ngô Thị Hà", "Phó Bí thư Thường trực"], ["Viên Đình Hiệp", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Si Ma Cai": {"ten": "Xã Si Ma Cai", "loai": "xã", "dt": "108,99 km²", "ds": "22.871 người", "giap": "Xã Si Ma Cai giáp xã Pha Long, xã Sín Chéng, xã Lùng Phình; tỉnh Tuyên Quang và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Hoàng Văn Dương", "Bí thư Đảng ủy xã"], ["Giàng A Giả", "Phó Bí thư Thường trực"], ["Lương Đình Hạnh", "Phó Bí thư, Chủ tịch UBND xã"]]}};
+  var COMMUNE_INFO = {"Phường Nghĩa Lộ": {"ten": "Phường Nghĩa Lộ", "loai": "phường", "dt": "29,88 km²", "ds": "18.712 người", "giap": "Phường Nghĩa Lộ giáp xã Trạm Tấu, xã Gia Hội, xã Liên Sơn, phường Trung Tâm, phường Cầu Thia.", "ld": [["Lương Mạnh Hà", "Bí thư Đảng ủy phường"], ["Lò Thị Ánh Nguyệt", "Phó Bí thư Thường trực"], ["Mai Tiến Dũng", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Trung Tâm": {"ten": "Phường Trung Tâm", "loai": "phường", "dt": "43,15 km²", "ds": "26.888 người", "giap": "Phường Trung Tâm giáp xã Liên Sơn, xã Sơn Lương, xã Văn Chấn, xã Phình Hồ, phường Cầu Thia, phường Nghĩa Lộ.", "ld": [["Đỗ Thị Thanh Nga", "Bí thư Đảng ủy phường"], ["Chu Quốc Hoàng", "Phó Bí thư Thường trực"], ["Đinh Văn Trường", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Cầu Thia": {"ten": "Phường Cầu Thia", "loai": "phường", "dt": "31,84 km²", "ds": "25.234 người", "giap": "Phường Cầu Thia giáp xã Phình Hồ, xã Trạm Tấu, phường Nghĩa Lộ, phường Trung Tâm.", "ld": [["Mạc Văn Khải", "Bí thư Đảng ủy phường"], ["Đặng Tuấn Hùng", "Phó Bí thư Thường trực"], ["Hoàng Thị Lý", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Văn Phú": {"ten": "Phường Văn Phú", "loai": "phường", "dt": "51,46 km²", "ds": "26.573 người", "giap": "Phường Văn Phú giáp xã Yên Bình, phường Âu Lâu, phường Yên Bái, phường Nam Cường; tỉnh Phú Thọ.", "ld": [["Đỗ Văn Nghị", "Bí thư Đảng ủy phường"], ["Phạm Thế Hòa", "Phó Bí thư Thường trực"], ["Lê Anh Dũng", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Yên Bái": {"ten": "Phường Yên Bái", "loai": "phường", "dt": "16,92 km²", "ds": "70.391 người", "giap": "Phường Yên Bái giáp phường Nam Cường, phường Văn Phú, phường Âu Lâu.", "ld": [["Đoàn Hữu Phung", "Bí thư Đảng ủy phường"], ["Nguyễn Hoàng Hà", "Phó Bí thư Thường trực"], ["Phùng Tiến Thanh", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Nam Cường": {"ten": "Phường Nam Cường", "loai": "phường", "dt": "46,09 km²", "ds": "17.754 người", "giap": "Phường Nam Cường giáp xã Quy Mông, xã Trấn Yên, xã Yên Bình, phường Văn Phú, phường Yên Bái, phường Âu Lâu.", "ld": [["Nguyễn Ngọc Trúc", "Bí thư Đảng ủy phường"], ["Phạm Thị Mơ", "Phó Bí thư Thường trực"], ["Tạ Ngọc Hoa", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Âu Lâu": {"ten": "Phường Âu Lâu", "loai": "phường", "dt": "66,17 km²", "ds": "23.245 người", "giap": "Phường Âu Lâu giáp xã Việt Hồng, xã Lương Thịnh, xã Quy Mông, phường Nam Cường, phường Yên Bái, phường Văn Phú; tỉnh Phú Thọ.", "ld": [["Trần Việt Quý", "Bí thư Đảng ủy phường"], ["Đỗ Thị Lan Phương", "Phó Bí thư Thường trực"], ["Phạm Tiến Dũng", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Cam Đường": {"ten": "Phường Cam Đường", "loai": "phường", "dt": "59,9 km²", "ds": "67.877 người", "giap": "Phường Cam Đường giáp phường Lào Cai, xã Cốc San, xã Hợp Thành, xã Gia Phú và xã Bảo Thắng.", "ld": [["Vũ Hùng Dũng", "Bí thư Đảng ủy phường"], ["Nguyễn Thuần Hưng", "Phó Bí thư Thường trực"], ["Nguyễn Xuân Nhẫn", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Lào Cai": {"ten": "Phường Lào Cai", "loai": "phường", "dt": "", "ds": "", "giap": "", "ld": [["Nguyễn Quốc Huy", "Bí thư Đảng ủy phường"], ["Trần Văn Thiện", "Phó Bí thư Thường trực"], ["Nguyễn Văn Nhất", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Phường Sa Pa": {"ten": "Phường Sa Pa", "loai": "phường", "dt": "54,63 km²", "ds": "22.882 người", "giap": "Phường Sa Pa giáp xã Ngũ Chỉ Sơn, xã Tả Phìn, xã Hợp Thành, xã Tả Van và tỉnh Lai Châu.", "ld": [["Tô Ngọc Liễn", "Bí thư Đảng ủy phường"], ["Nguyễn Anh Tuấn", "Phó Bí thư Thường trực"], ["Cao Bá Quý", "Phó Bí thư, Chủ tịch UBND phường"]]}, "Xã Hưng Khánh": {"ten": "Xã Hưng Khánh", "loai": "xã", "dt": "", "ds": "", "giap": "Xã Hưng Khánh giáp xã Quy Mông, xã Lương Thịnh, xã Chấn Thịnh, xã Cát Thịnh, xã Văn Chấn, xã Mỏ Vàng.", "ld": [["Đào Ngọc Hùng", "Bí thư Đảng ủy xã"], ["Phạm Xuân Toàn", "Phó Bí thư Thường trực"], ["Nguyễn Tuấn Anh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lương Thịnh": {"ten": "Xã Lương Thịnh", "loai": "xã", "dt": "", "ds": "", "giap": "Xã Lương Thịnh giáp xã Quy Mông, xã Việt Hồng, xã Chấn Thịnh, xã Hưng Khánh, phường Âu Lâu.", "ld": [["Vũ Lê Chung Anh", "Bí thư Đảng ủy xã"], ["Nguyễn Cảnh Hiếu", "Phó Bí thư Thường trực"], ["Phạm Anh Đức", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Liên Sơn": {"ten": "Xã Liên Sơn", "loai": "xã", "dt": "23,58 km²", "ds": "13.315 người", "giap": "Xã Liên Sơn giáp xã Gia Hội, xã Sơn Lương, phường Trung Tâm, phường Nghĩa Lộ.", "ld": [["Vũ Đức Trung", "Bí thư Đảng ủy xã"], ["Tống Minh Hải", "Phó Bí thư Thường trực"], ["Nguyễn Thanh Xuân", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Trấn Yên": {"ten": "Xã Trấn Yên", "loai": "xã", "dt": "110,72 km²", "ds": "29.258 người", "giap": "Xã Trấn Yên giáp xã Quy Mông, xã Xuân Ái, xã Mậu A, xã Bảo Ái, xã Yên Bình, phường Nam Cường.", "ld": [["Trần Anh Tuấn", "Bí thư Đảng ủy xã"], ["Lê Tiến Mạnh", "Phó Bí thư Thường trực"], ["Nguyễn Thúc Mạnh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Châu Quế": {"ten": "Xã Châu Quế", "loai": "xã", "dt": "162,65 km²", "ds": "13.457 người", "giap": "Xã Châu Quế giáp xã Lâm Giang, xã Đông Cuông, xã Phong Dụ Hạ, xã Chiềng Ken, xã Bảo Hà.", "ld": [["Phạm Trung Kiên", "Bí thư Đảng ủy xã"], ["Vũ Đức Thuận", "Phó Bí thư Thường trực"], ["Lê Quang Đạo", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Đông Cuông": {"ten": "Xã Đông Cuông", "loai": "xã", "dt": "146,30 km²", "ds": "21.938 người", "giap": "Xã Đông Cuông giáp xã Khánh Hòa, xã Phúc Lợi, xã Mậu A, xã Tân Hợp, xã Phong Dụ Hạ, xã Châu Quế, xã Lâm Giang.", "ld": [["Hoàng Việt Hóa", "Bí thư Đảng ủy xã"], ["Nguyễn Thượng Phi", "Phó Bí thư Thường trực"], ["Lê Thành Hùng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lâm Giang": {"ten": "Xã Lâm Giang", "loai": "xã", "dt": "179,48 km²", "ds": "16.452 người", "giap": "Xã Lâm Giang giáp xã Khánh Hòa, xã Đông Cuông, xã Châu Quế, xã Bảo Hà, xã Bảo Yên, xã Phúc Khánh.", "ld": [["Nguyễn Anh Tiến", "Bí thư Đảng ủy xã"], ["Cao Mạnh Khởi", "Phó Bí thư Thường trực"], ["Ngô Quyết Chiến", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mỏ Vàng": {"ten": "Xã Mỏ Vàng", "loai": "xã", "dt": "167,55 km²", "ds": "10.043 người", "giap": "Xã Mỏ Vàng giáp xã Xuân Ái, xã Quy Mông, xã Hưng Khánh, xã Văn Chấn, xã Sơn Lương, xã Tân Hợp.", "ld": [["Triệu Tòn Triệu", "Bí thư Đảng ủy xã"], ["Hà Đình Thư", "Phó Bí thư Thường trực"], ["Đỗ Cao Quyền", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phong Dụ Thượng": {"ten": "Xã Phong Dụ Thượng", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Lương Trung Dũng", "Bí thư Đảng ủy xã"], ["Lò Văn Mạnh", "Phó Bí thư Thường trực"], ["Lương Văn Thu", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phong Dụ Hạ": {"ten": "Xã Phong Dụ Hạ", "loai": "xã", "dt": "138,39 km²", "ds": "8.025 người", "giap": "Xã Phong Dụ Hạ giáp xã Châu Quế, xã Đông Cuông, xã Tân Hợp, xã Phong Dụ Thượng, xã Chiềng Ken.", "ld": [["Đỗ Quang Trung", "Bí thư Đảng ủy xã"], ["Bàn Tòn Sơn", "Phó Bí thư Thường trực"], ["Đỗ Văn Thành", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mậu A": {"ten": "Xã Mậu A", "loai": "xã", "dt": "144,52 km²", "ds": "40.652 người", "giap": "Xã Mậu A giáp xã Đông Cuông, xã Phúc Lợi, xã Bảo Ái, xã Trấn Yên, xã Xuân Ái, xã Tân Hợp.", "ld": [["Hà Đức Anh", "Bí thư Đảng ủy xã"], ["Phạm Xuân Sơn", "Phó Bí thư Thường trực"], ["Chu Chính Sơn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tân Hợp": {"ten": "Xã Tân Hợp", "loai": "xã", "dt": "200,45 km²", "ds": "11.506 người", "giap": "Xã Tân Hợp giáp xã Đông Cuông, xã Mậu A, xã Xuân Ái, xã Mỏ Vàng, xã Sơn Lương, xã Phong Dụ Thượng, xã Phong Dụ Hạ.", "ld": [["Khổng Giang Lam", "Bí thư Đảng ủy xã"], ["Trần Sỹ Nguyên", "Phó Bí thư Thường trực"], ["Hà Trung Kiên", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Xuân Ái": {"ten": "Xã Xuân Ái", "loai": "xã", "dt": "123,93 km²", "ds": "24.747 người", "giap": "Xã Xuân Ái giáp xã Mậu A, xã Trấn Yên, xã Quy Mông, xã Mỏ Vàng, xã Tân Hợp", "ld": [["Lưu Trung Kiên", "Bí thư Đảng ủy xã"], ["Lê Huy", "Phó Bí thư Thường trực"], ["Nguyễn Thế Cường", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bảo Ái": {"ten": "Xã Bảo Ái", "loai": "xã", "dt": "163,41 km²", "ds": "24.303 người", "giap": "Xã Bảo Ái giáp xã Tân Lĩnh, xã Mường Lai, xã Yên Thành, xã Yên Bình, xã Trấn Yên, xã Mậu A, xã Phúc Lợi.", "ld": [["Nguyễn Lê Dũng", "Bí thư Đảng ủy xã"], ["Phan Thanh Yên", "Phó Bí thư Thường trực"], ["Tạ Quang Công", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Cảm Nhân": {"ten": "Xã Cảm Nhân", "loai": "xã", "dt": "151,77 km²", "ds": "17.340 người", "giap": "Xã Cảm Nhân giáp xã Yên Thành, xã Mường Lai; tỉnh Tuyên Quang.", "ld": [["Hoàng Thị Duyên", "Bí thư Đảng ủy xã"], ["Hứa Thị Chiên", "Phó Bí thư Thường trực"], ["Nguyễn Quang Vinh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Yên Thành": {"ten": "Xã Yên Thành", "loai": "xã", "dt": "141,32 km²", "ds": "15.491 người", "giap": "Xã Yên Thành giáp xã Thác Bà, xã Yên Bình, xã Bảo Ái, xã Cảm Nhân; tỉnh Tuyên Quang.", "ld": [["Dương Trung Kiên", "Bí thư Đảng ủy xã"], ["Trần Ngọc Đẳng", "Phó Bí thư Thường trực"], ["Vũ Quốc Hiếu", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Yên Bình": {"ten": "Xã Yên Bình", "loai": "xã", "dt": "150,83 km²", "ds": "29.373 người", "giap": "Xã Yên Bình giáp xã Trấn Yên, xã Bảo Ái, xã Yên Thành, xã Thác Bà, phường Nam Cường, phường Văn Phú; tỉnh Phú Thọ.", "ld": [["Lê Minh Đức", "Bí thư Đảng ủy xã"], ["Trần Thị Thúy Hải", "Phó Bí thư Thường trực"], ["Bùi Ngọc Hùng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Thác Bà": {"ten": "Xã Thác Bà", "loai": "xã", "dt": "142,54 km²", "ds": "35.122 người", "giap": "Xã Thác Bà giáp xã Yên Bình, xã Yên Thành; tỉnh Tuyên Quang; tỉnh Phú Thọ.", "ld": [["Nguyễn Ngọc Quỳnh", "Bí thư Đảng ủy xã"], ["Nguyễn Đức Long", "Phó Bí thư Thường trực"], ["Phạm Văn Hiền", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Văn Chấn": {"ten": "Xã Văn Chấn", "loai": "xã", "dt": "140,24 km²", "ds": "23.772 người", "giap": "Xã Văn Chấn giáp xã Sơn Lương, xã Mỏ Vàng, xã Hưng Khánh, xã Cát Thịnh, xã Tà Xi Láng, xã Phình Hồ, phường Trung Tâm.", "ld": [["Đặng Duy Hiển", "Bí thư Đảng ủy xã"], ["Hoàng Thị Huế", "Phó Bí thư Thường trực"], ["Nguyễn Hữu Lực", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tú Lệ": {"ten": "Xã Tú Lệ", "loai": "xã", "dt": "115,349 km²", "ds": "13.301 người", "giap": "Xã Tú Lệ giáp xã Nậm Có, xã Gia Hội, xã Púng Luông, xã Mù Cang Chải.", "ld": [["Lương Văn Thư", "Bí thư Đảng ủy xã"], ["Đỗ Văn Bách", "Phó Bí thư Thường trực"], ["Hoàng Trọng Nghĩa", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Gia Hội": {"ten": "Xã Gia Hội", "loai": "xã", "dt": "213,25 km²", "ds": "14.908 người", "giap": "Xã Gia Hội giáp xã Trạm Tấu, xã Púng Luông, xã Tú Lệ, xã Nậm Có, xã Phong Dụ Thượng, xã Sơn Lương, xã Liên Sơn, phường Nghĩa Lộ.", "ld": [["Hà Đức Hải", "Bí thư Đảng ủy xã"], ["Dương Thị Ngân", "Phó Bí thư Thường trực"], ["Hoàng Lê Huy", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Nghĩa Tâm": {"ten": "Xã Nghĩa Tâm", "loai": "xã", "dt": "133,10 km²", "ds": "18.979 người", "giap": "Xã Nghĩa Tâm giáp xã Thượng Bằng La, xã Chấn Thịnh; tỉnh Phú Thọ.", "ld": [["Hoàng Việt", "Bí thư Đảng ủy xã"], ["Lê Quang Đẳng", "Phó Bí thư Thường trực"], ["Vũ Hùng Anh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Sơn Lương": {"ten": "Xã Sơn Lương", "loai": "xã", "dt": "123,77 km²", "ds": "12.515 người", "giap": "Xã Sơn Lương giáp xã Phong Dụ Thượng, xã Tân Hợp, xã Mỏ Vàng, xã Văn Chấn, xã Liên Sơn, xã Gia Hội, phường Trung Tâm.", "ld": [["Trịnh Xuân Thành", "Bí thư Đảng ủy xã"], ["Lò Thị Thúy Nga", "Phó Bí thư Thường trực"], ["Phạm Nguyên Bình", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Thượng Bằng La": {"ten": "Xã Thượng Bằng La", "loai": "xã", "dt": "111,61 km²", "ds": "14.697 người", "giap": "Xã Thượng Bằng La giáp xã Cát Thịnh, xã Chấn Thịnh, xã Nghĩa Tâm; tỉnh Phú Thọ; tỉnh Sơn La.", "ld": [["Bùi Thị Doan", "Bí thư Đảng ủy xã"], ["Hoàng Quân Đoàn", "Phó Bí thư Thường trực"], ["Nguyễn Tuấn Anh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Cát Thịnh": {"ten": "Xã Cát Thịnh", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Nguyễn Duy Tuyên", "Bí thư Đảng ủy xã"], ["Hà Thị Thúy", "Phó Bí thư Thường trực"], ["Hà Biên Cương", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Chấn Thịnh": {"ten": "Xã Chấn Thịnh", "loai": "xã", "dt": "120,54 km²", "ds": "18.790 người", "giap": "Xã Chấn Thịnh giáp xã Nghĩa Tâm, xã Thượng Bằng La, xã Cát Thịnh, xã Hưng Khánh, xã Lương Thịnh, xã Việt Hồng; tỉnh Phú Thọ.", "ld": [["Phạm Thái Sơn", "Bí thư Đảng ủy xã"], ["Hoàng Đức Hạnh", "Phó Bí thư Thường trực"], ["Đồng Mạnh Linh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tà Xi Láng": {"ten": "Xã Tà Xi Láng", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Phạm Mạnh Tưởng", "Bí thư Đảng ủy xã"], ["Trần Bình Trọng", "Phó Bí thư Thường trực"], ["Thào Hoàng Long", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Trạm Tấu": {"ten": "Xã Trạm Tấu", "loai": "xã", "dt": "238,29 km²", "ds": "11.493 người", "giap": "Xã Trạm Tấu giáp xã Phình Hồ, xã Hạnh Phúc, xã Púng Luông, xã Gia Hội, phường Nghĩa Lộ, phường Cầu Thia; tỉnh Sơn La.", "ld": [["Trịnh Văn Xuê", "Bí thư Đảng ủy xã"], ["Mùa A Páo", "Phó Bí thư Thường trực"], ["Nguyễn Văn Hòe", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Hạnh Phúc": {"ten": "Xã Hạnh Phúc", "loai": "xã", "dt": "193,85 km²", "ds": "13.763 người", "giap": "Xã Hạnh Phúc giáp xã Trạm Tấu, xã Phình Hồ; tỉnh Sơn La.", "ld": [["Giàng A Tông", "Bí thư Đảng ủy xã"], ["Dương Phương Thảo", "Phó Bí thư Thường trực"], ["Nguyễn Quang Hải", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phình Hồ": {"ten": "Xã Phình Hồ", "loai": "xã", "dt": "226,02 km²", "ds": "10.957 người", "giap": "Xã Phình Hồ giáp xã Hạnh Phúc, xã Trạm Tấu, xã Văn Chấn, xã Tà Xi Láng, phường Cầu Thia, phường Trung Tâm; tỉnh Sơn La.", "ld": [["Nguyễn Thành Hưng", "Bí thư Đảng ủy xã"], ["Giàng A Chang", "Phó Bí thư Thường trực"], ["Hoàng Anh Tuấn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lục Yên": {"ten": "Xã Lục Yên", "loai": "xã", "dt": "79,94 km²", "ds": "30.159 người", "giap": "Xã Lục Yên giáp xã Mường Lai, xã Tân Lĩnh, xã Lâm Thượng; tỉnh Tuyên Quang.", "ld": [["Đinh Khắc Yên", "Bí thư Đảng ủy xã"], ["Nguyễn Duy Hiếu", "Phó Bí thư Thường trực"], ["Hoàng Trung Hải", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tân Lĩnh": {"ten": "Xã Tân Lĩnh", "loai": "xã", "dt": "147,75 km²", "ds": "20.155 người", "giap": "Xã Tân Lĩnh giáp xã Lâm Thượng, xã Lục Yên, xã Mường Lai, xã Bảo Ái, xã Phúc Lợi, xã Khánh Hòa, xã Phúc Khánh.", "ld": [["Trần Tiến Hưng", "Bí thư Đảng ủy xã"], ["Phan Thị Trung Kiên", "Phó Bí thư Thường trực"], ["Nguyễn Ngọc Sơn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Khánh Hòa": {"ten": "Xã Khánh Hòa", "loai": "xã", "dt": "149,77 km²", "ds": "17.589 người", "giap": "Xã Khánh Hòa giáp xã Tân Lĩnh, xã Phúc Lợi, xã Đông Cuông, xã Lâm Giang, xã Phúc Khánh.", "ld": [["Nông Thu Hà", "Bí thư Đảng ủy xã"], ["Lê Viết Đại", "Phó Bí thư Thường trực"], ["Phùng Trung Hải", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phúc Lợi": {"ten": "Xã Phúc Lợi", "loai": "xã", "dt": "160,71 km²", "ds": "15.369 người", "giap": "Xã Phúc Lợi giáp xã Khánh Hòa, xã Tân Lĩnh, xã Bảo Ái, xã Mậu A, xã Đông Cuông.", "ld": [["Hoàng Trung Chinh", "Bí thư Đảng ủy xã"], ["Đào Quang Dũng", "Phó Bí thư Thường trực"], ["Bùi Văn Khương", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mường Lai": {"ten": "Xã Mường Lai", "loai": "xã", "dt": "143,84 km²", "ds": "25.574 người", "giap": "Xã Mường Lai giáp xã Cảm Nhân, xã Bảo Ái, xã Tân Lĩnh, xã Lục Yên; tỉnh Tuyên Quang.", "ld": [["Hoàng Viễn", "Bí thư Đảng ủy xã"], ["Hoàng Chí Ngàn", "Phó Bí thư Thường trực"], ["Dư Mạnh Cường", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lâm Thượng": {"ten": "Xã Lâm Thượng", "loai": "xã", "dt": "128,00 km²", "ds": "19.576 người", "giap": "Xã Lâm Thượng giáp xã Lục Yên, xã Tân Lĩnh; xã Phúc Khánh; tỉnh Tuyên Quang.", "ld": [["Phạm Trung Kiên", "Bí thư Đảng ủy xã"], ["Đặng Thị Kim Liên", "Phó Bí thư Thường trực"], ["Trần Quốc Tuấn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Chế Tạo": {"ten": "Xã Chế Tạo", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Hảng A Ký", "Bí thư Đảng ủy xã"], ["Nguyễn Mạnh Cường", "Phó Bí thư Thường trực"], ["Giàng A Chua", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Khao Mang": {"ten": "Xã Khao Mang", "loai": "xã", "dt": "120,06 km²", "ds": "9.343 người", "giap": "Xã Khao Mang giáp xã Mù Cang Chải, xã Lao Chải, xã Nậm Xé, xã Minh Lương; tỉnh Lai Châu.", "ld": [["Phạm Văn Quynh", "Bí thư Đảng ủy xã"], ["Hoàng Thị Hương", "Phó Bí thư Thường trực"], ["Sùng A Bình", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lao Chải": {"ten": "Xã Lao Chải", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Đào Thị Thu Thủy", "Bí thư Đảng ủy xã"], ["Phạm Đức Thịnh", "Phó Bí thư Thường trực"], ["Hảng Đình Thu", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Púng Luông": {"ten": "Xã Púng Luông", "loai": "xã", "dt": "253,24 km²", "ds": "19.516 người", "giap": "Xã Púng Luông giáp xã Chế Tạo, xã Lao Chải, xã Mù Cang Chải, xã Tú Lệ, xã Gia Hội, xã Trạm Tấu; tỉnh Sơn La.", "ld": [["Giàng A Vừ", "Bí thư Đảng ủy xã"], ["Nguyễn Anh Thủy", "Phó Bí thư Thường trực"], ["Phạm Tiến Lâm", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mù Cang Chải": {"ten": "Xã Mù Cang Chải", "loai": "xã", "dt": "146,95 km²", "ds": "14.773 người", "giap": "Xã Mù Cang Chải giáp xã Nậm Có, xã Tú Lệ, xã Púng Luông, xã Lao Chải, xã Khao Mang, xã Minh Lương.", "ld": [["Giàng A Câu", "Bí thư Đảng ủy xã"], ["Nguyễn Cảnh Minh", "Phó Bí thư Thường trực"], ["Trần Ngọc Hiệp", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Nậm Có": {"ten": "Xã Nậm Có", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Khang A Chua", "Bí thư Đảng ủy xã"], ["Tô Văn Học", "Phó Bí thư Thường trực"], ["Sùng Thành Công", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Việt Hồng": {"ten": "Xã Việt Hồng", "loai": "xã", "dt": "", "ds": "", "giap": "Xã Việt Hồng giáp xã Chấn Thịnh, xã Lương Thịnh, phường Âu Lâu; tỉnh Phú Thọ.", "ld": [["Hoàng Mạnh Hà", "Bí thư Đảng ủy xã"], ["Nguyễn Thị Kim Xuân", "Phó Bí thư Thường trực"], ["Nguyễn Tiến Chiển", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Quy Mông": {"ten": "Xã Quy Mông", "loai": "xã", "dt": "", "ds": "", "giap": "Xã Quy Mông giáp xã Lương Thịnh, xã Hưng Khánh, xã Mỏ Vàng, xã Xuân Ái, xã Trấn Yên, phường Nam Cường, phường Âu Lâu.", "ld": [["Trần Ngọc Thư", "Bí thư Đảng ủy xã"], ["Nguyễn Quang Trung", "Phó Bí thư Thường trực"], ["Phạm Văn Hoàn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Hợp Thành": {"ten": "Xã Hợp Thành", "loai": "xã", "dt": "116,31 km²", "ds": "12.514 người", "giap": "Xã Hợp Thành giáp xã Cốc San, phường Cam Đường, xã Gia Phú, xã Bản Hồ, xã Tả Van, xã Tả Phìn và phường Sa Pa.", "ld": [["Đoàn Ngọc Tuyến", "Bí thư Đảng ủy xã"], ["Đoàn Văn Ngàn", "Phó Bí thư Thường trực"], ["Ngô Vũ Quốc", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Cốc San": {"ten": "Xã Cốc San", "loai": "xã", "dt": "57,19 km²", "ds": "11.085 người", "giap": "Xã Cốc San giáp xã Bát Xát, phường Lào Cai, phường Cam Đường, xã Hợp Thành và xã Tả Phìn.", "ld": [["Đặng Công Hải", "Bí thư Đảng ủy xã"], ["Giàng Thị Mai", "Phó Bí thư Thường trực"], ["Trần Thái Học", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bảo Thắng": {"ten": "Xã Bảo Thắng", "loai": "xã", "dt": "160,44 km²", "ds": "32.800 người", "giap": "Xã Bảo Thắng giáp phường Lào Cai, phường Cam Đường, xã Phong Hải, xã Gia Phú, xã Tằng Loỏng, xã Xuân Quang và xã Bảo Hà.", "ld": [["Lý Thị Vinh", "Bí thư Đảng ủy xã"], ["Nguyễn Đức Dũng", "Phó Bí thư Thường trực"], ["Nguyễn Trung Thành", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Gia Phú": {"ten": "Xã Gia Phú", "loai": "xã", "dt": "102,42 km²", "ds": "28.458 người", "giap": "Xã Gia Phú giáp phường Cam Đường, xã Hợp Thành, xã Bản Hồ, xã Mường Bo, xã Bảo Thắng và xã Tằng Loỏng.", "ld": [["Ngô Minh Quế", "Bí thư Đảng ủy xã"], ["Hoàng Anh Tuấn", "Phó Bí thư Thường trực"], ["Nguyễn Đức Bình", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tằng Loỏng": {"ten": "Xã Tằng Loỏng", "loai": "xã", "dt": "125,76 km²", "ds": "20.533 người", "giap": "Xã Tằng Loỏng giáp xã Gia Phú, xã Mường Bo, xã Võ Lao, xã Bảo Thắng và xã Bảo Hà.", "ld": [["Nguyễn Quang Úy", "Bí thư Đảng ủy xã"], ["Lê Trung Thành", "Phó Bí thư Thường trực"], ["Đỗ Bá Hùng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Xuân Quang": {"ten": "Xã Xuân Quang", "loai": "xã", "dt": "137,71 km²", "ds": "27.218 người", "giap": "Xã Xuân Quang giáp xã Phong Hải, xã Bảo Nhai, xã Cốc Lầu, xã Bảo Thắng, xã Thượng Hà và xã Bảo Hà.", "ld": [["Đỗ Đức Liệu", "Bí thư Đảng ủy xã"], ["Thào Thị Mỷ", "Phó Bí thư Thường trực"], ["Nguyễn Quang Ngọc", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phong Hải": {"ten": "Xã Phong Hải", "loai": "xã", "dt": "120,95 km²", "ds": "16.942 người", "giap": "Xã Phong Hải giáp phường Lào Cai, xã Bản Lầu, xã Cao Sơn, xã Bảo Nhai, xã Xuân Quang và xã Bảo Thắng.", "ld": [["Bùi Quang Hưng", "Bí thư Đảng ủy xã"], ["Phạm Văn Viên", "Phó Bí thư Thường trực"], ["Vũ Trung Dũng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tả Củ Tỷ": {"ten": "Xã Tả Củ Tỷ", "loai": "xã", "dt": "69,32 km²", "ds": "6.551 người", "giap": "Xã Tả Củ Tỷ giáp xã Lùng Phình, xã Bắc Hà và tỉnh Tuyên Quang.", "ld": [["Nguyễn Thị Nga", "Bí thư Đảng ủy xã"], ["Bùi Văn Vinh", "Phó Bí thư Thường trực"], ["Trần Ngọc Phú", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bản Liền": {"ten": "Xã Bản Liền", "loai": "xã", "dt": "76,69 km²", "ds": "4.221 người", "giap": "Xã Bản Liền giáp xã Bắc Hà, xã Nghĩa Đô, xã Cốc Lầu, xã Bảo Nhai và tỉnh Tuyên Quang.", "ld": [["Tráng A Sơn", "Bí thư Đảng ủy xã"], ["Vàng A Dương", "Phó Bí thư Thường trực"], ["Lương Mạnh Hà", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bắc Hà": {"ten": "Xã Bắc Hà", "loai": "xã", "dt": "179,72 km²", "ds": "30.521 người", "giap": "Xã Bắc Hà giáp xã Sín Chéng, xã Lùng Phình, xã Tả Củ Tỷ, xã Bản Liền, xã Bảo Nhai và xã Cao Sơn.", "ld": [["Nguyễn Duy Hòa", "Bí thư Đảng ủy xã"], ["Bùi Thị Lý", "Phó Bí thư Thường trực"], ["Bùi Minh Hải", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Lùng Phình": {"ten": "Xã Lùng Phình", "loai": "xã", "dt": "101,01 km²", "ds": "12.131 người", "giap": "Xã Lùng Phình giáp xã Si Ma Cai, xã Sín Chéng, xã Bắc Hà, xã Tả Củ Tỷ và tỉnh Tuyên Quang.", "ld": [["Trần Hoàng Tuân", "Bí thư Đảng ủy xã"], ["Trần Xuân Hiếu", "Phó Bí thư Thường trực"], ["Lê Hải Yến", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Cốc Lầu": {"ten": "Xã Cốc Lầu", "loai": "xã", "dt": "135,81 km²", "ds": "8.800 người", "giap": "Xã Cốc Lầu giáp xã Bảo Nhai, xã Bản Liền, xã Nghĩa Đô, xã Xuân Hòa, xã Thượng Hà và xã Xuân Quang.", "ld": [["Lý Xuân Thành", "Bí thư Đảng ủy xã"], ["Nguyễn Xuân Giang", "Phó Bí thư Thường trực"], ["Phạm Văn Điều", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bảo Nhai": {"ten": "Xã Bảo Nhai", "loai": "xã", "dt": "156,02 km²", "ds": "17.394 người", "giap": "Xã Bảo Nhai giáp xã Cao Sơn, xã Bắc Hà, xã Bản Liền, xã Cốc Lầu, xã Xuân Quang và xã Phong Hải.", "ld": [["Trần Xuân Thảo", "Bí thư Đảng ủy xã"], ["Đinh Mạnh Ninh", "Phó Bí thư Thường trực"], ["Đặng Văn Phương", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bát Xát": {"ten": "Xã Bát Xát", "loai": "xã", "dt": "189,98 km²", "ds": "27.229 người", "giap": "Xã Bát Xát giáp xã Bản Xèo, xã Trịnh Tường, xã Ngũ Chỉ Sơn, xã Cốc San, xã Tả Phìn, phường Lào Cai và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Nguyễn Kiều Phương", "Bí thư Đảng ủy xã"], ["Vũ Hồng Phương", "Phó Bí thư Thường trực"], ["Nguyễn Mạnh Hùng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bản Xèo": {"ten": "Xã Bản Xèo", "loai": "xã", "dt": "78,34 km²", "ds": "8.560 người", "giap": "Xã Bản Xèo giáp xã Dền Sáng, xã Trịnh Tường, xã Bát Xát, xã Mường Hum và xã Ngũ Chỉ Sơn.", "ld": [["Bàn Thanh Thảo", "Bí thư Đảng ủy xã"], ["Ngô Quốc Cường", "Phó Bí thư Thường trực"], ["Nguyễn Việt Cường", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Trịnh Tường": {"ten": "Xã Trịnh Tường", "loai": "xã", "dt": "146,56 km²", "ds": "12.376 người", "giap": "Xã Trịnh Tường giáp xã A Mú Sung, xã Y Tý, xã Bát Xát, xã Bản Xèo, xã Dền Sáng và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Nguyễn Thế Tài", "Bí thư Đảng ủy xã"], ["Phạm Tất Cường", "Phó Bí thư Thường trực"], ["Nguyễn Bá Cảnh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mường Hum": {"ten": "Xã Mường Hum", "loai": "xã", "dt": "212,8 km²", "ds": "6.814 người", "giap": "Xã Mường Hum giáp xã Dền Sáng, xã Bản Xèo, xã Ngũ Chỉ Sơn và Giáp tỉnh Lai Châu.", "ld": [["Nguyễn Hồng Sơn", "Bí thư Đảng ủy xã"], ["Phạm Anh Xuân", "Phó Bí thư Thường trực"], ["Nguyễn Ngọc Minh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Dền Sáng": {"ten": "Xã Dền Sáng", "loai": "xã", "dt": "148,23 km²", "ds": "12.160 người", "giap": "Xã Dền Sáng giáp xã Y Tý, xã Trịnh Tường, xã Bản Xèo, xã Mường Hum và tỉnh Lai Châu.", "ld": [["Vàng Seo Say", "Bí thư Đảng ủy xã"], ["Lý Việt Hùng", "Phó Bí thư Thường trực"], ["Phạm Trung Kiên", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã A Mú Sung": {"ten": "Xã A Mú Sung", "loai": "xã", "dt": "", "ds": "", "giap": "Xã A Mú Sung giáp xã Y Tý, xã Trịnh Tường và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Trần Quốc Định", "Bí thư Đảng ủy xã"], ["Trần Văn Đằng", "Phó Bí thư Thường trực"], ["Nguyễn Thanh Trình", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Y Tý": {"ten": "Xã Y Tý", "loai": "xã", "dt": "127,58 km²", "ds": "10.304 người", "giap": "Xã Y Tý giáp xã A Mú Sung, xã Trịnh Tường, xã Dền Sáng; tỉnh Lai Châu và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Tô Văn Thanh", "Bí thư Đảng ủy xã"], ["Cao Văn Văn", "Phó Bí thư Thường trực"], ["Nguyễn Văn Tài", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bảo Yên": {"ten": "Xã Bảo Yên", "loai": "xã", "dt": "119,15 km²", "ds": "21.560 người", "giap": "Xã Bảo Yên giáp xã Bảo Hà, xã Thượng Hà, xã Xuân Hòa, xã Phúc Khánh, xã Lâm Giang và tỉnh Tuyên Quang.", "ld": [["Hoàng Quốc Bảo", "Bí thư Đảng ủy xã"], ["Lý Thị Bầu", "Phó Bí thư Thường trực"], ["Trần Trọng Thông", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bảo Hà": {"ten": "Xã Bảo Hà", "loai": "xã", "dt": "243,00 km²", "ds": "34.115 người", "giap": "Xã Bảo Hà giáp xã Bảo Thắng, xã Xuân Quang, xã Thượng Hà, xã Bảo Yên, xã Chiềng Ken, xã Văn Bàn, xã Võ Lao, xã Tằng Loỏng, xã Lâm Giang và xã Châu Quế.", "ld": [["Nguyễn Anh Dũng", "Bí thư Đảng ủy xã"], ["Phạm Thành Long", "Phó Bí thư Thường trực"], ["Trần Trung Kiên", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Phúc Khánh": {"ten": "Xã Phúc Khánh", "loai": "xã", "dt": "114,04 km²", "ds": "8.534 người", "giap": "Xã Phúc Khánh giáp xã Bảo Yên, xã Lâm Thượng, xã Tân Lĩnh, xã Khánh Hoà, xã Lâm Giang và tỉnh Tuyên Quang.", "ld": [["Hoàng Quốc Hùng", "Bí thư Đảng ủy xã"], ["Phạm Anh Tuấn", "Phó Bí thư Thường trực Đảng ủy xã"], ["Trịnh Thị Duyên", "Phó Bí thư Đảng ủy, Chủ tịch UBND xã"], ["Đoàn Trần Sơn", "Phó Chủ tịch UBND xã, Giám đốc Trung tâm PVHCC"]]}, "Xã Xuân Hòa": {"ten": "Xã Xuân Hòa", "loai": "xã", "dt": "107,78 km²", "ds": "12.960 người", "giap": "Xã Xuân Hòa giáp xã Nghĩa Đô, xã Cốc Lầu, xã Thượng Hà, xã Bảo Yên và tỉnh Tuyên Quang.", "ld": [["Nguyễn Khắc Nam", "Bí thư Đảng ủy xã"], ["Nguyễn Sĩ Hồng", "Phó Bí thư Thường trực"], ["Nguyễn Văn Long", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Nghĩa Đô": {"ten": "Xã Nghĩa Đô", "loai": "xã", "dt": "159,42 km²", "ds": "13.906 người", "giap": "Xã Nghĩa Đô giáp xã Bản Liền, xã Cốc Lầu, xã Xuân Hòa và tỉnh Tuyên Quang.", "ld": [["Nguyễn Văn Phương", "Bí thư Đảng ủy xã"], ["Lý Văn Bảo", "Phó Bí thư Thường trực"], ["Đỗ Văn Lưu", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Thượng Hà": {"ten": "Xã Thượng Hà", "loai": "xã", "dt": "143,84 km²", "ds": "14.160 người", "giap": "Xã Thượng Hà giáp xã Cốc Lầu, xã Xuân Quang, xã Xuân Hòa, xã Bảo Yên và xã Bảo Hà.", "ld": [["Nguyễn Công Tư", "Bí thư Đảng ủy xã"], ["Hoàng Thanh Bình", "Phó Bí thư Thường trực"], ["Phạm Duy Thịnh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Dương Quỳ": {"ten": "Xã Dương Quỳ", "loai": "xã", "dt": "157,10 km²", "ds": "8.925 người", "giap": "Xã Dương Quỳ giáp xã Nậm Chày, xã Văn Bàn, xã Khánh Yên và xã Minh Lương.", "ld": [["Nguyễn Thị Trâm", "Bí thư Đảng ủy xã"], ["Đỗ Đăng Hảo", "Phó Bí thư Thường trực"], ["Phạm Đức Huấn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Nậm Xé": {"ten": "Xã Nậm Xé", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Hà Văn Toàn", "Bí thư Đảng ủy xã"], ["Nguyễn Trung Thành", "Phó Bí thư Thường trực"], ["Đinh Phúc Hạnh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Minh Lương": {"ten": "Xã Minh Lương", "loai": "xã", "dt": "206,58 km²", "ds": "9.155 người", "giap": "Xã Minh Lương giáp xã Nậm Chày, xã Nậm Xé, xã Khánh Yên, xã Dương Quỳ, xã Nậm Có, xã Mù Cang Chải và xã Khao Mang.", "ld": [["Đặng Xuân Phương", "Bí thư Đảng ủy xã"], ["Vàng A Tớ", "Phó Bí thư Thường trực"], ["Nguyễn Huy Việt", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Nậm Chày": {"ten": "Xã Nậm Chày", "loai": "xã", "dt": "142,13 km²", "ds": "5.605 người", "giap": "Xã Nậm Chày giáp xã Mường Bo, xã Nậm Xé, xã Võ Lao, xã Văn Bàn, xã Dương Quỳ và xã Minh Lương.", "ld": [["Lê Xuân Quỳnh", "Bí thư Đảng ủy xã"], ["Bùi Trung Kiên", "Phó Bí thư Thường trực"], ["La Xuân Thắm", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Khánh Yên": {"ten": "Xã Khánh Yên", "loai": "xã", "dt": "173,58 km²", "ds": "14.272 người", "giap": "Xã Khánh Yên giáp xã Văn Bàn, xã Chiềng Ken, xã Dương Quỳ, xã Minh Lương và xã Nậm Có.", "ld": [["La Tiến Thuật", "Bí thư Đảng ủy xã"], ["Lò Thị Huyền Trang", "Phó Bí thư Thường trực"], ["Nguyễn Hữu Thiện", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Chiềng Ken": {"ten": "Xã Chiềng Ken", "loai": "xã", "dt": "191,25 km²", "ds": "9.306 người", "giap": "Xã Chiềng Ken giáp xã Văn Bàn, xã Khánh Yên, xã Bảo Hà, xã Châu Quế, xã Phong Dụ Hạ, xã Phong Dụ Thượng và xã Nậm Có.", "ld": [["Lương Thanh Hương", "Bí thư Đảng ủy xã"], ["Nguyễn Văn Dần", "Phó Bí thư Thường trực"], ["Đinh Đắc Trí", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Võ Lao": {"ten": "Xã Võ Lao", "loai": "xã", "dt": "152,83 km²", "ds": "17.912 người", "giap": "Xã Võ Lao giáp xã Tằng Loỏng, xã Mường Bo, xã Nậm Chày, xã Bảo Hà và xã Văn Bàn.", "ld": [["Ngô Hoài Linh", "Bí thư Đảng ủy xã"], ["Hà Văn Thảo", "Phó Bí thư Thường trực"], ["Nguyễn Khánh Toàn", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Văn Bàn": {"ten": "Xã Văn Bàn", "loai": "xã", "dt": "156,74 km²", "ds": "23.943 người", "giap": "Xã Văn Bàn giáp xã Võ Lao, xã Nậm Chày, xã Chiềng Ken, xã Dương Quỳ, xã Khánh Yên và xã Bảo Hà.", "ld": [["Nguyễn Anh Chuyên", "Bí thư Đảng ủy xã"], ["Trịnh Xuân Quyết", "Phó Bí thư Thường trực"], ["Vũ Xuân Thủy", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bản Lầu": {"ten": "Xã Bản Lầu", "loai": "xã", "dt": "125,29 km²", "ds": "18.559 người", "giap": "Xã Bản Lầu giáp xã Mường Khương, xã Cao Sơn, xã Phong Hải, phường Lào Cai và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Nguyễn Trọng Huân", "Bí thư Đảng ủy xã"], ["Tô Việt Thành", "Phó Bí thư Thường trực"], ["Giang Trung Dũng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Pha Long": {"ten": "Xã Pha Long", "loai": "xã", "dt": "105,56 km²", "ds": "14.449 người", "giap": "Xã Pha Long giáp xã Mường Khương, xã Sín Chéng, xã Si Ma Cai và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Hoàng Văn Quang", "Bí thư Đảng ủy xã"], ["Phạm Văn Năm", "Phó Bí thư Thường trực"], ["Phạm Tất Minh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Cao Sơn": {"ten": "Xã Cao Sơn", "loai": "xã", "dt": "164,54 km²", "ds": "14.025 người", "giap": "Xã Cao Sơn giáp xã Mường Khương, xã Sín Chéng, xã Bản Lầu, xã Phong Hải, xã Bảo Nhai và xã Bắc Hà.", "ld": [["Lý Xuân Thành", "Bí thư Đảng ủy xã"], ["Nguyễn Hoàng Chiến", "Phó Bí thư Thường trực"], ["Trần Hoàng Anh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mường Khương": {"ten": "Xã Mường Khương", "loai": "xã", "dt": "169,21 km²", "ds": "24.433 người", "giap": "Xã Mường Khương giáp xã Pha Long, xã Sín Chéng, xã Cao Sơn, xã Bản Lầu và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Giàng Seo Vần", "Bí thư Đảng ủy xã"], ["Đặng Quốc Đoàn", "Phó Bí thư Thường trực"], ["Nguyễn Hồng Hưng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tả Van": {"ten": "Xã Tả Van", "loai": "xã", "dt": "158,5 km²", "ds": "18.636 người", "giap": "Xã Tả Van giáp phường Sa Pa, xã Hợp Thành, xã Bản Hồ và tỉnh Lai Châu.", "ld": [["Đỗ Văn Tân", "Bí thư Đảng ủy xã"], ["Giàng A Sở", "Phó Bí thư Thường trực"], ["Phạm Bình Minh", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Tả Phìn": {"ten": "Xã Tả Phìn", "loai": "xã", "dt": "74,68 km²", "ds": "9.928 người", "giap": "Xã Tả Phìn giáp xã Ngũ Chỉ Sơn, xã Bát Xát, xã Cốc San, phường Sa Pa và xã Hợp Thành.", "ld": [["Thào A Sinh", "Bí thư Đảng ủy xã"], ["Vũ Đức Hòa", "Phó Bí thư Thường trực"], ["Vũ Xuân Quý", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Mường Bo": {"ten": "Xã Mường Bo", "loai": "xã", "dt": "148,26 km²", "ds": "7.225 người", "giap": "Xã Mường Bo giáp xã Bản Hồ, xã Gia Phú, xã Tằng Loỏng, xã Võ Lao xã Nậm Chày và xã Nậm Xé.", "ld": [["Nguyễn Trung Kiên", "Bí thư Đảng ủy xã"], ["Nguyễn Trường Chinh", "Phó Bí thư Thường trực"], ["Đỗ Hiếu Thảo", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Bản Hồ": {"ten": "Xã Bản Hồ", "loai": "xã", "dt": "166,19 km²", "ds": "9.351 người", "giap": "Xã Bản Hồ giáp xã Tả Van, xã Hợp Thành, xã Gia Phú, xã Nậm Xé, xã Mường Bo và tỉnh Lai Châu.", "ld": [["Nguyễn Việt Cường", "Bí thư Đảng ủy xã"], ["Trần Đình Long", "Phó Bí thư Thường trực"], ["Phạm Văn Quảng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Ngũ Chỉ Sơn": {"ten": "Xã Ngũ Chỉ Sơn", "loai": "xã", "dt": "", "ds": "", "giap": "", "ld": [["Vàng Thị Bích Liên", "Bí thư Đảng ủy xã"], ["Đinh Huy Cường", "Phó Bí thư Thường trực"], ["Trần Mạnh Hùng", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Sín Chéng": {"ten": "Xã Sín Chéng", "loai": "xã", "dt": "88,02 km²", "ds": "13.841 người", "giap": "Xã Sín Chéng giáp xã Pha Long, xã Cao Sơn, xã Si Ma Cai, xã Lùng Phình và xã Bắc Hà.", "ld": [["Hoàng Trường Minh", "Bí thư Đảng ủy xã"], ["Ngô Thị Hà", "Phó Bí thư Thường trực"], ["Viên Đình Hiệp", "Phó Bí thư, Chủ tịch UBND xã"]]}, "Xã Si Ma Cai": {"ten": "Xã Si Ma Cai", "loai": "xã", "dt": "108,99 km²", "ds": "22.871 người", "giap": "Xã Si Ma Cai giáp xã Pha Long, xã Sín Chéng, xã Lùng Phình; tỉnh Tuyên Quang và nước Cộng hoà Nhân dân Trung Hoa.", "ld": [["Hoàng Văn Dương", "Bí thư Đảng ủy xã"], ["Giàng A Giả", "Phó Bí thư Thường trực"], ["Lương Đình Hạnh", "Phó Bí thư, Chủ tịch UBND xã"]]}};
   var communeSprites = [];
   var communePos = [];
   if (COMMUNES.length) {
