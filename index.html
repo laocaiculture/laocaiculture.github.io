@@ -637,10 +637,12 @@
       .vocab-table td.ve-ipa{color:var(--ink-soft);font-size:.95rem;overflow-wrap:anywhere;}
       .en-speak{
         border:1.5px solid var(--vang);background:transparent;color:var(--do);
-        border-radius:999px;padding:2px 9px;margin-left:8px;cursor:pointer;
-        font-size:.88rem;line-height:1.5;vertical-align:middle;font-family:var(--font-body);
+        border-radius:999px;padding:6px 13px;margin-left:8px;cursor:pointer;
+        min-width:46px;min-height:38px;
+        font-size:.95rem;line-height:1.5;vertical-align:middle;font-family:var(--font-body);
       }
       .en-speak:active{background:color-mix(in srgb,var(--vang) 25%,transparent);}
+      .en-speak.playing{background:var(--vang);color:#fff;}
       .en-search{
         width:100%;box-sizing:border-box;padding:12px 18px;margin:14px 0 2px;
         border:2px solid var(--cham);border-radius:999px;background:var(--surface);
@@ -2457,7 +2459,7 @@
             if (!res || !res.ok) return null;
             return caches.keys().then(function (names) {
               var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v119");
+              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v120");
               return caches.open(target).then(function (c) {
                 try { return c.put(abs, res); } catch (e) { return null; }
               });
@@ -3464,7 +3466,7 @@
          metadata XMP của Adobe trong 5 bản Khắp, chuẩn MP3 44,1 kHz
          thông thường, bản lớn nhất nhẹ đi ~1/3).
          v92 — PHÁT ĐƯỢC KHI MẤT MẠNG. Kiểm chứng thật ở v91: nhạc ĐÃ
-         nằm trong kho lưu trên máy (service worker ở sw.js đã
+         nằm trong kho lưu trên máy (service worker ở assets/sw.js đã
          precache đủ 9 file vào Cache Storage ngay từ lượt cài), nhưng
          nút Nghe vẫn báo "Chưa phát được" khi mất mạng — vì trang
          chính nằm NGOÀI phạm vi phủ của service worker (worker chỉ
@@ -5148,7 +5150,7 @@
           }).then(function (names) {
             if (!resRef || !names) return null;
             var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-            if (!vh.length) vh = ["vh-laocai-v119"];
+            if (!vh.length) vh = ["vh-laocai-v120"];
             var abs = new URL(u, window.location.href).href;
             return Promise.all(vh.map(function (n) {
               return caches.open(n).then(function (c) {
@@ -5196,7 +5198,7 @@
         if (!/^https?:\/\//i.test(absUrl)) return;
         caches.keys().then(function (names) {
           var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-          if (!vh.length) vh = ["vh-laocai-v119"];
+          if (!vh.length) vh = ["vh-laocai-v120"];
           vh.forEach(function (n) {
             caches.open(n).then(function (c) {
               try {
@@ -7120,8 +7122,13 @@
          nguyên gốc kèm giải thích Anh ngắn, nhất quán bản dịch EN toàn app
          (v116–v118). Nguồn: tiếng Anh giao tiếp phổ thông + thuật ngữ văn
          hóa theo nội dung app. Có ô tìm kiếm trong bảng và nút loa nghe
-         phát âm tiếng Anh (speechSynthesis của thiết bị, chạy offline khi
-         máy đã có giọng tiếng Anh). Khi app ở chế độ EN, nhãn quanh bảng
+         phát âm tiếng Anh. v120: âm thanh THU SẴN từng mục
+         (assets/audio-anh/en-001…146.mp3, giọng Anh–Mỹ đọc chậm) phát
+         bằng thẻ Audio — máy nào bấm cũng ra tiếng, kể cả máy không có
+         giọng đọc tiếng Anh (bản v119 dùng speechSynthesis của thiết bị
+         nên nhiều máy bấm loa không nghe gì). speechSynthesis chỉ còn là
+         nấc dự phòng khi file thu sẵn không phát được. Khi app ở chế độ
+         EN, nhãn quanh bảng
          chuyển tiếng Anh, cột vẫn đủ Việt–Anh. */
       var TU_VUNG_ANH = [
         { phan: "giaoTiep", nhom: "Chào hỏi & lịch sự", nhomEn: "Greetings & polite words", tu: [
@@ -7298,6 +7305,188 @@
         return String(t || "").toLowerCase().replace(/đ/g, "d")
           .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       }
+      /* v120 — File phát âm thu sẵn của 146 mục tiếng Anh, khai báo
+         đường dẫn NGUYÊN VĂN từng file (như NHUNG_FILE) để bộ xuất bản
+         HTML đơn lẻ nhúng đủ vào file offline; thứ tự khớp thứ tự mục
+         trong TU_VUNG_ANH (en-001 = mục đầu tiên). */
+      var EN_AUDIO_FILES = [
+        "assets/audio-anh/en-001.mp3",
+        "assets/audio-anh/en-002.mp3",
+        "assets/audio-anh/en-003.mp3",
+        "assets/audio-anh/en-004.mp3",
+        "assets/audio-anh/en-005.mp3",
+        "assets/audio-anh/en-006.mp3",
+        "assets/audio-anh/en-007.mp3",
+        "assets/audio-anh/en-008.mp3",
+        "assets/audio-anh/en-009.mp3",
+        "assets/audio-anh/en-010.mp3",
+        "assets/audio-anh/en-011.mp3",
+        "assets/audio-anh/en-012.mp3",
+        "assets/audio-anh/en-013.mp3",
+        "assets/audio-anh/en-014.mp3",
+        "assets/audio-anh/en-015.mp3",
+        "assets/audio-anh/en-016.mp3",
+        "assets/audio-anh/en-017.mp3",
+        "assets/audio-anh/en-018.mp3",
+        "assets/audio-anh/en-019.mp3",
+        "assets/audio-anh/en-020.mp3",
+        "assets/audio-anh/en-021.mp3",
+        "assets/audio-anh/en-022.mp3",
+        "assets/audio-anh/en-023.mp3",
+        "assets/audio-anh/en-024.mp3",
+        "assets/audio-anh/en-025.mp3",
+        "assets/audio-anh/en-026.mp3",
+        "assets/audio-anh/en-027.mp3",
+        "assets/audio-anh/en-028.mp3",
+        "assets/audio-anh/en-029.mp3",
+        "assets/audio-anh/en-030.mp3",
+        "assets/audio-anh/en-031.mp3",
+        "assets/audio-anh/en-032.mp3",
+        "assets/audio-anh/en-033.mp3",
+        "assets/audio-anh/en-034.mp3",
+        "assets/audio-anh/en-035.mp3",
+        "assets/audio-anh/en-036.mp3",
+        "assets/audio-anh/en-037.mp3",
+        "assets/audio-anh/en-038.mp3",
+        "assets/audio-anh/en-039.mp3",
+        "assets/audio-anh/en-040.mp3",
+        "assets/audio-anh/en-041.mp3",
+        "assets/audio-anh/en-042.mp3",
+        "assets/audio-anh/en-043.mp3",
+        "assets/audio-anh/en-044.mp3",
+        "assets/audio-anh/en-045.mp3",
+        "assets/audio-anh/en-046.mp3",
+        "assets/audio-anh/en-047.mp3",
+        "assets/audio-anh/en-048.mp3",
+        "assets/audio-anh/en-049.mp3",
+        "assets/audio-anh/en-050.mp3",
+        "assets/audio-anh/en-051.mp3",
+        "assets/audio-anh/en-052.mp3",
+        "assets/audio-anh/en-053.mp3",
+        "assets/audio-anh/en-054.mp3",
+        "assets/audio-anh/en-055.mp3",
+        "assets/audio-anh/en-056.mp3",
+        "assets/audio-anh/en-057.mp3",
+        "assets/audio-anh/en-058.mp3",
+        "assets/audio-anh/en-059.mp3",
+        "assets/audio-anh/en-060.mp3",
+        "assets/audio-anh/en-061.mp3",
+        "assets/audio-anh/en-062.mp3",
+        "assets/audio-anh/en-063.mp3",
+        "assets/audio-anh/en-064.mp3",
+        "assets/audio-anh/en-065.mp3",
+        "assets/audio-anh/en-066.mp3",
+        "assets/audio-anh/en-067.mp3",
+        "assets/audio-anh/en-068.mp3",
+        "assets/audio-anh/en-069.mp3",
+        "assets/audio-anh/en-070.mp3",
+        "assets/audio-anh/en-071.mp3",
+        "assets/audio-anh/en-072.mp3",
+        "assets/audio-anh/en-073.mp3",
+        "assets/audio-anh/en-074.mp3",
+        "assets/audio-anh/en-075.mp3",
+        "assets/audio-anh/en-076.mp3",
+        "assets/audio-anh/en-077.mp3",
+        "assets/audio-anh/en-078.mp3",
+        "assets/audio-anh/en-079.mp3",
+        "assets/audio-anh/en-080.mp3",
+        "assets/audio-anh/en-081.mp3",
+        "assets/audio-anh/en-082.mp3",
+        "assets/audio-anh/en-083.mp3",
+        "assets/audio-anh/en-084.mp3",
+        "assets/audio-anh/en-085.mp3",
+        "assets/audio-anh/en-086.mp3",
+        "assets/audio-anh/en-087.mp3",
+        "assets/audio-anh/en-088.mp3",
+        "assets/audio-anh/en-089.mp3",
+        "assets/audio-anh/en-090.mp3",
+        "assets/audio-anh/en-091.mp3",
+        "assets/audio-anh/en-092.mp3",
+        "assets/audio-anh/en-093.mp3",
+        "assets/audio-anh/en-094.mp3",
+        "assets/audio-anh/en-095.mp3",
+        "assets/audio-anh/en-096.mp3",
+        "assets/audio-anh/en-097.mp3",
+        "assets/audio-anh/en-098.mp3",
+        "assets/audio-anh/en-099.mp3",
+        "assets/audio-anh/en-100.mp3",
+        "assets/audio-anh/en-101.mp3",
+        "assets/audio-anh/en-102.mp3",
+        "assets/audio-anh/en-103.mp3",
+        "assets/audio-anh/en-104.mp3",
+        "assets/audio-anh/en-105.mp3",
+        "assets/audio-anh/en-106.mp3",
+        "assets/audio-anh/en-107.mp3",
+        "assets/audio-anh/en-108.mp3",
+        "assets/audio-anh/en-109.mp3",
+        "assets/audio-anh/en-110.mp3",
+        "assets/audio-anh/en-111.mp3",
+        "assets/audio-anh/en-112.mp3",
+        "assets/audio-anh/en-113.mp3",
+        "assets/audio-anh/en-114.mp3",
+        "assets/audio-anh/en-115.mp3",
+        "assets/audio-anh/en-116.mp3",
+        "assets/audio-anh/en-117.mp3",
+        "assets/audio-anh/en-118.mp3",
+        "assets/audio-anh/en-119.mp3",
+        "assets/audio-anh/en-120.mp3",
+        "assets/audio-anh/en-121.mp3",
+        "assets/audio-anh/en-122.mp3",
+        "assets/audio-anh/en-123.mp3",
+        "assets/audio-anh/en-124.mp3",
+        "assets/audio-anh/en-125.mp3",
+        "assets/audio-anh/en-126.mp3",
+        "assets/audio-anh/en-127.mp3",
+        "assets/audio-anh/en-128.mp3",
+        "assets/audio-anh/en-129.mp3",
+        "assets/audio-anh/en-130.mp3",
+        "assets/audio-anh/en-131.mp3",
+        "assets/audio-anh/en-132.mp3",
+        "assets/audio-anh/en-133.mp3",
+        "assets/audio-anh/en-134.mp3",
+        "assets/audio-anh/en-135.mp3",
+        "assets/audio-anh/en-136.mp3",
+        "assets/audio-anh/en-137.mp3",
+        "assets/audio-anh/en-138.mp3",
+        "assets/audio-anh/en-139.mp3",
+        "assets/audio-anh/en-140.mp3",
+        "assets/audio-anh/en-141.mp3",
+        "assets/audio-anh/en-142.mp3",
+        "assets/audio-anh/en-143.mp3",
+        "assets/audio-anh/en-144.mp3",
+        "assets/audio-anh/en-145.mp3",
+        "assets/audio-anh/en-146.mp3"
+      ];
+      var enOffsets = [];
+      (function () {
+        var n = 0;
+        TU_VUNG_ANH.forEach(function (g) { enOffsets.push(n); n += g.tu.length; });
+      })();
+      var enAudioObj = null, enAudioBtn = null;
+      function phatTiengAnh(idx, btn, noteEl, en, fallbackText) {
+        var src = EN_AUDIO_FILES[idx];
+        if (!src) { docTiengAnh(fallbackText, noteEl, en); return; }
+        if (enAudioObj) { try { enAudioObj.pause(); } catch (e) {} enAudioObj = null; }
+        if (enAudioBtn) enAudioBtn.classList.remove("playing");
+        var el = new Audio();
+        el.preload = "auto";
+        enAudioObj = el; enAudioBtn = btn;
+        btn.classList.add("playing");
+        function xong() {
+          if (enAudioObj === el) { enAudioObj = null; enAudioBtn = null; }
+          btn.classList.remove("playing");
+        }
+        el.addEventListener("ended", xong);
+        el.addEventListener("error", function () {
+          xong();
+          /* File thu sẵn không phát được (thiếu file/mất mạng chưa lưu)
+             → lùi về giọng đọc của máy như bản cũ. */
+          docTiengAnh(fallbackText, noteEl, en);
+        });
+        el.src = src;
+        var pr = el.play();
+        if (pr && pr.catch) pr.catch(function () { xong(); docTiengAnh(fallbackText, noteEl, en); });
+      }
       function docTiengAnh(text, noteEl, en) {
         var speak = String(text || "").replace(/…/g, "").replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
         if (!speak) return;
@@ -7308,14 +7497,23 @@
           return;
         }
         try {
-          window.speechSynthesis.cancel();
           var u = new SpeechSynthesisUtterance(speak);
           u.lang = "en-US"; u.rate = 0.92;
           var voices = window.speechSynthesis.getVoices() || [];
           for (var i = 0; i < voices.length; i++) {
             if (/^en([-_]|$)/i.test(voices[i].lang || "")) { u.voice = voices[i]; break; }
           }
-          window.speechSynthesis.speak(u);
+          /* Không gọi cancel() rồi speak() ngay cùng một nhịp: iOS hay
+             nuốt mất câu mới. Đang đọc dở thì hủy rồi chờ một nhịp ngắn. */
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+            setTimeout(function () {
+              try { window.speechSynthesis.resume(); window.speechSynthesis.speak(u); } catch (e) {}
+            }, 90);
+          } else {
+            try { window.speechSynthesis.resume(); } catch (e) {}
+            window.speechSynthesis.speak(u);
+          }
         } catch (e) {}
       }
       function renderSongNguAnh(box) {
@@ -7353,10 +7551,11 @@
           '<p class="en-count" id="en-count"></p><p class="en-count" id="en-speak-note"></p></div>';
         [["giaoTiep", L.part1], ["vanHoa", L.part2]].forEach(function (part) {
           html += '<h3 class="en-part" data-en-part="' + part[0] + '">' + esc(part[1]) + " — " + demPhan(part[0]) + " " + L.items + "</h3>";
-          TU_VUNG_ANH.filter(function (g) { return g.phan === part[0]; }).forEach(function (g) {
-            var rows = g.tu.map(function (t) {
+          TU_VUNG_ANH.forEach(function (g, gi) {
+            if (g.phan !== part[0]) return;
+            var rows = g.tu.map(function (t, ti) {
               return '<tr data-en-row><td class="vm-viet">' + esc(t[0]) + '</td><td class="ve-anh">' + esc(t[1]) +
-                '<button type="button" class="en-speak" data-speak-en="' + esc(t[1]) + '" aria-label="' + esc(L.listen + t[1]) + '">🔊</button></td><td class="ve-ipa">' + esc(t[2]) + "</td></tr>";
+                '<button type="button" class="en-speak" data-en-idx="' + (enOffsets[gi] + ti) + '" data-speak-en="' + esc(t[1]) + '" aria-label="' + esc(L.listen + t[1]) + '">🔊</button></td><td class="ve-ipa">' + esc(t[2]) + "</td></tr>";
             }).join("");
             html += '<div class="cmp-block" data-en-group="' + part[0] + '"><h3>' + esc(en ? g.nhomEn : g.nhom) + " — " + g.tu.length + " " + L.items + "</h3>" +
               '<table class="vocab-table"><thead><tr><th>' + esc(L.colVi) + "</th><th>" + esc(L.colEn) + "</th><th>" + esc(L.colIpa) + "</th></tr></thead><tbody>" + rows + "</tbody></table></div>";
@@ -7395,7 +7594,9 @@
           input.addEventListener("input", function () { enAnhQuery = input.value; locBang(); });
         }
         box.querySelectorAll("[data-speak-en]").forEach(function (b) {
-          b.addEventListener("click", function () { docTiengAnh(b.getAttribute("data-speak-en"), noteEl, en); });
+          b.addEventListener("click", function () {
+            phatTiengAnh(parseInt(b.getAttribute("data-en-idx"), 10), b, noteEl, en, b.getAttribute("data-speak-en"));
+          });
         });
         locBang();
       }
