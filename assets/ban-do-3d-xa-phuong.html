@@ -1550,5 +1550,272 @@ function initMap() {
   animate();
 }
 </script>
+<script>
+/* Song ngữ VI–EN cho khung bản đồ (v117): nhận ngôn ngữ từ ?lang=,
+   khóa localStorage của app, hoặc postMessage {vhAppLang:1,lang} khi
+   người dùng bấm VI|EN trong app. Tên xã/phường/người giữ nguyên gốc;
+   chức danh và nhãn dịch tiếng Anh. */
+(function () {
+  var EN_DICT = {"(tham khảo):": "(for reference):", "0,8% trong cộng đồng DTTS": "0.8% of the ethnic-minority community", "1,1% trong cộng đồng DTTS": "1.1% of the ethnic-minority community", "2,7% trong cộng đồng DTTS": "2.7% of the ethnic-minority community", "21,2% trong cộng đồng DTTS": "21.2% of the ethnic-minority community", "25,7% trong cộng đồng DTTS": "25.7% of the ethnic-minority community", "36,8% trong cộng đồng DTTS — đông nhất": "36.8% of the ethnic-minority community — the largest", "4,9% trong cộng đồng DTTS": "4.9% of the ethnic-minority community", "5,0% trong cộng đồng DTTS": "5.0% of the ethnic-minority community", "Bài đang làm dở": "Quiz in progress", "Bát Xát (Y Tý, Dền Sáng) — vùng cao biên giới phía tây.": "Bát Xát (Y Tý, Dền Sáng) — the western border highlands.", "Bí thư Đảng ủy phường": "Secretary of the Ward Party Committee", "Bí thư Đảng ủy xã": "Secretary of the Commune Party Committee", "Bước vào vòng xòe": "Step into the xòe circle", "Bạn có biết?": "Did you know?", "Bản Thái ven suối Thia.": "A Thái village by the Thia stream.", "Bản Tày Nghĩa Đô làm du lịch cộng đồng.": "The Tày village of Nghĩa Đô doing community tourism.", "Bản Tày ven suối Mường Hoa.": "A Tày village by the Mường Hoa stream.", "Bản người Dao làm du lịch cộng đồng.": "A Dao village doing community tourism.", "Bản đồ 3D phân bố các dân tộc tỉnh Lào Cai": "3D Map of the Distribution of Ethnic Peoples in Lào Cai Province", "Bản đồ 3D phân bố dân tộc tỉnh Lào Cai": "3D Map of Ethnic Distribution in Lào Cai Province", "Bản đồ 3D tỉnh Lào Cai": "3D Map of Lào Cai Province", "Bản đồ phẳng": "Flat map", "Bật hoặc tắt nhạc nền theo cảnh": "Turn the scene background music on or off", "BẮC": "NORTH", "BẮC ↑": "NORTH ↑", "BẮT ĐẦU KHÁM PHÁ": "START EXPLORING", "Bắc Hà (Nậm Khánh), Mường Khương, Si Ma Cai.": "Bắc Hà (Nậm Khánh), Mường Khương, Si Ma Cai.", "Bắc Hà, Mường Khương, Si Ma Cai — bản ở lưng chừng núi cao.": "Bắc Hà, Mường Khương, Si Ma Cai — villages halfway up high mountains.", "Bắt nguồn từ Vân Nam (Trung Quốc), chảy vào tỉnh Lào Cai ở biên giới Bát Xát, qua TP Lào Cai và TP Yên Bái rồi sang tỉnh Phú Thọ. Đoạn chảy qua tỉnh Lào Cai mới dài khoảng 205 km (205.000 m), trong đó khoảng 186 km nằm hẳn trong ranh giới tỉnh, đoạn đầu men theo ranh giới biên giới.": "Originating in Yunnan (China), it flows into Lào Cai province at the Bát Xát border, through Lào Cai City and Yên Bái City, then into Phú Thọ province. The stretch flowing through the new Lào Cai province is about 205 km long (205,000 m), of which about 186 km lies entirely within the provincial boundary, with the first stretch running along the border.", "Bắt đầu một ngày →": "Start a day →", "Bắt đầu →": "Start →", "Bỏ bài này": "Drop this quiz", "CHIỀU": "AFTERNOON", "CON DẤU": "STAMP", "Chiều": "Afternoon", "Chuẩn! 🎵": "Perfect! 🎵", "Chuột phải để di chuyển": "Right-drag to move", "Chưa có sao — vào mục Một ngày cùng dân tộc để trải nghiệm": "No star yet — go to One Day with an Ethnic People to experience it", "Chưa có sao — vào phân khu Trò chơi để chơi": "No star yet — go to the Games section to play", "Chưa làm bài": "Not attempted yet", "Chưa làm bài ôn luyện": "Practice quiz not attempted yet", "Chưa trải nghiệm": "Not experienced yet", "Chưa đúng.": "Not quite.", "Chạm tên dân tộc ở bảng bên trái để xem vùng phân bố; chạm vào từng xã, phường trên bản đồ để xem chi tiết.": "Tap an ethnic name in the left panel to see its distribution area; tap each commune or ward on the map for details.", "Chạm vào xã, phường hoặc tên dân tộc để xem phân bố.": "Tap a commune, ward or ethnic name to see the distribution.", "Chạm vào xã, phường để xem thông tin": "Tap a commune or ward to see information", "Chạy được khi không có mạng • Chạm trực tiếp trên màn hình TV lớp": "Works without internet • Touch directly on the classroom TV screen", "Chậm quá — lần sau bấm sớm hơn một chút!": "Too late — tap a little earlier next time!", "Chọn bài khác": "Choose another quiz", "Chọn nhân vật khác": "Choose another character", "Chợ phiên Si Ma Cai nổi tiếng vùng cao.": "The famous Si Ma Cai highland market.", "Chủ đề GDĐP": "Local Education topic", "Các dân tộc": "The Ethnic Peoples", "Các dân tộc khác có sinh sống:": "Other ethnic peoples living here:", "Câu tiếp theo →": "Next question →", "Cốm Tú Lệ của người Thái.": "Tú Lệ cốm of the Thái people.", "Cộng đồng đông nhất tỉnh, tập trung ở đô thị và trung tâm hành chính – thương mại – cửa khẩu.": "The province's largest community, concentrated in urban areas and administrative – trade – border-gate centres.", "Cửa khẩu quốc tế Lào Cai – Hà Khẩu.": "The Lào Cai – Hà Khẩu international border gate.", "Danh hiệu: Công dân văn hóa Lào Cai": "Title: Cultural Citizen of Lào Cai", "Dao": "Dao", "Dao Đỏ thêu 5 màu, lễ cấp sắc, tắm lá thuốc người Dao Đỏ, làm giấy dó, tranh thờ.": "Dao Đỏ five-colour embroidery, the cấp sắc ceremony, Dao Đỏ medicinal leaf baths, dó paper making, worship paintings.", "Dao Đỏ tắm lá thuốc nổi tiếng.": "Famous Dao Đỏ medicinal leaf baths.", "Diện tích:": "Area:", "Dân số ít — đông nhất ở Nậm Khánh (Bắc Hà)": "Small population — most numerous in Nậm Khánh (Bắc Hà)", "Dân số:": "Population:", "Dân tộc sinh sống chủ yếu:": "Main ethnic peoples living here:", "Dùng khi lớp khác dùng chung một máy: xóa vị trí đang học, điểm ôn luyện, con dấu, sao và tiến độ game đã lưu.": "Use when another class shares the same device: deletes your learning position, quiz scores, stamps, stars and saved game progress.", "Em hãy gõ một từ khóa vào ô tìm kiếm trước nhé.": "Please type a keyword into the search box first.", "Em đã sưu tầm đủ con dấu của tất cả các dân tộc trong app. Tự hào lắm — hãy tiếp tục giữ gìn và lan tỏa văn hóa quê hương!": "You have collected the stamps of all the ethnic peoples in the app. Be proud — keep preserving and spreading the culture of your homeland!", "Em đã đi hết một ngày trọn vẹn.": "You have lived a complete day.", "Giáp ranh:": "Borders:", "Giải thích:": "Explanation:", "Góc nhìn ban đầu": "Initial viewpoint", "Gần 2.000 người — 1 trong 16 dân tộc rất ít người": "Nearly 2,000 people — 1 of the 16 very small ethnic groups", "Gầu Tào": "Gầu Tào", "H'Mông Hoa váy đỏ; chợ phiên Bắc Hà, dinh Hoàng A Tưởng.": "H'Mông Hoa red skirts; Bắc Hà market, Hoàng A Tưởng mansion.", "Hiện tên xã": "Show commune names", "Hành trình của em hôm nay": "Your journey today", "Hát Then": "Then singing", "Hát Then của người Tày.": "Then singing of the Tày people.", "Hát Then – đàn tính (UNESCO ghi danh), lễ hội Lồng Tồng xuống đồng, nhà sàn.": "Then singing – tính lute (UNESCO-inscribed), the Lồng Tồng festival for going down to the fields, stilt houses.", "Hát sinh ca giao duyên, múa trống – múa chim gâu, bánh chưng gói tròn dài ngày Tết.": "Sinh ca antiphonal singing, drum dance – chim gâu dance, long round-wrapped bánh chưng at Tết.", "HĐND-UBND": "People's Council–People's Committee", "HĐND-UBND xã": "Commune People's Council–People's Committee", "Hơn 10.000 người": "More than 10,000 people", "Học tiếp": "Keep learning", "Hồ Thác Bà — hồ nhân tạo lớn miền Bắc.": "Thác Bà Lake — a large artificial lake in the North.", "Hồ sơ của dân tộc này đang được thầy cô biên soạn.": "Teachers are compiling this people's profile.", "Hồ sơ dân tộc trong app": "Ethnic profile in the app", "Kho hỏi – đáp đang được nạp, em thử lại sau giây lát nhé.": "The question-and-answer store is loading; please try again in a moment.", "Khoảng 40% dân số toàn tỉnh": "About 40% of the province's population", "Khoảng 60% dân số xã Y Tý": "About 60% of Y Tý Commune's population", "Khu công nghiệp Tằng Loỏng.": "Tằng Loỏng Industrial Park.", "Khu đô thị mới của thành phố.": "The city's new urban area.", "Khám phá nơi sinh sống của 13 dân tộc trên địa hình thật của tỉnh Lào Cai — từ người H'Mông trên núi cao Sa Pa, Mù Cang Chải đến người Thái bên cánh đồng Mường Lò, người Hà Nhì ở Y Tý và người Tày ven sông Chảy.": "Explore where 13 ethnic peoples live on the real terrain of Lào Cai province — from the H'Mông in the high mountains of Sa Pa and Mù Cang Chải to the Thái by the Mường Lò fields, the Hà Nhì in Y Tý and the Tày along the Chảy River.", "Khèn H'Mông, vẽ sáp ong trên vải lanh, ruộng bậc thang Mù Cang Chải; lễ Gầu Tào đầu xuân.": "H'Mông khèn, beeswax drawing on flax cloth, Mù Cang Chải terraced fields; the Gầu Tào festival in early spring.", "Khép lại ngày ✓": "Close the day ✓", "Không tìm thấy xã, phường nào khớp. Em thử gõ tên ngắn hơn nhé.": "No matching commune or ward found. Try typing a shorter name.", "Khăn đội đầu 3 kiểu theo độ tuổi, áo lanh thêu đôi bướm, nhà đất trình tường 3 gian.": "Headscarves in 3 styles by age, flax tops embroidered with pairs of butterflies, 3-compartment rammed-earth houses.", "Kéo để xoay": "Drag to rotate", "Kéo để xoay bản đồ • Cuộn / chụm để phóng to": "Drag to rotate the map • Scroll / pinch to zoom", "LAI CHÂU": "LAI CHÂU", "Loại:": "Type:", "Làm lại bài này": "Redo this quiz", "Làm mới từ đầu — xóa tiến độ đã lưu trên máy này": "Start afresh — delete progress saved on this device", "Làm tiếp bài": "Continue the quiz", "Lãnh đạo chủ chốt:": "Key leaders:", "Lãnh đạo xã, phường:": "Commune/ward leaders:", "Lăn chuột để zoom": "Scroll to zoom", "Lễ hội Lồng Tồng của người Tày.": "The Lồng Tồng festival of the Tày people.", "Lễ hội Roóng Poọc xuống đồng (Tả Van), áo ngắn xẻ nách, quần chàm ống rộng.": "The Roóng Poọc festival for going down to the fields (Tả Van), short sleeveless-slit tops, wide indigo trousers.", "Lễ hội Roóng Poọc xuống đồng của người Giáy.": "The Giáy Roóng Poọc festival for going down to the fields.", "Mông": "H'Mông", "Múa mỡi của người Mường.": "Múa mỡi of the Mường people.", "Múa mỡi, cồng chiêng 12 chiếc tượng trưng 12 tháng.": "Múa mỡi, a set of 12 gongs symbolising the 12 months.", "Mường Khương, Bắc Hà — vùng biên giới phía bắc.": "Mường Khương, Bắc Hà — the northern border region.", "Mường Khương.": "Mường Khương.", "Một số xã, phường tiêu biểu:": "Some representative communes and wards:", "Nghề làm bạc của người Dao.": "Silverwork of the Dao people.", "Nghề thêu của người Dao.": "Embroidery of the Dao people.", "Nghệ thuật Xòe Thái (UNESCO), áo cóm – khăn piêu, cốm Tú Lệ, nhà sàn thung lũng Mường Lò.": "Xòe Thái art (UNESCO), cóm top – piêu headscarf, Tú Lệ cốm, stilt houses of the Mường Lò valley.", "Nhà trình tường hình nấm; Hà Nhì chiếm khoảng 60% dân số.": "Mushroom-shaped rammed-earth houses; the Hà Nhì make up about 60% of the population.", "Nhà trình tường đất hình nấm, lễ Khu già già cầu mưa, lễ cúng rừng đầu xuân.": "Mushroom-shaped rammed-earth houses, the Khu già già ceremony praying for rain, the forest-worship ceremony in early spring.", "Nhãn địa danh": "Place labels", "Nhạc nền: Bật": "Background music: On", "Nhạc nền: Tắt": "Background music: Off", "Nhạc vòng xòe": "Xòe circle music", "Nét văn hóa nổi bật:": "Outstanding cultural features:", "Nóc nhà Đông Dương, cao 3.147,3 m.": "The roof of Indochina, 3,147.3 m high.", "Nùng Dín khăn vấn hình sừng trâu, hát Sli giao duyên, nhà sàn 3 tầng.": "Nùng Dín buffalo-horn headscarves, Sli antiphonal singing, 3-level stilt houses.", "Nơi sông Hồng chảy vào Việt Nam (Lũng Pô).": "Where the Red River flows into Việt Nam (Lũng Pô).", "Nối lễ hội – dân tộc": "Match festival – people", "Nữ áo chui đầu cổ vuông, yếm sặc sỡ, dây xuyến bạc; nam giỏi làm yên ngựa.": "Women in square-neck pullover tops, colourful yếm bodices and silver chains; men skilled at making horse saddles.", "PHÚ THỌ": "PHÚ THỌ", "Phó Bí thư Thường trực": "Standing Deputy Secretary", "Phó Bí thư Thường trực Đảng ủy xã": "Standing Deputy Secretary of the Commune Party Committee", "Phó Bí thư Đảng ủy, Chủ tịch UBND xã": "Deputy Secretary of the Party Committee, Chairman of the Commune People's Committee", "Phó Bí thư, Chủ tịch UBND phường": "Deputy Secretary, Chairman of the Ward People's Committee", "Phó Bí thư, Chủ tịch UBND xã": "Deputy Secretary, Chairman of the Commune People's Committee", "Phó Chủ tịch UBND xã, Giám đốc Trung tâm PVHCC": "Vice Chairman of the Commune People's Committee, Director of the Public Administrative Service Centre", "Phường": "Ward", "Phụ nữ trồng bông – dệt vải – nhuộm chàm thủ công, hoa văn ghép vải đỏ/tím; hát ni ca.": "Women growing cotton – weaving – indigo dyeing by hand, red/purple appliqué patterns; ni ca singing.", "Pút tồng": "Pút tồng", "Ranh giới xã, phường thể hiện dạng vùng lân cận theo vị trí trung tâm xã — minh họa phân bố dân tộc, không phải ranh giới hành chính chính thức. Địa hình thật theo dữ liệu độ cao SRTM. Phân bố dân tộc theo tư liệu nghiên cứu địa phương (2026).": "Commune and ward boundaries are shown as neighbourhood areas around commune centres — illustrating ethnic distribution, not official administrative boundaries. Real terrain from SRTM elevation data. Ethnic distribution from local research materials (2026).", "Ruộng bậc thang — Di tích quốc gia đặc biệt.": "Terraced fields — a special national relic.", "Sa Pa (Tả Phìn), Bắc Hà, Bát Xát; Văn Yên (Ngòi A, Viễn Sơn), Lục Yên (Phúc Lợi).": "Sa Pa (Tả Phìn), Bắc Hà, Bát Xát; Văn Yên (Ngòi A, Viễn Sơn), Lục Yên (Phúc Lợi).", "Sa Pa (Tả Van), Bát Xát, Bảo Thắng, Mường Khương — thung lũng ven suối.": "Sa Pa (Tả Van), Bát Xát, Bảo Thắng, Mường Khương — valleys along streams.", "Sa Pa, Bắc Hà, Si Ma Cai, Mường Khương, Bát Xát; Mù Cang Chải, Trạm Tấu, Văn Chấn — vùng núi cao.": "Sa Pa, Bắc Hà, Si Ma Cai, Mường Khương, Bát Xát; Mù Cang Chải, Trạm Tấu, Văn Chấn — high mountain regions.", "SÁNG": "MORNING", "Sáng": "Morning", "SƠN LA": "SƠN LA", "Sắp xếp bước làm cốm Tú Lệ": "Order the Tú Lệ cốm-making steps", "Sống lại ngày này": "Live this day again", "Sớm quá — chờ vòng sáng chạm vòng đích đã nhé!": "Too early — wait for the glowing ring to touch the target ring!", "TRƯA": "MIDDAY", "TUYÊN QUANG": "TUYÊN QUANG", "Thành phố Lào Cai, thành phố Yên Bái, các thị trấn, trung tâm huyện lỵ, vùng thấp ven sông Hồng, sông Chảy.": "Lào Cai City, Yên Bái City, townships, district centres, lowlands along the Red River and Chảy River.", "Thái": "Thái", "Thôi, giữ lại": "No, keep it", "Thầy đang bổ sung file tiếng khèn — em cứ thổi bằng nhịp bấm nhé!": "The teacher is adding the khèn sound file — just blow with your tapping rhythm!", "Thầy đang bổ sung nội dung này.": "The teacher is adding this content.", "Thị xã Nghĩa Lộ, Văn Chấn, Mù Cang Chải (Tú Lệ) — cánh đồng Mường Lò.": "Nghĩa Lộ town, Văn Chấn, Mù Cang Chải (Tú Lệ) — the Mường Lò fields.", "Thử thách toàn diện kiến thức về tỉnh Lào Cai": "A comprehensive challenge on knowledge of Lào Cai province", "Tiến độ của em trên máy này": "Your progress on this device", "Tiến độ ôn luyện của em": "Your practice progress", "Tiếng khèn H'Mông": "H'Mông khèn sound", "Tiếng pí Thái": "Thái pí sound", "Tranh hoạt hình minh họa cảnh": "Animated illustration of the scene", "Tranh minh họa: thanh niên Thái xắn quần lội suối, cùng bà con khơi lại rãnh dẫn nước cho guồng quay đều — việc chung của cả bản mỗi đầu vụ.": "Illustration: Thái young men rolling up their trousers to wade in the stream, clearing the water channel with the villagers so the wheel turns evenly — shared work for the whole village at the start of each season.", "Tranh màu nước minh họa": "Watercolour illustration", "Tranh màu nước minh họa cảnh trong hành trình một ngày": "Watercolour illustration of a scene in the one-day journey", "Tranh thanh niên dân tộc Thái ra suối cùng khơi rãnh nước bên guồng nước Nậm Thia": "Painting of Thái young men going to the stream to clear the water channel beside the Nậm Thia waterwheel", "Tranh thanh niên dân tộc Thái ra suối cùng khơi rãnh nước bên guồng nước Nậm Thia ở Mường Lò": "Painting of Thái young men going to the stream to clear the water channel beside the Nậm Thia waterwheel in Mường Lò", "Trung tâm Phục vụ hành chính công": "Public Administrative Service Centre", "Trung tâm huyện cũ Cổ Phúc.": "Former district centre of Cổ Phúc.", "Trung tâm huyện cũ Khánh Yên.": "Former district centre of Khánh Yên.", "Trung tâm huyện cũ Phố Lu.": "Former district centre of Phố Lu.", "Trung tâm huyện cũ Phố Ràng.": "Former district centre of Phố Ràng.", "Trung tâm huyện cũ Yên Thế; vùng đá quý.": "Former district centre of Yên Thế; a gemstone region.", "Trung tâm huyện cũ, cửa khẩu phụ ven sông Hồng.": "Former district centre, a secondary border gate by the Red River.", "Trung tâm huyện cũ.": "Former district centre.", "Trung tâm huyện cũ; chợ phiên Mường Khương.": "Former district centre; Mường Khương market.", "Trung tâm huyện cũ; suối khoáng nóng.": "Former district centre; hot mineral springs.", "Trung tâm thị xã cũ, cánh đồng Mường Lò.": "Former town centre, the Mường Lò fields.", "Trung tâm tỉnh lỵ Yên Bái cũ.": "Former provincial capital centre of Yên Bái.", "Trưa": "Midday", "Trả lời đúng trong bài ôn này thì câu đó ra khỏi danh sách": "Answer a question correctly in this review and it leaves the list", "Trấn Yên (xã Quy Mông).": "Trấn Yên (Quy Mông Commune).", "Tìm": "Search", "Tìm xã, phường… (ví dụ: Y Tý)": "Find a commune or ward… (e.g. Y Tý)", "Tất cả dân tộc": "All ethnic peoples", "Tắt tên xã": "Hide commune names", "Tỉnh Lào Cai — 99 xã, phường": "Lào Cai Province — 99 Communes and Wards", "TỐI": "EVENING", "Tối": "Evening", "Tốt lắm! Em đã đạt mức cần thiết": "Well done! You have reached the required level", "Tự quay": "Auto-rotate", "Tỷ trọng các dân tộc": "Share of each ethnic people", "Tỷ trọng:": "Share:", "Vòng sáng đang thu nhỏ dần — khi nó chạm khít vòng đứt nét thì bấm ngay!": "The glowing ring is shrinking — when it exactly touches the dashed ring, tap right away!", "Vùng Hà Nhì vùng cao Y Tý.": "The Hà Nhì highland region of Y Tý.", "Vùng Thái Mường Lò, nghệ thuật Xòe Thái.": "The Thái region of Mường Lò, Xòe Thái art.", "Vùng Tày ven sông Chảy.": "The Tày region along the Chảy River.", "Vùng biên giới; Nùng Dín sinh sống lâu đời.": "Border region; the Nùng Dín have lived here for a long time.", "Vùng cao Nà Hẩu.": "The Nà Hẩu highlands.", "Vùng chè Shan tuyết Suối Giàng.": "The Suối Giàng Shan snow tea region.", "Vùng núi Ngũ Chỉ Sơn.": "The Ngũ Chỉ Sơn mountain region.", "Văn Bàn, Bảo Yên, Bảo Thắng, Bắc Hà (Bảo Nhai), Sa Pa (Bản Hồ); Lục Yên, Yên Bình — thung lũng, ven sông suối.": "Văn Bàn, Bảo Yên, Bảo Thắng, Bắc Hà (Bảo Nhai), Sa Pa (Bản Hồ); Lục Yên, Yên Bình — valleys, along rivers and streams.", "Vị trí địa lý:": "Geographical position:", "Xem Hộ chiếu": "View Passport", "Xem kết quả": "See the result", "Xem lại hồ sơ": "View the profile again", "Xoay tự động": "Auto-rotate", "Xuất sắc! Em đã nắm rất chắc văn hóa của": "Excellent! You know the culture of", "Xã": "Commune", "Xóa hết, làm lại từ đầu": "Delete everything, start over", "Xóa toàn bộ tiến độ đã lưu trên máy này?": "Delete all progress saved on this device?", "Yên Bình, Trấn Yên, Văn Yên — quanh hồ Thác Bà, ven sông Chảy.": "Yên Bình, Trấn Yên, Văn Yên — around Thác Bà Lake, along the Chảy River.", "[LC] Lào Cai cũ — trước sáp nhập": "[LC] Former Lào Cai — before the merger", "[YB] Yên Bái cũ — trước sáp nhập": "[YB] Former Yên Bái — before the merger", "bạc": "silver", "câu hỏi của tất cả các dân tộc, trộn ngẫu nhiên": "questions on all the ethnic peoples, shuffled", "cấp sắc": "cấp sắc", "hát Then": "Then singing", "khèn": "khèn (panpipe)", "lễ hội": "festival", "ruộng bậc thang": "terraced fields", "sông Hồng": "Hồng River", "thờ cúng": "worship", "trang phục": "costume", "xòe": "xòe (circle dance)", "Ôn lại câu sai": "Review wrong questions", "Ôn lại câu đã sai": "Review questions you got wrong", "Đang tải bản đồ 3D…": "Loading the 3D map…", "Đi theo lối này →": "Take this path →", "Đi tiếp →": "Continue →", "Đoán dân tộc qua trang phục": "Guess the people by their costume", "Đã hoàn thành": "Completed", "Đã hoàn thành!": "Completed!", "Đã nhận ngôi sao nhập vai": "Role-play star earned", "Đã nhận ngôi sao trò chơi": "Game star earned", "Đóng": "Close", "Đóng lại, khám phá tiếp": "Close and keep exploring", "Đô thị du lịch Sa Pa; quanh thị xã là bản H'Mông, Dao.": "Sa Pa tourist town; around the town are H'Mông and Dao villages.", "Đúng rồi!": "That's right!", "Đơn vị giữ nguyên hiện trạng, không thực hiện sắp xếp trong đợt sắp xếp năm 2025.": "This unit remains unchanged and was not rearranged in the 2025 rearrangement round.", "Đảng ủy": "Party Committee", "Đền Bảo Hà thờ Ông Hoàng Bảy.": "Bảo Hà Temple worshipping Ông Hoàng Bảy.", "Đền Đông Cuông thờ Mẫu Thượng Ngàn.": "Đông Cuông Temple worshipping Mẫu Thượng Ngàn.", "Để em nghĩ thêm": "Let me think a bit more", "Địa bàn cư trú chính:": "Main area of residence:", "Địa bàn huyện, thị xã cũ:": "Former district/town area:", "Địa hình 3D": "3D terrain", "Độ cao": "Elevation", "Độ cao địa hình:": "Terrain elevation:", "Đừng nản nhé! Hãy quay lại đọc kỹ hồ sơ rồi làm lại bài, em sẽ tiến bộ ngay.": "Don't be discouraged! Go back, read the profile carefully and try again — you will improve right away.", "Ưu tiên · Tài liệu của thầy cô": "Priority · Teachers' materials", "Ảnh thật: trang phục & đời sống": "Real photo: costume & daily life", "← Chọn nhân vật khác": "← Choose another character", "★ Chúc mừng! Em nhận 1 ngôi sao “Một ngày cùng dân tộc” vào Hộ chiếu văn hóa!": "★ Congratulations! You receive 1 “One Day with an Ethnic People” star in your Cultural Passport!", "★ Em đã có ngôi sao của hành trình này rồi — hãy thử sống một ngày cùng dân tộc khác, hoặc đi lại ngày này theo lối khác nhé!": "★ You already have this journey's star — try living a day with another ethnic people, or walk this day again by a different path!", "★ Đã có dấu": "★ Stamp earned", "★ Đã hoàn thành": "★ Completed", "Tỉnh Lào Cai mới (hợp nhất Lào Cai và Yên Bái từ 01/7/2025) có": "The new Lào Cai province (merging Lào Cai and Yên Bái from 01/7/2025) has", "33–34 thành phần dân tộc": "33–34 ethnic groups", "; đồng bào dân tộc thiểu số chiếm khoảng": "; ethnic minority people make up about", "dân số. Bản đồ tô màu mỗi xã, phường theo": "of the population. The map colours each commune and ward by the", "dân tộc sinh sống chủ yếu": "main ethnic people living there", "tại địa bàn.": "in the area.", "Là dân tộc chủ yếu tại": "The main ethnic people in", "99 xã, phường • 33–34 dân tộc • DTTS ~58–61%": "99 communes & wards • 33–34 ethnic groups • Ethnic minorities ~58–61%", "Bản đồ 3D phân bố": "3D Map of the Distribution of", "các dân tộc tỉnh Lào Cai": "Ethnic Peoples in Lào Cai Province", "Kéo để xoay • Lăn chuột để zoom • Chuột phải để di chuyển": "Drag to rotate • Scroll to zoom • Right-drag to move"};
+  var EN_NAME = {};
+  var EN_PATTERNS = [];
+  /* ---------- Song ngữ giai đoạn 2 (v117): Ôn luyện, Già làng, So sánh,
+   Bản đồ (99 xã/phường + khung 3D), Phòng trưng bày, Một ngày, Hộ chiếu.
+   EN_DICT2: toàn bộ câu hỏi/đáp án/giải thích ôn luyện, 260 hỏi–đáp
+   Già làng, chú thích 80 ảnh, điểm bản đồ, hành trình Một ngày.
+   Câu hành chính lặp lại (sáp nhập xã, giáp ranh, địa chỉ, chức danh)
+   dịch bằng enAdminText theo mẫu, giữ nguyên tên người/xã/phường. */
+var EN_DICT2 = {};
+Object.keys(EN_DICT2).forEach(function (k) { if (!(k in EN_DICT)) EN_DICT[k] = EN_DICT2[k]; });
+function enNum(s) { return String(s).replace(/\./g, ",").replace(/(\d),(\d{1,2})(?!\d)/g, "$1.$2"); }
+function enAdminText(s) {
+  var t = " " + String(s) + " ";
+  t = t.replace(/thị trấn Nông trường Liên Sơn/g, "Liên Sơn Farm Township")
+       .replace(/thị trấn Nông trường Trần Phú/g, "Trần Phú Farm Township")
+       .replace(/Thông Làng Chạng/g, "Làng Chạng Village")
+       .replace(/tình Lào Cai/g, "tỉnh Lào Cai")
+       .replace(/\(([^()]+?) cũ\)/g, "(former $1)")
+       .replace(/Trụ sở Đảng ủy\s*-\s*HĐND\s*-\s*UBND/g, "Party Committee – People's Council – People's Committee office of")
+       .replace(/Trụ sở HĐND\s*-\s*UBND/g, "People's Council – People's Committee office of")
+       .replace(/Trụ sở HĐND:/g, "People's Council office:")
+       .replace(/Trụ sở UBND:/g, "People's Committee office:")
+       .replace(/Trụ sở Huyện ủy/g, "District Party Committee office of")
+       .replace(/Trụ sở chính/g, "main office")
+       .replace(/Trụ sở (\d+):/g, "Office $1:")
+       .replace(/trụ sở UBND/g, "People's Committee office of")
+       .replace(/trụ sở xã/g, "office of the former commune")
+       .replace(/Điểm tiếp nhận (\d+):/g, "Reception point $1:")
+       .replace(/Điểm giao dịch tại/g, "Transaction point at")
+       .replace(/Điểm chính:/g, "Main site:")
+       .replace(/Điểm (\d+):/g, "Site $1:")
+       .replace(/Tổ dân phố số (\d+)/g, "Residential Group No. $1")
+       .replace(/Tổ dân phố/g, "Residential Group")
+       .replace(/Số nhà (\d+)/g, "House No. $1")
+       .replace(/Số (\d+)/g, "No. $1")
+       .replace(/\btổ (\d+)/g, "Group $1")
+       .replace(/\bTổ (\d+)/g, "Group $1")
+       .replace(/Thôn (\d+) ([A-ZÀ-Ỹ][\wÀ-ỹ\u0300-\u036f'’-]*)/g, "$1 $2 Village")
+       .replace(/Thôn (\d+[A-Za-z]?)(?=[,.;)]|$)/g, "Village $1");
+  var SUF = { "phường": "Ward", "Phường": "Ward", "xã": "Commune", "Xã": "Commune",
+    "thị trấn": "Township", "thị xã": "Town", "thành phố": "City", "huyện": "District",
+    "tỉnh": "Province", "Thôn": "Village", "thôn": "Village", "Đường": "Street", "đường": "Street" };
+  t = t.replace(/(phường|Phường|xã|Xã|thị trấn|thị xã|thành phố|huyện|tỉnh|Thôn|thôn|Đường|đường)\s+([A-ZÀ-Ỹ][\wÀ-ỹ\u0300-\u036f'’-]*(?:\s+(?:[A-ZÀ-Ỹ][\wÀ-ỹ\u0300-\u036f'’-]*|\d+[A-Za-z]?))*)/g,
+    function (m, p, name) { return name + " " + SUF[p]; });
+  t = t.replace(/\s+cũ(?=[,.;)]|$)/g, " (former)")
+       .replace(/\bTP\s+([A-ZÀ-Ỹ][\wÀ-ỹ\u0300-\u036f'’-]*(?:\s+[A-ZÀ-Ỹ][\wÀ-ỹ\u0300-\u036f'’-]*)*)/g, "$1 City");
+  return t.trim().replace(/\s+/g, " ");
+}
+function enAdminSentence(s) {
+  var m = s.match(/^Sắp xếp (?:toà )?toàn bộ diện tích tự nhiên, quy mô dân số của,? (.+) thành (.+?)\.?$/);
+  if (m) {
+    var inner = m[1].replace(/\s+hiện nay/g, "").replace(/ thuộc /g, " in ").replace(/ và /g, " and ");
+    return "Formed by merging the entire natural area and population of " + enAdminText(inner) +
+           " into " + enAdminText(m[2]) + ".";
+  }
+  m = s.match(/^(.+?) giáp (.+?)\.?$/);
+  if (m) {
+    var list = m[2].replace(/ và /g, ", ").split(/;\s*/).map(function (part) {
+      return part.split(/,\s*/).map(function (x) { return enAdminText(x); }).join(", ");
+    }).join("; ");
+    return enAdminText(m[1]) + " borders " + list + ".";
+  }
+  return null;
+}
+EN_PATTERNS.push(
+  [/^Sắp xếp (?:toà )?toàn bộ diện tích tự nhiên, quy mô dân số của,? .+ thành .+$/, function (m) { return enAdminSentence(m); }],
+  [/^(?:Phường|Xã) .+ giáp .+$/, function (m) { return enAdminSentence(m); }],
+  [/^Câu (\d+)\/(\d+)$/, "Question $1/$2"],
+  [/^Đúng: (\d+)$/, "Correct: $1"],
+  [/^(\d+) câu hỏi · Đã đọc (\d+)\/(\d+) mạch$/, "$1 questions · Read $2/$3 topics"],
+  [/^(\d+) câu hỏi của tất cả các dân tộc, trộn ngẫu nhiên$/, "$1 questions on all the ethnic peoples, shuffled"],
+  [/^(\d+) bài$/, "$1 quizzes"],
+  [/^(\d+) câu sai$/, "$1 wrong questions"],
+  [/^(\d+) câu em từng trả lời sai — ôn lại cho nhớ lâu$/, "$1 questions you once answered wrong — review them to remember longer"],
+  [/^— đã làm (\d+)\/(\d+) câu · đang đúng (\d+) câu\. Đóng app rồi mở lại vẫn làm tiếp được\.$/, "— done $1/$2 questions · $3 correct so far. Close the app and reopen it and you can still continue."],
+  [/^Giải thích: (.+)$/, function (m, x) { return "Explanation: " + (EN_DICT[x] || x); }],
+  [/^Đạt (\d+)% — Xuất sắc! Em đã nắm rất chắc văn hóa của (.+)\.$/, function (m, p, n) { return "Scored " + p + "% — Excellent! You know the culture of " + (EN_NAME[n] || n) + " very well."; }],
+  [/^Đạt (\d+)% — Tốt lắm! Em đã đạt mức cần thiết cho con dấu của dân tộc này\.$/, "Scored $1% — Well done! You have reached the level needed for this people's stamp."],
+  [/^Đạt (\d+)% — Tốt lắm! Em đã đạt mức cần thiết\.$/, "Scored $1% — Well done! You have reached the required level."],
+  [/^Đạt (\d+)% — Đừng nản nhé! (.+)$/, function (m, p, x) { return "Scored " + p + "% — " + (EN_DICT["Đừng nản nhé! " + x] || x); }],
+  [/^★ Chúc mừng! Em vừa nhận được con dấu của (.+) vào Hộ chiếu văn hóa!$/, function (m, n) { return "★ Congratulations! You have just received the stamp of " + (EN_NAME[n] || n) + " in your Cultural Passport!"; }],
+  [/^Ôn lại (\d+) câu đã sai$/, "Review $1 wrong questions"],
+  [/^Tìm thấy (\d+) đáp án cho từ khóa “(.+)” — hiện (\d+) đáp án khớp nhất:$/, "Found $1 answers for the keyword “$2” — showing the $3 best matches:"],
+  [/^Tìm thấy (\d+) đáp án cho từ khóa “(.+)”:$/, "Found $1 answers for the keyword “$2”:"],
+  [/^Tìm thấy (\d+) đơn vị:$/, "Found $1 units:"],
+  [/^Kho 260 câu hỏi – đáp của thầy cô chưa có đáp án cho từ khóa “(.+)” — Già làng tra tiếp trong hồ sơ các dân tộc và tìm thấy:$/, "The teachers' store of 260 questions and answers has no answer for the keyword “$1” — the Village Elder looked further in the ethnic profiles and found:"],
+  [/^Già làng đoán (.+) — kết quả dưới đây là theo tên chuẩn đó nhé\.$/, "The Village Elder guessed $1 — the results below follow that standard name."],
+  [/^Già làng chưa tìm thấy đáp án nào cho từ khóa “(.+)”( \(Già làng đã đoán (.+)\))? — đã tra cả kho 260 câu hỏi – đáp của thầy cô lẫn hồ sơ các dân tộc trong app\. Em thử từ khóa khác ngắn hơn nhé\.$/,
+    function (m, k, x, g) { return "The Village Elder found no answer for the keyword “" + k + "”" + (g ? " (the Village Elder guessed " + g + ")" : "") + " — having searched both the teachers' store of 260 questions and answers and the ethnic profiles in the app. Try a shorter keyword."; }],
+  [/^“(.+)” là “(.+)”$/, "“$1” is “$2”"],
+  [/^Diện tích ([\d,]+ km²) · Dân số ([\d.]+) người$/, function (m, a, b) { return "Area " + enNum(a) + " · Population " + enNum(b) + " people"; }],
+  [/^([\d.]+) người$/, function (m, n) { return enNum(n) + " people"; }],
+  [/^([\d,]+) km²$/, function (m, n) { return enNum(n) + " km²"; }],
+  [/^— (.+?) · Nơi làm việc: (.+?) · (.+)$/, function (m, c, t, a) { return "— " + (EN_DICT[c] || c) + " · Workplace: " + (EN_DICT[t] || enAdminText(t)) + " · " + enAdminText(a); }],
+  [/^— (.+?) · Nơi làm việc: (.+)$/, function (m, c, t) { return "— " + (EN_DICT[c] || c) + " · Workplace: " + (EN_DICT[t] || enAdminText(t)); }],
+  [/^— (.+?) · (.+)$/, function (m, c, a) { return EN_DICT[c] ? "— " + EN_DICT[c] + " · " + enAdminText(a) : m; }],
+  [/^• (.+?) — (.+)$/, function (m, n, c) { return "• " + n + " — " + (EN_DICT[c] || c); }],
+  [/^Đã đọc (\d+)\/(\d+) mạch kiến thức$/, "Read $1/$2 knowledge topics"],
+  [/^Điểm ôn luyện cao nhất: (\d+)%$/, "Best practice score: $1%"],
+  [/^Cần: đọc hết (\d+) mạch có nội dung \+ ôn luyện đạt ≥ 60%$/, "Needed: read all $1 topics with content + score ≥ 60% in practice"],
+  [/^— đã chơi (\d+) lần( · điểm cao nhất (\d+))?( · (?!★)(.+?))?( · ★ đã hoàn thành)?$/,
+    function (m, n, x, b, y, note, z) { return "— played " + n + " times" + (b ? " · best score " + b : "") + (note ? " · " + (EN_DICT[note] || note) : "") + (z ? " · ★ completed" : ""); }],
+  [/^Xem hồ sơ (.+)$/, function (m, n) { return "View the profile of " + (EN_NAME[n] || n); }],
+  [/^Ảnh chụp thật minh họa: (.+)$/, function (m, x) { var p = x.split(" — "); return "Illustrative real photo: " + p.map(function (y) { return EN_DICT[y] || y; }).join(" — "); }],
+  [/^Ảnh (\d+) \/ (\d+) — nhóm (.+)$/, function (m, a, b, g) { return "Photo " + a + " / " + b + " — " + (EN_DICT[g] || g) + " group"; }],
+  [/^Xem ảnh lớn: (.+)$/, function (m, x) { return "View large photo: " + (EN_DICT[x] || x); }],
+  [/^Buổi (sáng|trưa|chiều|tối) · cảnh (\d+)\/(\d+)$/, function (m, b, a, c) {
+    return ({ "sáng": "Morning", "trưa": "Midday", "chiều": "Afternoon", "tối": "Evening" })[b] + " · scene " + a + "/" + c; }],
+  [/^Buổi (sáng|trưa|chiều|tối): (.+)$/, function (m, b, x) {
+    return ({ "sáng": "Morning", "trưa": "Midday", "chiều": "Afternoon", "tối": "Evening" })[b] + ": " + (EN_DICT[x] || x); }],
+  [/^\/(\d+) điểm ở cảnh này\.$/, "/$1 points in this scene."],
+  [/^Khám phá: (.+)$/, function (m, x) { return "Explore: " + (EN_DICT[x] || x); }],
+  [/^Khép lại một ngày cùng (.+)$/, function (m, x) { return "Closing a day with " + (EN_DICT[x] || x); }],
+  [/^Đã khám phá (\d+)\/(\d+) điểm thú vị trong các cảnh\.$/, "Explored $1/$2 interesting points in the scenes."],
+  [/^(.+) — đã giã đúng nhịp đủ (\d+) nhịp$/, function (m, x, n) { return (EN_DICT[x] || x) + " — pounded in rhythm for a full " + n + " beats"; }],
+  [/^(.+) — đã bước đủ (\d+) bước vào vòng xòe$/, function (m, x, n) { return (EN_DICT[x] || x) + " — stepped a full " + n + " steps into the xòe circle"; }],
+  [/^(.+) — đã giữ hơi thổi khèn đến vang tròn$/, function (m, x) { return (EN_DICT[x] || x) + " — held the breath blowing the khèn until it sounded full and round"; }],
+  [/^Nhạc nền: (.+)$/, function (m, x) { return "Background music: " + (EN_DICT[x] || x); }],
+  [/^Tranh màu nước: một ngày cùng (.+)$/, function (m, x) { return "Watercolour painting: a day with " + (EN_DICT[x] || x); }],
+  [/^Tranh màu nước khép lại một ngày cùng (.+)$/, function (m, x) { return "Watercolour painting closing a day with " + (EN_DICT[x] || x); }],
+  [/^Tranh màu nước minh họa: (.+)$/, function (m, x) { return "Watercolour illustration: " + (EN_DICT[x] || x); }],
+  [/^Tranh màu nước minh họa cảnh: (.+)$/, function (m, x) { return "Watercolour illustration of the scene: " + (EN_DICT[x] || x); }],
+  [/^(\d+) xã chính$/, "$1 main communes"],
+  [/^(\d+) xã$/, "$1 communes"],
+  [/^Đưa bản đồ về (.+)$/, function (m, x) { return "Bring the map back to " + enAdminText(x); }],
+  [/^xã, phường; có sinh sống tại thêm$/, "communes/wards; also living in"],
+  [/^xã, phường khác\. Trên bản đồ: vùng màu đậm là nơi dân tộc (.+) sinh sống chủ yếu, vùng màu nhạt là nơi có sinh sống\.$/,
+    "other communes/wards. On the map: the dark-coloured area is where the $1 people mainly live, the light-coloured area is where they also live."],
+  [/^khoảng (\d+) m \(SRTM\)$/, "about $1 m (SRTM)"],
+  [/^Không vẽ được bản đồ: (.+)$/, function (m, x) { return "Could not draw the map: " + (EN_DICT[x] || x); }],
+  [/^(.+) \((\d+)\)$/, function (m, x, n) { return EN_DICT[x] ? EN_DICT[x] + " (" + n + ")" : m; }]
+);
+/* Chuỗi ghép bằng " · " / " — " (nhãn nguồn Già làng, mạch — dân tộc,
+   thuật ngữ — nghĩa): dịch từng phần nếu mọi phần đều có trong từ
+   điển hoặc là tên riêng không dấu câu tiếng Việt. */
+function enComposite(s) {
+  var seps = [" · ", " — "];
+  for (var i = 0; i < seps.length; i++) {
+    if (s.indexOf(seps[i]) < 0) continue;
+    var parts = s.split(seps[i]), out = [], ok = true;
+    for (var j = 0; j < parts.length; j++) {
+      var p = parts[j];
+      if (EN_DICT[p]) out.push(EN_DICT[p]);
+      else if (/^[\wÀ-ỹ'’.\[\] ]+$/.test(p) && !/\s[a-zà-ỹ]{2,}\s/.test(" " + p + " ")) out.push(p);
+      else { ok = false; break; }
+    }
+    if (ok && out.join(seps[i]) !== s) return out.join(seps[i]);
+  }
+  var ci = s.indexOf(": ");
+  if (ci > 0 && EN_DICT[s.slice(ci + 2)]) return s.slice(0, ci) + ": " + EN_DICT[s.slice(ci + 2)];
+  return null;
+}
+
+  var lang = "vi";
+  try {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q === "en" || q === "vi") lang = q;
+    else if (localStorage.getItem("vhLaoCaiMoi_appLang_v1") === "en") lang = "en";
+  } catch (e) {}
+  function enTranslate(s) {
+    if (Object.prototype.hasOwnProperty.call(EN_DICT, s)) return EN_DICT[s];
+    for (var i = 0; i < EN_PATTERNS.length; i++) {
+      var p = EN_PATTERNS[i];
+      if (p[0].test(s)) { var r = s.replace(p[0], p[1]); if (r !== s) return r; }
+    }
+    return enComposite(s);
+  }
+  var origText = new WeakMap(), setText = new WeakMap(), origAttr = new WeakMap(), setAttr = new WeakMap();
+  var ATTRS = ["placeholder", "aria-label", "title", "alt"];
+  function applyText(node) {
+    var cur = node.nodeValue;
+    if (setText.get(node) === cur) return;
+    origText.set(node, cur);
+    if (lang !== "en") return;
+    var m = cur.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    if (!m || !m[2]) return;
+    var t = enTranslate(m[2].replace(/\s+/g, " "));
+    if (t == null) return;
+    var val = m[1] + t + m[3];
+    setText.set(node, val);
+    node.nodeValue = val;
+  }
+  function restoreText(node) {
+    var o = origText.get(node);
+    if (o != null && node.nodeValue !== o) { setText.set(node, o); node.nodeValue = o; }
+  }
+  function applyAttrs(el) {
+    if (!el.getAttribute) return;
+    var origs = origAttr.get(el), sets = setAttr.get(el);
+    ATTRS.forEach(function (a) {
+      var cur = el.getAttribute(a);
+      if (cur == null) return;
+      if (sets && sets[a] === cur) return;
+      if (!origs) { origs = {}; origAttr.set(el, origs); }
+      origs[a] = cur;
+      if (lang !== "en") return;
+      var t = enTranslate(cur.trim().replace(/\s+/g, " "));
+      if (t == null) return;
+      if (!sets) { sets = {}; setAttr.set(el, sets); }
+      sets[a] = t;
+      el.setAttribute(a, t);
+    });
+  }
+  function restoreAttrs(el) {
+    var origs = origAttr.get(el), sets = setAttr.get(el);
+    if (!origs) return;
+    ATTRS.forEach(function (a) {
+      if (origs[a] != null && el.getAttribute(a) !== origs[a]) {
+        if (!sets) { sets = {}; setAttr.set(el, sets); }
+        sets[a] = origs[a];
+        el.setAttribute(a, origs[a]);
+      }
+    });
+  }
+  function walk(root, restore) {
+    if (!root) return;
+    if (root.nodeType === 3) { restore ? restoreText(root) : applyText(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
+    if (root.nodeType === 1 && /^(SCRIPT|STYLE)$/.test(root.tagName)) return;
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    var nodes = [], n;
+    while ((n = tw.nextNode())) {
+      var p = n.parentElement;
+      if (p && /^(SCRIPT|STYLE)$/.test(p.tagName)) continue;
+      nodes.push(n);
+    }
+    nodes.forEach(restore ? restoreText : applyText);
+    var els = [];
+    if (root.nodeType === 1) els.push(root);
+    if (root.querySelectorAll) root.querySelectorAll("[placeholder],[aria-label],[title],[alt]").forEach(function (el) { els.push(el); });
+    els.forEach(restore ? restoreAttrs : applyAttrs);
+  }
+  var pending = [], scheduled = false;
+  function flush() { scheduled = false; var r = pending; pending = []; r.forEach(function (x) { walk(x, false); }); }
+  function queue(node) { pending.push(node); if (!scheduled) { scheduled = true; setTimeout(flush, 0); } }
+  function setLang(l) {
+    lang = l === "en" ? "en" : "vi";
+    document.documentElement.setAttribute("lang", lang);
+    walk(document.body, lang !== "en");
+    if (lang === "en") walk(document.body, false);
+  }
+  window.addEventListener("message", function (e) {
+    var d = e && e.data;
+    if (d && d.vhAppLang) setLang(d.lang);
+  });
+  function init() {
+    if (typeof MutationObserver !== "undefined" && document.body) {
+      new MutationObserver(function (muts) {
+        muts.forEach(function (m) {
+          if (m.type === "childList") m.addedNodes.forEach(function (nd) { if (nd.nodeType === 1 || nd.nodeType === 3) queue(nd); });
+          else queue(m.target);
+        });
+      }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+    }
+    setLang(lang);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>
 </body>
 </html>
