@@ -2117,8 +2117,8 @@ const KHO_HOI_DAP_THAY = [
   "tieu": "Địa hình",
   "diaBan": "Toàn tỉnh Lào Cai",
   "q": "Đỉnh núi cao nhất Lào Cai là gì và cao bao nhiêu mét?",
-  "a": "Đỉnh Fansipan cao 3.143 m, được mệnh danh là “nóc nhà Đông Dương”.",
-  "tim": "Đỉnh núi cao nhất Lào Cai là gì và cao bao nhiêu mét? Núi cao nhất ở Lào Cai là núi nào?; Đỉnh Fansipan cao bao nhiêu mét? Đỉnh Fansipan cao 3.143 m, được mệnh danh là “nóc nhà Đông Dương”. địa, hình Điều kiện tự nhiên Lào Cai Địa hình Toàn tỉnh Lào Cai"
+  "a": "Đỉnh Fansipan cao 3.147,3 m, được mệnh danh là “nóc nhà Đông Dương”.",
+  "tim": "Đỉnh núi cao nhất Lào Cai là gì và cao bao nhiêu mét? Núi cao nhất ở Lào Cai là núi nào?; Đỉnh Fansipan cao bao nhiêu mét? Đỉnh Fansipan cao 3.147,3 m, được mệnh danh là “nóc nhà Đông Dương”. địa, hình Điều kiện tự nhiên Lào Cai Địa hình Toàn tỉnh Lào Cai"
  },
  {
   "id": "LC-033",
@@ -4780,7 +4780,7 @@ const DON_VI_XA_PHUONG = [
   "giap": "Xã Võ Lao giáp xã Tằng Loỏng, xã Mường Bo, xã Nậm Chày, xã Bảo Hà và xã Văn Bàn.",
   "lanhDao": [
    {
-    "ten": "Ngô Hoài Linh",
+    "ten": "Dương Đức Toàn",
     "chucVu": "Bí thư Đảng ủy xã",
     "truSo": "Đảng ủy",
     "diaChi": "Thôn Nậm Mả, xã Nậm Mả cũ, tỉnh Lào Cai"
