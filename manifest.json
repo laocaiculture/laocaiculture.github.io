@@ -1,7 +1,7 @@
 {
   "asset_count": 477,
-  "built_at": "2026-12-23T09:55:53.987521059+00:00",
-  "content_sha256": "e2b410512ae2494f97b2049d948cc1a4af13f7124aaabcd6aa123f335dca6b27",
+  "built_at": "2026-12-23T10:28:18.124121610+00:00",
+  "content_sha256": "cd64a1113003fafe1a188682ad7538f8f9760a95234b1ab262200f21d7916420",
   "entrypoint": "index.html",
   "format": "static-html-v1"
 }
