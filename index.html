@@ -2161,9 +2161,9 @@
                 <li><b>hat-then.mp3</b> — hát Then (hồ sơ Người Tày)</li>
               </ul>
             </li>
-            <li>Chép file vào thư mục <b>assets/audio/</b> của app — xong. Nút nghe tự hoạt động ở lần mở app tiếp theo; file cũng được đưa vào bộ nhớ offline của app để học sinh nghe khi không có mạng.</li>
+            <li>Chép file vào thư mục <b>assets/audio/</b> của app rồi báo người quản trị app nhúng bản thu mới vào gói dữ liệu nhạc của app (bản v122 nút nghe phát từ dữ liệu nhúng để nghe được cả trên web và file offline, không phát trực tiếp từ file mp3 rời nữa).</li>
           </ol>
-          <p><b>Hiện trạng âm thanh:</b> cả 9 nút nghe đều đã phát được. Trong đó 5 nút là các bài <b>Khắp Thái</b> trong hồ sơ Người Thái; 4 nút còn lại (tiếng khèn H'Mông, tiếng pí Thái, hát Then, nhạc vòng xòe) là <b>bản âm thanh tạm lấy từ trên mạng</b>, gắn tạm để học sinh nghe được ngay trong lúc chờ bản thu của thầy: tiếng khèn H'Mông (bản ghi độc tấu khèn/lô sinh, giấy phép Creative Commons CC BY 4.0, nguồn: Internet Archive); tiếng pí Thái (trích đoạn hòa tấu dân ca Thái, nguồn: SoundCloud); hát Then đàn tính (bài “75 năm khắc ghi lời Bác”, tốp then nữ, nguồn: SoundCloud); nhạc vòng xòe (bản “Xòe hoa” — một trong 6 điệu xòe cổ của người Thái, nguồn: SoundCloud). Khi thầy thu được bản thật tại địa phương, chỉ cần <b>chép file thu đè lên đúng tên file</b> trong thư mục <b>assets/audio/</b> là app tự dùng bản thu thật — không cần sửa gì thêm.</p>
+          <p><b>Hiện trạng âm thanh:</b> cả 9 nút nghe đều đã phát được. Trong đó 5 nút là các bài <b>Khắp Thái</b> trong hồ sơ Người Thái; 4 nút còn lại (tiếng khèn H'Mông, tiếng pí Thái, hát Then, nhạc vòng xòe) là <b>bản âm thanh tạm lấy từ trên mạng</b>, gắn tạm để học sinh nghe được ngay trong lúc chờ bản thu của thầy: tiếng khèn H'Mông (bản ghi độc tấu khèn/lô sinh, giấy phép Creative Commons CC BY 4.0, nguồn: Internet Archive); tiếng pí Thái (trích đoạn hòa tấu dân ca Thái, nguồn: SoundCloud); hát Then đàn tính (bài “75 năm khắc ghi lời Bác”, tốp then nữ, nguồn: SoundCloud); nhạc vòng xòe (bản “Xòe hoa” — một trong 6 điệu xòe cổ của người Thái, nguồn: SoundCloud). Khi thầy thu được bản thật tại địa phương, <b>chép file thu đè lên đúng tên file</b> trong thư mục <b>assets/audio/</b> rồi báo người quản trị app nhúng bản thu mới vào gói dữ liệu nhạc (v122) là học sinh nghe được bản thu thật cả trên web lẫn file offline.</p>
           <p>File nào bị thiếu hoặc lỗi, nút nghe hiện dòng <i>“Thầy đang bổ sung file âm thanh”</i> ở trạng thái mờ, không bấm được — học sinh nhìn là hiểu ngay.</p>
 
           <h3>Bước 3 — Lưu file</h3>
@@ -2241,18 +2241,13 @@
     <script src="assets/three.min.js"></script>
     <script src="assets/dulieu.js"></script>
     <script src="assets/dulieu-thay.js"></script>
-    <!-- v100: nhạc nhúng KHÔNG còn nạp lúc mở trang. Gói audio-nhung.js
-         35 MB của v98/v99 bị trình duyệt báo ERR_FAILED khi quét kiểm
-         tra và bắt mọi lượt mở app phải tải 35 MB dù chưa ai bấm nghe.
-         Payload tách theo từng bài ở assets/audio-nhung và
-         nhacNhungTai() chỉ nạp lười đúng bài được bấm nghe, khi các
-         nấc phát qua mạng/kho lưu đã thất bại.
-         v101: đường dẫn của 9 file payload được khai báo NGUYÊN VĂN
-         trong bảng NHUNG_FILE (ở hàm nhacNhungTai) thay vì nối chuỗi
-         như v100 — bộ xuất bản HTML đơn lẻ chỉ nhúng tài nguyên tham
-         chiếu bằng đường dẫn nguyên văn nên bản v100 xuất ra mất cả
-         9 payload; nay file đơn lẻ chứa sẵn payload của cả 9 bài dưới
-         dạng data:, còn bản hosted vẫn không tải gì khi mở trang. -->
+    <!-- v122: nhạc Dân ca & nhạc cụ KHÔNG nạp lúc mở trang và KHÔNG
+         phát từ file mp3 rời nữa. 9 bài nhúng dạng dữ liệu text trong
+         các file assets/audio-nhac-data-*.js (mỗi file dưới ~2,5 MB,
+         cùng cơ chế phát âm tiếng Anh v121); nhacNhungTai() nạp lười
+         đúng gói của bài được bấm nghe rồi phát thẳng từ dữ liệu
+         nhúng — file HTML offline và bản web đều nghe được, service
+         worker precache mọi gói nên tắt mạng vẫn phát. -->
     <script>
       "use strict";
       var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -2459,7 +2454,7 @@
             if (!res || !res.ok) return null;
             return caches.keys().then(function (names) {
               var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v121");
+              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v122");
               return caches.open(target).then(function (c) {
                 try { return c.put(abs, res); } catch (e) { return null; }
               });
@@ -3466,7 +3461,7 @@
          metadata XMP của Adobe trong 5 bản Khắp, chuẩn MP3 44,1 kHz
          thông thường, bản lớn nhất nhẹ đi ~1/3).
          v92 — PHÁT ĐƯỢC KHI MẤT MẠNG. Kiểm chứng thật ở v91: nhạc ĐÃ
-         nằm trong kho lưu trên máy (service worker ở sw.js đã
+         nằm trong kho lưu trên máy (service worker ở assets/sw.js đã
          precache đủ 9 file vào Cache Storage ngay từ lượt cài), nhưng
          nút Nghe vẫn báo "Chưa phát được" khi mất mạng — vì trang
          chính nằm NGOÀI phạm vi phủ của service worker (worker chỉ
@@ -3617,44 +3612,42 @@
           return u;
         } catch (e) { return null; }
       }
-      /* v101 — BẢNG ĐƯỜNG DẪN NGUYÊN VĂN của 9 file payload nhạc
-         nhúng. v100 dựng đường dẫn bằng phép nối chuỗi
-         ("assets/audio-nhung/" + tên bài + ".js") nên trong mã nguồn
-         không tồn tại đường dẫn đầy đủ nào; bộ xuất bản HTML đơn lẻ
-         chỉ nhúng các tài nguyên được tham chiếu bằng đường dẫn
-         nguyên văn (cùng cơ chế đã nhúng các mục trong
-         BIG_GAME_CORE_URLS và BIG_GAMES) nên cả 9 file payload bị
-         rớt khỏi file đơn lẻ — file xuất chỉ còn 70,6 MB thay vì
-         117 MB như v99 và nấc phát bản nhúng mất trắng dữ liệu. Nay
-         mỗi bài khai báo đường dẫn nguyên văn tại đây: trên bản
-         hosted đây vẫn là đường dẫn tương đối bình thường, chỉ nạp
-         đúng file của bài được bấm nghe; trong file đơn lẻ, bộ xuất
-         file thay từng đường dẫn bằng địa chỉ data: chứa sẵn payload
-         của bài đó, thẻ nạp bên dưới trỏ thẳng vào data: nên bản
-         nhúng phát được khi tắt mạng như v99. */
-      var NHUNG_FILE = {
-        "/audio/hat-then.mp3": "assets/audio-nhung/hat-then.js",
-        "/audio/khen-hmong.mp3": "assets/audio-nhung/khen-hmong.js",
-        "/audio/nhac-xoe.mp3": "assets/audio-nhung/nhac-xoe.js",
-        "/audio/nhinh-3-gioi.mp3": "assets/audio-nhung/nhinh-3-gioi.js",
-        "/audio/nhuong-song-chua-huon.mp3": "assets/audio-nhung/nhuong-song-chua-huon.js",
-        "/audio/phua-chang-bieu.mp3": "assets/audio-nhung/phua-chang-bieu.js",
-        "/audio/pi-thai.mp3": "assets/audio-nhung/pi-thai.js",
-        "/audio/pu-lai-co-mon.mp3": "assets/audio-nhung/pu-lai-co-mon.js",
-        "/audio/pu-phua-ly-mua-nao.mp3": "assets/audio-nhung/pu-phua-ly-mua-nao.js"
+      /* v122 — NHẠC DÂN CA & NHẠC CỤ PHÁT TỪ DỮ LIỆU NHÚNG (cùng cơ chế
+         phát âm tiếng Anh v121). Lượt quét thứ Sáu 25/12/2026 lái thử
+         file HTML offline: bấm nghe pí Thái / vòng xòe / Khắp Thái đều
+         không phát, console báo Fetch API cannot load
+         file:///.../assets/audio/pi-thai.mp3 + ERR_FILE_NOT_FOUND —
+         9 file mp3 rời không nằm trong file xuất offline (và cũng
+         không đẩy được lên web GitHub Pages như bài học v120), trong
+         khi nút Nghe lại thử các nấc theo đường dẫn mp3 TRƯỚC, bản
+         nhúng chỉ là nấc cuối nên không tới được. Nay 9 bài nhúng
+         dạng dữ liệu text trong các file JS riêng
+         assets/audio-nhac-data-*.js (mp3 stereo 64 kbps nén từ bản
+         gốc, base64; mỗi file dưới ~2,5 MB để đẩy web theo gói được,
+         hai bài dài nhất chia 2 phần nạp nối tiếp), đường dẫn khai
+         báo NGUYÊN VĂN từng file như EN_AUDIO_DATA_FILES để bộ xuất
+         bản HTML đơn lẻ nhúng đủ vào file offline, service worker
+         precache mọi gói nên tắt mạng vẫn nghe. Nút Nghe và nhạc nền
+         hành trình nạp lười đúng gói của bài rồi phát THẲNG từ dữ
+         liệu nhúng — không còn yêu cầu assets/audio/*.mp3 nào; các
+         nấc kho lưu/mạng/đường dẫn cũ chỉ còn là dự phòng khi dữ
+         liệu nhúng không nạp/phát được. */
+      var NHAC_DATA_FILES = {
+        "/audio/hat-then.mp3": ["assets/audio-nhac-data-hat-then.js"],
+        "/audio/khen-hmong.mp3": ["assets/audio-nhac-data-khen-hmong.js"],
+        "/audio/nhac-xoe.mp3": ["assets/audio-nhac-data-nhac-xoe.js"],
+        "/audio/nhinh-3-gioi.mp3": ["assets/audio-nhac-data-nhinh-3-gioi.js"],
+        "/audio/nhuong-song-chua-huon.mp3": ["assets/audio-nhac-data-nhuong-song-chua-huon.js"],
+        "/audio/phua-chang-bieu.mp3": ["assets/audio-nhac-data-phua-chang-bieu-1.js", "assets/audio-nhac-data-phua-chang-bieu-2.js"],
+        "/audio/pi-thai.mp3": ["assets/audio-nhac-data-pi-thai.js"],
+        "/audio/pu-lai-co-mon.mp3": ["assets/audio-nhac-data-pu-lai-co-mon.js"],
+        "/audio/pu-phua-ly-mua-nao.mp3": ["assets/audio-nhac-data-pu-phua-ly-mua-nao-1.js", "assets/audio-nhac-data-pu-phua-ly-mua-nao-2.js"]
       };
-      /* v100 — NẠP LƯỜI NHẠC NHÚNG TỪNG BÀI. v98/v99 nạp cả gói
-         audio-nhung.js 35 MB ngay khi mở trang (thẻ script async ở đầu
-         trang): lượt quét kiểm tra báo ERR_FAILED cho gói này và mọi
-         lượt mở app đều phải tải 35 MB dù chưa ai bấm nghe. Hàm này chỉ
-         được gọi khi người dùng đã bấm phát một bài VÀ các nấc mạng/kho
-         lưu đã thất bại (đúng vị trí nấc nhúng cũ trong toggleAudio và
-         nhạc nền hành trình). Nếu bài đã có sẵn trong bộ nhớ — bản HTML
-         đơn lẻ mà bộ xuất file đã thay đường dẫn trong NHUNG_FILE bằng
-         data: thì thẻ nạp chạy ngay trong file, không cần mạng — trả
-         blob ngay sau khi nạp. Nhiều lượt gọi cùng một bài đang tải dở
-         được gom chung một thẻ. cb nhận địa chỉ blob hoặc null khi
-         không lấy được bản nhúng. */
+      /* Nạp lười gói dữ liệu nhúng của đúng bài được bấm (bài chia 2
+         phần thì nạp nối tiếp phần 1 rồi phần 2 để ghép đủ base64).
+         Đã có sẵn trong bộ nhớ (bản HTML đơn lẻ đã nhúng) thì trả
+         blob ngay. Nhiều lượt gọi cùng một bài đang tải dở được gom
+         chung một lượt nạp. cb nhận địa chỉ blob hoặc null. */
       var nhungDangTai = {};
       function nhacNhungTai(url, cb) {
         var san = nhacNhungBlobUrl(url);
@@ -3662,21 +3655,26 @@
         var tail = audioTail(url);
         if (nhungDangTai[tail]) { nhungDangTai[tail].push(cb); return; }
         nhungDangTai[tail] = [cb];
-        var ten = tail.replace("/audio/", "").replace(/\.mp3$/, "");
-        var s = document.createElement("script");
-        s.src = NHUNG_FILE[tail] || ("assets/audio-nhung/" + ten + ".js");
+        var files = NHAC_DATA_FILES[tail] || [];
         var xong = function () {
           var cbs = nhungDangTai[tail] || [];
           delete nhungDangTai[tail];
           var u = nhacNhungBlobUrl(url);
           for (var i = 0; i < cbs.length; i++) { try { cbs[i](u); } catch (e) {} }
         };
-        s.onload = xong;
-        s.onerror = xong;
-        /* v114 — hạn 20 giây cho lượt nạp bản nhúng: thẻ script treo
-           (mạng chập chờn) không được giữ nút ở "Đang tải" vô hạn. */
-        setTimeout(function () { if (nhungDangTai[tail]) xong(); }, 20000);
-        document.head.appendChild(s);
+        if (!files.length) { xong(); return; }
+        /* Hạn 30 giây cho cả lượt nạp: thẻ script treo (mạng chập
+           chờn) không được giữ nút ở "Đang tải" vô hạn. */
+        setTimeout(function () { if (nhungDangTai[tail]) xong(); }, 30000);
+        (function napTiep(i) {
+          if (!nhungDangTai[tail]) return;
+          if (i >= files.length) { xong(); return; }
+          var sc = document.createElement("script");
+          sc.src = files[i];
+          sc.onload = function () { napTiep(i + 1); };
+          sc.onerror = function () { xong(); };
+          document.head.appendChild(sc);
+        })(0);
       }
       function toggleAudio(btn, url, ten) {
         if (audioBtn === btn && audioSong) { dungAudio(); return; }
@@ -3711,24 +3709,11 @@
                  mục assets/ xử lý cờ này cho các khung con; với trang
                  chính, máy chủ tĩnh bỏ qua truy vấn). */
               batDauPhat(url + (url.indexOf("?") >= 0 ? "&" : "?") + "lc-nocache=1", 2);
-            } else if (muc === 1 || muc === 2) {
-              /* v98 — NẤC BẢN NHÚNG (nấc cuối trước khi bỏ cuộc): mọi
-                 đường theo file đều đã chết — đúng cảnh bản HTML đơn
-                 lẻ mở bằng file:// và tắt mạng, nơi nút từng đứng ở
-                 "Chưa phát được — bấm để thử lại" mãi mãi. Bản nhạc
-                 nhúng sẵn trong mã trang (AUDIO_NHUNG) không cần file,
-                 không cần mạng, không cần kho lưu: giải mã thành blob
-                 rồi phát như một bản blob thường.
-                 v100 — nấc này nay NẠP LƯỜI từng bài qua nhacNhungTai:
-                 chỉ đến đây (đã bấm phát + mạng/kho đều thất bại) mới
-                 tải file nhúng của đúng bài đó; bản đơn lẻ đã nhúng
-                 sẵn thì trả ngay. Trong lúc chờ, nút vẫn ở trạng thái
-                 "Đang tải…" như các nấc tải khác. */
-              nhacNhungTai(url, function (nb) {
-                if (!conHieuLuc()) return;
-                if (nb) { audioBlobUrl = nb; batDauPhat(nb, 3); }
-                else thatBai();
-              });
+            } else if (muc === 3) {
+              /* v122 — blob dữ liệu nhúng không phát được (hiếm): lùi
+                 về các nấc theo đường dẫn cũ (kho lưu → mạng → phát
+                 trực tiếp) thay vì bỏ cuộc ngay. */
+              phatTheoDuongDan();
             } else {
               thatBai();
             }
@@ -3792,6 +3777,21 @@
             batDauPhat(url, 1);
           }
         }
+        /* v122 — DỮ LIỆU NHÚNG TRƯỚC TIÊN: nạp gói
+           audio-nhac-data-*.js của đúng bài rồi phát thẳng từ dữ
+           liệu nhúng (muc 3), không chạm tới assets/audio/*.mp3 —
+           file mp3 rời không có trong bản HTML offline và không lên
+           được web. Chỉ khi dữ liệu nhúng không nạp được mới lùi về
+           các nấc theo đường dẫn cũ ở phatTheoDuongDan(). */
+        nhacNhungTai(url, function (nb) {
+          if (!conHieuLuc()) return;
+          /* Không gán audioBlobUrl = nb: blob nhúng thuộc nhungBlobCache
+             dùng lại cho lần bấm sau, dungAudio() thu hồi audioBlobUrl
+             sẽ làm hỏng địa chỉ đã lưu trong cache đó. */
+          if (nb) { batDauPhat(nb, 3); }
+          else phatTheoDuongDan();
+        });
+        function phatTheoDuongDan() {
         /* v92: ĐỌC KHO LƯU TRÊN MÁY TRƯỚC — có bản lưu là phát ngay
            kể cả khi mất mạng; chưa có mới ra mạng tải (và lưu lại).
            v94: bước đọc kho có HẠN 6 GIÂY — kho trên máy thầy đã chất
@@ -3822,18 +3822,16 @@
             audioBlobUrl = blobUrl;
             batDauPhat(audioBlobUrl, 0);
           } else if (navigator.onLine === false) {
-            /* v114 — đang tắt mạng và kho lưu chưa có bài: đi thẳng tới
-               bản nhúng nạp lười của đúng bài đó, khỏi chờ các nấc mạng
-               lần lượt hết giờ. */
-            nhacNhungTai(url, function (nb) {
-              if (!conHieuLuc()) return;
-              if (nb) { audioBlobUrl = nb; batDauPhat(nb, 3); }
-              else thatBai();
-            });
+            /* v122 — tới được đây nghĩa là dữ liệu nhúng đã không
+               nạp được và đang tắt mạng, kho lưu cũng chưa có bài:
+               báo chưa phát được ngay, khỏi chờ các nấc mạng lần
+               lượt hết giờ. */
+            thatBai();
           } else {
             taiTuMang();
           }
         });
+        }
       }
 
       /* ---------- Bản đồ 3D ---------- */
@@ -5150,7 +5148,7 @@
           }).then(function (names) {
             if (!resRef || !names) return null;
             var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-            if (!vh.length) vh = ["vh-laocai-v121"];
+            if (!vh.length) vh = ["vh-laocai-v122"];
             var abs = new URL(u, window.location.href).href;
             return Promise.all(vh.map(function (n) {
               return caches.open(n).then(function (c) {
@@ -5198,7 +5196,7 @@
         if (!/^https?:\/\//i.test(absUrl)) return;
         caches.keys().then(function (names) {
           var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-          if (!vh.length) vh = ["vh-laocai-v121"];
+          if (!vh.length) vh = ["vh-laocai-v122"];
           vh.forEach(function (n) {
             caches.open(n).then(function (c) {
               try {
@@ -6665,18 +6663,16 @@
           if (dmBlobByFile[want]) {
             moDeck(dmBlobByFile[want]);
           } else {
-            docBlobNhacTuKho("assets/audio/" + want, function (blobUrl) {
-              if (blobUrl) { dmBlobByFile[want] = blobUrl; moDeck(blobUrl); return; }
-              /* v98: kho không có → dùng BẢN NHÚNG trong mã trang
-                 trước khi lùi về địa chỉ file (địa chỉ file chết hẳn
-                 trong bản HTML đơn lẻ, deck báo lỗi là nhạc hành
-                 trình im lặng cả buổi).
-                 v100: bản nhúng nay nạp lười từng bài qua nhacNhungTai
-                 (bản đơn lẻ đã nhúng sẵn thì trả ngay); moDeck tự bỏ
-                 qua nếu cảnh đã đổi trong lúc chờ tải. */
-              nhacNhungTai("assets/audio/" + want, function (nb) {
-                if (nb) dmBlobByFile[want] = nb;
-                moDeck(nb || ("assets/audio/" + want));
+            /* v122 — nhạc nền hành trình cũng phát từ DỮ LIỆU NHÚNG
+               trước tiên như nút Nghe (gói audio-nhac-data-*.js của
+               đúng bài), không chạm file mp3 rời; dữ liệu nhúng
+               không nạp được mới lùi về kho lưu rồi địa chỉ file.
+               moDeck tự bỏ qua nếu cảnh đã đổi trong lúc chờ tải. */
+            nhacNhungTai("assets/audio/" + want, function (nb) {
+              if (nb) { dmBlobByFile[want] = nb; moDeck(nb); return; }
+              docBlobNhacTuKho("assets/audio/" + want, function (blobUrl) {
+                if (blobUrl) { dmBlobByFile[want] = blobUrl; moDeck(blobUrl); return; }
+                moDeck("assets/audio/" + want);
               });
             });
           }
@@ -7316,7 +7312,7 @@
          loa trên web 404 rồi lùi giọng máy. Nay nút loa nạp lười đúng
          gói chứa từ được bấm rồi phát thẳng từ dữ liệu nhúng — không
          còn yêu cầu file mp3 nào; service worker precache cả 3 gói nên
-         tắt mạng vẫn nghe. Đường dẫn khai báo NGUYÊN VĂN (như NHUNG_FILE)
+         tắt mạng vẫn nghe. Đường dẫn khai báo NGUYÊN VĂN (như NHAC_DATA_FILES)
          để bộ xuất bản HTML đơn lẻ nhúng đủ vào file offline. */
       var EN_AUDIO_DATA_FILES = [
         "assets/audio-anh-data-1.js",

@@ -13,7 +13,7 @@
    còn phải chờ tải video/game mới vào được app.
    Chiến lược: cache-first cho mọi tài nguyên cùng nguồn; khi có bản mới,
    đổi số phiên bản CACHE_VERSION để làm mới cache. */
-var CACHE_VERSION = "vh-laocai-v121";
+var CACHE_VERSION = "vh-laocai-v122";
 /* Trang báo lỗi RIÊNG cho khung bản đồ địa hình khi cả cache lẫn mạng đều
    không lấy được file bản đồ (vd mở app offline mà bản đồ chưa kịp lưu).
    Các bản ≤ v40 dùng chung đường dự phòng của trang chính cho MỌI yêu cầu:
@@ -51,20 +51,30 @@ var GAME_ERR_HTML = "<!DOCTYPE html><html lang=\"vi\"><head><meta charset=\"utf-
   "<p>Thiết bị đang không tải được file game và máy cũng chưa lưu sẵn game này. " +
   "Hãy kết nối mạng, thoát game rồi bấm “Chơi ngay” lại — app sẽ tự tải game về máy, những lần sau chơi không cần mạng.</p>" +
   "</div></body></html>";
-/* File âm thanh thật — nạp riêng từng file: file nào thầy cô chưa chép vào
-   assets/audio/ thì bỏ qua, không làm hỏng cache chính của app. */
+/* Gói dữ liệu âm thanh nhúng — nạp riêng từng file: file nào lỗi thì
+   bỏ qua, không làm hỏng cache chính của app. */
 var AUDIO_FILES = [
-  "./assets/audio/khen-hmong.mp3",
-  "./assets/audio/pi-thai.mp3",
-  "./assets/audio/hat-then.mp3",
-  "./assets/audio/nhac-xoe.mp3",
+  /* v122: 9 bài nhạc Dân ca & nhạc cụ nhúng dạng dữ liệu text trong
+     các file JS audio-nhac-data-*.js (cùng cơ chế phát âm tiếng Anh
+     v121; mỗi file dưới ~2,5 MB, hai bài dài nhất chia 2 phần) —
+     precache các gói này thay cho 9 file mp3 rời của bản cũ: mp3 rời
+     không đẩy được lên web và không nằm trong file HTML offline nên
+     nút nghe từng không phát (quét thứ Sáu 25/12/2026). Nút Nghe nạp
+     lười đúng gói của bài từ cache này rồi phát thẳng từ dữ liệu
+     nhúng, tắt mạng vẫn nghe ngay lần đầu. */
+  "./assets/audio-nhac-data-khen-hmong.js",
+  "./assets/audio-nhac-data-pi-thai.js",
+  "./assets/audio-nhac-data-hat-then.js",
+  "./assets/audio-nhac-data-nhac-xoe.js",
   /* 5 bản Khắp Thái (hồ sơ người Thái) — nguồn: Nghệ nhân ưu tú
      Điêu Thị Xiêng đã kiểm chứng. */
-  "./assets/audio/nhinh-3-gioi.mp3",
-  "./assets/audio/nhuong-song-chua-huon.mp3",
-  "./assets/audio/pu-lai-co-mon.mp3",
-  "./assets/audio/pu-phua-ly-mua-nao.mp3",
-  "./assets/audio/phua-chang-bieu.mp3",
+  "./assets/audio-nhac-data-nhinh-3-gioi.js",
+  "./assets/audio-nhac-data-nhuong-song-chua-huon.js",
+  "./assets/audio-nhac-data-pu-lai-co-mon.js",
+  "./assets/audio-nhac-data-pu-phua-ly-mua-nao-1.js",
+  "./assets/audio-nhac-data-pu-phua-ly-mua-nao-2.js",
+  "./assets/audio-nhac-data-phua-chang-bieu-1.js",
+  "./assets/audio-nhac-data-phua-chang-bieu-2.js",
   /* v121: phát âm tiếng Anh thu sẵn nhúng dạng dữ liệu text trong
      3 file JS (thay 146 file mp3 rời của v120 không đẩy được lên
      web GitHub Pages) — precache cùng nhạc để tắt mạng trong lớp
