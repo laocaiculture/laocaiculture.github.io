@@ -165,8 +165,11 @@
          ảnh gốc đều có watermark chìm "TRẦN HIẾU PHOTOGRAPHY" của tác giả —
          bản thu nhỏ giữ nguyên watermark đó. Ảnh CHỈ ĐỂ XEM: không nút tải,
          tắt menu chuột phải và kéo-thả trên mọi ảnh của mục này. Mỗi ảnh có
-         2 cỡ trong assets/trung-bay/: -n (nhỏ, cho lưới) và -l (lớn, xem
-         toàn màn hình). */
+         2 cỡ trong assets/trung-bay/: -n (nhỏ, cho lưới) và -l (lớn gốc).
+         v124: khung xem lớn hiện bản nén 1440px NHÚNG dạng dữ liệu text
+         trong assets/trung-bay-lon-data-*.js (xem GAL_LON_DATA_FILES) để
+         file HTML offline đơn lẻ cũng xem nét, không còn phụ thuộc file
+         -l.jpg rời. */
 
       /* ---------- Thẻ dân tộc ---------- */
       .grid-cards{
@@ -1709,7 +1712,7 @@
         </div>
         <p style="margin:12px 0 0;color:var(--ink-soft);font-size:.95rem;line-height:1.55;">Ghi chú: đây là bản đồ minh họa phân bố dân tộc, không phải ranh giới hành chính chính thức. Địa hình thật theo dữ liệu độ cao SRTM. Phân bố dân tộc theo tư liệu nghiên cứu địa phương (2026).</p>
         <div style="margin-top:12px;text-align:right;">
-          <a class="btn ghost" href="assets/ban-do-dan-toc-3d.html" target="_blank" rel="noopener" style="min-height:50px;padding:12px 22px;font-size:.98rem;">Mở bản đồ toàn màn hình ↗</a>
+          <a class="btn ghost" id="dantoc-fullscreen" href="assets/ban-do-dan-toc-3d.html" target="_blank" rel="noopener" style="min-height:50px;padding:12px 22px;font-size:.98rem;">Mở bản đồ toàn màn hình ↗</a>
         </div>
         </div>
         <div class="maptab-panel" id="mappanel-nha" hidden>
@@ -2454,7 +2457,7 @@
             if (!res || !res.ok) return null;
             return caches.keys().then(function (names) {
               var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v123");
+              var target = vh.length ? vh[vh.length - 1] : (names.length ? names[names.length - 1] : "vh-laocai-v124");
               return caches.open(target).then(function (c) {
                 try { return c.put(abs, res); } catch (e) { return null; }
               });
@@ -2623,14 +2626,90 @@
         });
       }
       function setGalTab(id) { galTab = id; renderGallery(); }
-      /* Trạng thái cứu ảnh của khung xem lớn: stage 0 = đang thử bản
-         lớn qua đường thường, 1 = đang lấy bản lớn từ bộ nhớ, 2 = đang
-         thử bản nhỏ qua đường thường, 3 = đang lấy bản nhỏ từ bộ nhớ.
-         Ngoài chuỗi này còn lớp chắc chắn nhất khi mất mạng: vẽ lại
-         chính ảnh nhỏ ĐÃ HIỆN ở lưới vào canvas đặt dưới ảnh lớn — ảnh
-         nhỏ đã hiện nghĩa là dữ liệu của nó đã có sẵn trên máy, lớp
-         này không cần mạng, không cần Cache Storage, không cần
-         service worker. Bản lớn nạp được thì tự đè lên canvas. */
+      /* v124 — ẢNH LỚN NHÚNG DẠNG DỮ LIỆU TEXT (cùng cơ chế nhạc v122 /
+         phát âm tiếng Anh v121). Lượt quét thứ Sáu 01/01/2027 lái thử
+         file HTML offline tắt mạng: bấm xem ảnh lớn, console báo
+         ERR_FILE_NOT_FOUND cho assets/trung-bay/anh-001-l.jpg rồi cả
+         anh-001-n.webp — hai file rời không nằm trong file xuất đơn
+         lẻ, khung xem chỉ còn canvas vẽ lại ảnh lưới 640px kém nét.
+         Nay cả 80 ảnh lớn nén WebP cạnh dài 1440px chất lượng 72
+         (từ bản gốc 1600px ~34 MB) mã hóa base64 trong 10 gói text
+         assets/trung-bay-lon-data-*.js, mỗi gói dưới 2,5 MB để đẩy
+         web theo từng gói được. Đường dẫn khai báo NGUYÊN VĂN từng
+         file để bộ xuất bản HTML đơn lẻ nhúng đủ vào file offline;
+         service worker precache mọi gói (cache v124) nên tắt mạng
+         vẫn xem nét ngay lần đầu. Khung xem lớn nạp lười đúng gói
+         chứa ảnh được bấm rồi hiện THẲNG từ dữ liệu nhúng — không
+         còn yêu cầu file -l.jpg nào ở đường chính; chuỗi dự phòng
+         cũ (file lớn → kho lưu → file nhỏ → canvas ảnh lưới) chỉ
+         còn chạy khi dữ liệu nhúng không nạp/hiện được. Khi thay
+         ảnh trưng bày PHẢI tạo lại các gói và mốc GAL_LON_PACK_END. */
+      var GAL_LON_DATA_FILES = [
+        "assets/trung-bay-lon-data-01.js",
+        "assets/trung-bay-lon-data-02.js",
+        "assets/trung-bay-lon-data-03.js",
+        "assets/trung-bay-lon-data-04.js",
+        "assets/trung-bay-lon-data-05.js",
+        "assets/trung-bay-lon-data-06.js",
+        "assets/trung-bay-lon-data-07.js",
+        "assets/trung-bay-lon-data-08.js",
+        "assets/trung-bay-lon-data-09.js",
+        "assets/trung-bay-lon-data-10.js"
+      ];
+      /* Số thứ tự ảnh cuối của từng gói (gói 1: anh-001…008, gói 2:
+         anh-009…015, …) — khớp đúng cách chia gói theo dung lượng. */
+      var GAL_LON_PACK_END = [8, 15, 26, 33, 44, 53, 62, 71, 78, 80];
+      function galLonPackIndex(f) {
+        var n = parseInt(String(f || "").slice(4), 10);
+        for (var i = 0; i < GAL_LON_PACK_END.length; i++) {
+          if (n <= GAL_LON_PACK_END[i]) return i;
+        }
+        return GAL_LON_DATA_FILES.length - 1;
+      }
+      function galLonCoDuLieu(f) {
+        return !!(window.GAL_LON_B64 && window.GAL_LON_B64[f]);
+      }
+      var galLonDangTai = {}, galLonBlobCache = {};
+      function galLonTai(f, cb) {
+        if (galLonCoDuLieu(f)) { cb(true); return; }
+        var pack = galLonPackIndex(f);
+        if (galLonDangTai[pack]) { galLonDangTai[pack].push(cb); return; }
+        galLonDangTai[pack] = [cb];
+        var xong = function () {
+          var cbs = galLonDangTai[pack] || [];
+          delete galLonDangTai[pack];
+          var ok = galLonCoDuLieu(f);
+          for (var i = 0; i < cbs.length; i++) { try { cbs[i](ok); } catch (e) {} }
+        };
+        var sc = document.createElement("script");
+        sc.src = GAL_LON_DATA_FILES[pack];
+        sc.onload = xong;
+        sc.onerror = xong;
+        /* Hạn 30 giây: thẻ script treo không giữ khung xem vô hạn. */
+        setTimeout(function () { if (galLonDangTai[pack]) xong(); }, 30000);
+        document.head.appendChild(sc);
+      }
+      function galLonBlobUrl(f) {
+        if (galLonBlobCache[f]) return galLonBlobCache[f];
+        try {
+          var bin = atob(window.GAL_LON_B64[f]);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          var u = URL.createObjectURL(new Blob([bytes], { type: "image/webp" }));
+          galLonBlobCache[f] = u;
+          return u;
+        } catch (e) { return null; }
+      }
+      /* Trạng thái cứu ảnh của khung xem lớn: stage -1 = đang hiện
+         bản lớn từ dữ liệu nhúng (đường chính v124), stage 0 = đang
+         thử bản lớn qua đường thường, 1 = đang lấy bản lớn từ bộ
+         nhớ, 2 = đang thử bản nhỏ qua đường thường, 3 = đang lấy
+         bản nhỏ từ bộ nhớ. Ngoài chuỗi này còn lớp chắc chắn nhất
+         khi mất mạng: vẽ lại chính ảnh nhỏ ĐÃ HIỆN ở lưới vào canvas
+         đặt dưới ảnh lớn — ảnh nhỏ đã hiện nghĩa là dữ liệu của nó
+         đã có sẵn trên máy, lớp này không cần mạng, không cần Cache
+         Storage, không cần service worker. Bản lớn nạp được thì tự
+         đè lên canvas. */
       var galLbState = null;
       function galLbCanvas(state) {
         var cv = document.getElementById("gal-lb-canvas");
@@ -2666,9 +2745,10 @@
         var img = $("#gal-lb-img");
         var cv = document.getElementById("gal-lb-canvas");
         var state = {
+          f: a.f,
           big: "assets/trung-bay/" + a.f + "-l.jpg",
           small: "assets/trung-bay/" + a.f + "-n.webp",
-          stage: 0,
+          stage: -1,
           nhomId: nhom.id,
           idx: galIdx
         };
@@ -2676,12 +2756,17 @@
         if (galLbBlob) { try { URL.revokeObjectURL(galLbBlob); } catch (e) {} galLbBlob = null; }
         if (cv) cv.hidden = true;
         img.style.visibility = "";
-        /* Chuỗi dự phòng khi mất mạng: bản lớn qua đường thường → bản
-           lớn trong bộ nhớ offline → bản nhỏ qua đường thường → bản
-           nhỏ trong bộ nhớ → canvas vẽ lại ảnh nhỏ đã hiện ở lưới.
-           "Đường thường hỏng" gồm cả hai dạng: sự kiện lỗi và ảnh điểm
-           trong suốt 1×1 (xem galImgBroken). */
-        img.onerror = function () { galLbFail(state); };
+        /* Đường chính v124: bản lớn 1440px từ dữ liệu nhúng. Chỉ khi
+           dữ liệu nhúng không nạp/hiện được mới lùi về chuỗi dự phòng
+           cũ: bản lớn qua đường thường → bản lớn trong bộ nhớ offline
+           → bản nhỏ qua đường thường → bản nhỏ trong bộ nhớ → canvas
+           vẽ lại ảnh nhỏ đã hiện ở lưới. "Đường thường hỏng" gồm cả
+           hai dạng: sự kiện lỗi và ảnh điểm trong suốt 1×1 (xem
+           galImgBroken). */
+        img.onerror = function () {
+          if (state.stage === -1) { state.stage = 0; img.src = state.big; return; }
+          galLbFail(state);
+        };
         img.onload = function () {
           if (img.naturalWidth > 1) {
             img.style.visibility = "";
@@ -2694,15 +2779,25 @@
             return;
           }
           setTimeout(function () {
-            if (galLbState === state && galImgBroken(img)) galLbFail(state);
+            if (galLbState !== state || !galImgBroken(img)) return;
+            if (state.stage === -1) { state.stage = 0; img.src = state.big; return; }
+            galLbFail(state);
           }, 900);
         };
-        img.src = state.big;
         img.alt = a.c;
-        /* Mất mạng: bày sẵn ảnh nhỏ đã có trong lưới ngay từ đầu và ẩn
-           khung ảnh lớn đang trống; bản lớn/bản nhỏ nạp được sau đó sẽ
-           tự hiện lại và che canvas. */
-        if (!navigator.onLine && galLbCanvas(state)) img.style.visibility = "hidden";
+        /* Bày sẵn ảnh nhỏ đã có trong lưới làm ảnh mồi trong lúc gói
+           dữ liệu nhúng nạp (file offline đã nhúng sẵn nên gần như
+           tức thì); bản lớn hiện được sẽ tự che canvas. Không đặt
+           img.src vào file -l.jpg rời nữa — đó là gốc lỗi
+           ERR_FILE_NOT_FOUND trong file offline (v124). */
+        if (galLbCanvas(state)) img.style.visibility = "hidden";
+        galLonTai(a.f, function (ok) {
+          if (galLbState !== state) return;
+          var u = ok ? galLonBlobUrl(a.f) : null;
+          if (u) { img.src = u; return; }
+          state.stage = 0;
+          img.src = state.big;
+        });
         /* Nhịp kiểm tra muộn: cả chuỗi dự phòng cũng không cứu được
            thì dùng canvas làm lớp cuối, miễn là ảnh nhỏ đã hiện ở lưới. */
         setTimeout(function () {
@@ -2961,20 +3056,149 @@
         }
         if (dt) ensureDanTocMap();
       }
-      /* Bản đồ dân tộc 3D (v99): file ban-do-dan-toc-3d.html TỰ CHỨA toàn
-         bộ (Three.js + dữ liệu địa hình SRTM + 99 xã đều inline trong
-         chính file đó, đúng nguyên tắc đã sửa cho game: không nạp thư
-         viện 3D qua bất kỳ URL blob/data nào, trang này cũng không viết
-         lại gì trong nó). Khung chỉ được giao địa chỉ file ở lần mở tab
-         đầu tiên (nạp lười để app nhẹ); service worker đã precache file
-         nên mở tab được cả khi không có mạng. */
-      var danTocMapStarted = false;
+      /* Bản đồ dân tộc 3D (v99, sửa cách nhúng ở v124): file
+         ban-do-dan-toc-3d.html TỰ CHỨA toàn bộ (Three.js + dữ liệu địa
+         hình SRTM + 99 xã đều inline trong chính file đó). Trên web
+         (http/https) khung vẫn nạp thẳng file riêng như cũ, service
+         worker precache file nên tắt mạng vẫn mở được. Nhưng trong
+         file HTML offline đơn lẻ, bộ xuất biến địa chỉ file thành
+         data:text/html;base64 dài 1.641.304 ký tự — Chrome chặn địa
+         chỉ data quá dài, khung rơi vào chrome-error và chỉ còn ô
+         tối trống dù chờ 30 giây (quét thứ Sáu 01/01/2027; payload
+         tách độc lập vẫn vẽ tốt, dữ liệu lãnh đạo v123 đúng). Nay
+         toàn bộ file bản đồ còn được nhúng dạng dữ liệu text trong
+         2 gói assets/ban-do-dan-toc-data-1/2.js (cùng cơ chế nhạc
+         v122 / tiếng Anh v121, đường dẫn khai báo NGUYÊN VĂN để bộ
+         xuất nhúng đủ vào file offline): ngoài http/https, khung
+         ghép 2 gói thành Blob URL rồi nạp — không còn data URL dài.
+         Khung chỉ nạp ở lần mở tab đầu tiên (nạp lười để app nhẹ).
+         Khi sửa ban-do-dan-toc-3d.html PHẢI tạo lại 2 gói dữ liệu. */
+      var BAN_DO_DAN_TOC_DATA_FILES = [
+        "assets/ban-do-dan-toc-data-1.js",
+        "assets/ban-do-dan-toc-data-2.js"
+      ];
+      var danTocMapStarted = false, danTocMapBlobCache = null, danTocMapDangTai = null;
+      function danTocMapCoDuLieu() {
+        var p = window.BAN_DO_DAN_TOC_B64_PARTS;
+        return !!(p && p[0] && p[1]);
+      }
+      function danTocMapTaiDuLieu(cb) {
+        if (danTocMapCoDuLieu()) { cb(true); return; }
+        if (danTocMapDangTai) { danTocMapDangTai.push(cb); return; }
+        danTocMapDangTai = [cb];
+        var xong = function () {
+          var cbs = danTocMapDangTai || [];
+          danTocMapDangTai = null;
+          var ok = danTocMapCoDuLieu();
+          for (var i = 0; i < cbs.length; i++) { try { cbs[i](ok); } catch (e) {} }
+        };
+        setTimeout(function () { if (danTocMapDangTai) xong(); }, 30000);
+        (function napTiep(i) {
+          if (!danTocMapDangTai) return;
+          if (i >= BAN_DO_DAN_TOC_DATA_FILES.length) { xong(); return; }
+          var sc = document.createElement("script");
+          sc.src = BAN_DO_DAN_TOC_DATA_FILES[i];
+          sc.onload = function () { napTiep(i + 1); };
+          sc.onerror = function () { xong(); };
+          document.head.appendChild(sc);
+        })(0);
+      }
+      function danTocMapBlobUrl() {
+        if (danTocMapBlobCache) return danTocMapBlobCache;
+        try {
+          var bin = atob(window.BAN_DO_DAN_TOC_B64_PARTS.join(""));
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          var html = new TextDecoder("utf-8").decode(bytes);
+          /* Blob URL không mang ?lang= như địa chỉ file trên web:
+             ghi sẵn ngôn ngữ hiện tại của app vào khóa localStorage
+             mà khung bản đồ vẫn đọc, để mở tab là đúng VI/EN ngay. */
+          var langScript = "<script>try{localStorage.setItem(\"vhLaoCaiMoi_appLang_v1\",\"" +
+            (appLang === "en" ? "en" : "vi") + "\");}catch(e){}<\/script>";
+          var headEnd = html.indexOf("</head>");
+          if (headEnd >= 0) html = html.slice(0, headEnd) + langScript + html.slice(headEnd);
+          danTocMapBlobCache = URL.createObjectURL(
+            new Blob([html], { type: "text/html;charset=utf-8" }));
+          return danTocMapBlobCache;
+        } catch (e) { return null; }
+      }
+      function danTocMapNapTuDuLieu(fr) {
+        danTocMapTaiDuLieu(function (ok) {
+          var u = ok ? danTocMapBlobUrl() : null;
+          if (u) {
+            fr.setAttribute("src", u);
+            var link = $("#dantoc-fullscreen");
+            if (link) link.setAttribute("href", u);
+            return;
+          }
+          /* Dữ liệu nhúng cũng không nạp được: hiện trang báo lỗi đọc
+             được ngay trong khung, không để ô tối trống câm. */
+          fr.removeAttribute("src");
+          fr.srcdoc = "<!DOCTYPE html><html lang=\"vi\"><head><meta charset=\"utf-8\">" +
+            "<title>Chưa tải được bản đồ</title></head>" +
+            "<body style=\"margin:0;min-height:100vh;display:flex;align-items:center;" +
+            "justify-content:center;background:#fdf6ec;font-family:Georgia,serif;" +
+            "color:#20242e;padding:24px;box-sizing:border-box;text-align:center\">" +
+            "<div><h1 style=\"font-size:22px\">Chưa tải được bản đồ dân tộc 3D</h1>" +
+            "<p style=\"font-size:16px;line-height:1.6\">Thiết bị chưa nạp được dữ liệu " +
+            "bản đồ nhúng trong app. Hãy đóng hẳn trang rồi mở lại, hoặc mở app bằng " +
+            "trình duyệt Chrome / Edge bản mới nhất.</p></div></body></html>";
+        });
+      }
       function ensureDanTocMap() {
         if (danTocMapStarted) return;
         danTocMapStarted = true;
         var fr = $("#dantoc-frame");
-        if (fr && !fr.getAttribute("src")) fr.setAttribute("src", "assets/ban-do-dan-toc-3d.html?lang=" + appLang);
+        if (!fr || fr.getAttribute("src")) return;
+        fr.addEventListener("load", function () {
+          /* Đồng bộ ngôn ngữ ngay khi khung vẽ xong (đổi VI/EN sau
+             đó đã có postLangToGame lo). */
+          try {
+            if (fr.contentWindow) fr.contentWindow.postMessage({ vhAppLang: 1, lang: appLang }, "*");
+          } catch (e) {}
+          /* Trên web mà file riêng không về được (service worker trả
+             trang báo lỗi, máy chủ 404…): khung đã nạp nhưng không có
+             ô tìm xã của bản đồ thật — tự chữa bằng dữ liệu nhúng
+             thay vì để khung lỗi đứng yên. Chỉ thử một lần: lần nạp
+             từ Blob URL sau đó có #search nên không lặp. */
+          try {
+            var doc = fr.contentDocument;
+            if (doc && !doc.getElementById("search") &&
+                String(fr.getAttribute("src") || "").indexOf("blob:") !== 0) {
+              danTocMapNapTuDuLieu(fr);
+            }
+          } catch (e) {}
+        });
+        var proto = window.location.protocol;
+        if (proto === "http:" || proto === "https:") {
+          fr.setAttribute("src", "assets/ban-do-dan-toc-3d.html?lang=" + appLang);
+        } else {
+          danTocMapNapTuDuLieu(fr);
+        }
       }
+      /* Liên kết mở toàn màn hình: trên web giữ nguyên file riêng;
+         trong file offline, địa chỉ file bị bộ xuất biến thành data
+         URL dài bị Chrome chặn như khung nhúng — thay bằng Blob URL
+         từ dữ liệu nhúng (đã có sẵn trong file xuất nên mở đồng bộ
+         ngay trong lượt bấm, không bị chặn cửa sổ bật lên). */
+      (function () {
+        var link = $("#dantoc-fullscreen");
+        if (!link) return;
+        link.addEventListener("click", function (ev) {
+          var proto = window.location.protocol;
+          if (proto === "http:" || proto === "https:") return;
+          ev.preventDefault();
+          var w = null;
+          try { w = window.open("about:blank", "_blank"); } catch (e) {}
+          danTocMapTaiDuLieu(function (ok) {
+            var u = ok ? danTocMapBlobUrl() : null;
+            if (!u) { if (w) try { w.close(); } catch (e) {} return; }
+            link.setAttribute("href", u);
+            if (w) { try { w.location.href = u; return; } catch (e) {} }
+            window.open(u, "_blank");
+          });
+        });
+      })();
       /* Bản đồ địa hình thật nay NHÚNG THẲNG trong trang (v42): thư viện
          3D + dữ liệu + mã vẽ nằm ngay cuối index.html (window.__lcMapBoot),
          không còn iframe cũng không còn file rời — xem ghi chú ở khối boot.
@@ -5148,7 +5372,7 @@
           }).then(function (names) {
             if (!resRef || !names) return null;
             var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-            if (!vh.length) vh = ["vh-laocai-v123"];
+            if (!vh.length) vh = ["vh-laocai-v124"];
             var abs = new URL(u, window.location.href).href;
             return Promise.all(vh.map(function (n) {
               return caches.open(n).then(function (c) {
@@ -5196,7 +5420,7 @@
         if (!/^https?:\/\//i.test(absUrl)) return;
         caches.keys().then(function (names) {
           var vh = names.filter(function (n) { return n.indexOf("vh-laocai-") === 0; });
-          if (!vh.length) vh = ["vh-laocai-v123"];
+          if (!vh.length) vh = ["vh-laocai-v124"];
           vh.forEach(function (n) {
             caches.open(n).then(function (c) {
               try {

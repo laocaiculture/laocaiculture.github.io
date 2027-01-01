@@ -11,9 +11,15 @@
    app cho video/game), tải xong lưu vào kho offline như cũ nên lần sau
    tắt mạng vẫn dùng được. Lần mở đầu vì thế nhẹ đi rất nhiều, không
    còn phải chờ tải video/game mới vào được app.
+   v124 — ngoại lệ có chủ đích: 12 gói dữ liệu text nhúng (bản đồ dân
+   tộc 3D + 80 ảnh lớn trưng bày nén 1440px, EMBEDDED_DATA_FILES) được
+   precache cùng lượt cài như nhạc, để tắt mạng ngay lần đầu vẫn vẽ
+   được bản đồ và xem ảnh lớn nét — hai lỗi quét thứ Sáu 01/01/2027
+   trong file offline (khung bản đồ ô tối trống vì data URL quá dài,
+   ảnh lớn ERR_FILE_NOT_FOUND). File -l.jpg gốc vẫn tải lười như cũ.
    Chiến lược: cache-first cho mọi tài nguyên cùng nguồn; khi có bản mới,
    đổi số phiên bản CACHE_VERSION để làm mới cache. */
-var CACHE_VERSION = "vh-laocai-v123";
+var CACHE_VERSION = "vh-laocai-v124";
 /* Trang báo lỗi RIÊNG cho khung bản đồ địa hình khi cả cache lẫn mạng đều
    không lấy được file bản đồ (vd mở app offline mà bản đồ chưa kịp lưu).
    Các bản ≤ v40 dùng chung đường dự phòng của trang chính cho MỌI yêu cầu:
@@ -82,6 +88,30 @@ var AUDIO_FILES = [
   "./assets/audio-anh-data-1.js",
   "./assets/audio-anh-data-2.js",
   "./assets/audio-anh-data-3.js"
+];
+/* v124 — GÓI DỮ LIỆU TEXT NHÚNG cho bản đồ dân tộc 3D và ảnh lớn phòng
+   trưng bày (cùng cơ chế nhạc v122 / phát âm tiếng Anh v121; mỗi file
+   dưới 2,5 MB). Precache cùng lượt cài để tắt mạng vẫn dùng được ngay
+   lần đầu: khung bản đồ dân tộc ghép 2 gói ban-do-dan-toc-data-* thành
+   Blob URL khi không nạp được file HTML riêng (file offline đơn lẻ
+   từng bị Chrome chặn vì data:text/html;base64 dài 1,64 triệu ký tự),
+   khung xem ảnh lớn hiện thẳng từ 10 gói trung-bay-lon-data-* thay
+   cho file -l.jpg rời (từng ERR_FILE_NOT_FOUND trong file offline).
+   Đường dẫn trong index.html khai báo nguyên văn để bộ xuất HTML đơn
+   lẻ nhúng đủ các gói này vào file offline. */
+var EMBEDDED_DATA_FILES = [
+  "./assets/ban-do-dan-toc-data-1.js",
+  "./assets/ban-do-dan-toc-data-2.js",
+  "./assets/trung-bay-lon-data-01.js",
+  "./assets/trung-bay-lon-data-02.js",
+  "./assets/trung-bay-lon-data-03.js",
+  "./assets/trung-bay-lon-data-04.js",
+  "./assets/trung-bay-lon-data-05.js",
+  "./assets/trung-bay-lon-data-06.js",
+  "./assets/trung-bay-lon-data-07.js",
+  "./assets/trung-bay-lon-data-08.js",
+  "./assets/trung-bay-lon-data-09.js",
+  "./assets/trung-bay-lon-data-10.js"
 ];
 /* Video thật trong hồ sơ người H'Mông:
    6 video khèn – sáo (mạch Dân ca & nhạc cụ) và video lễ cúng cây chè tổ
@@ -347,15 +377,12 @@ var GALLERY_FILES = [
   "./assets/trung-bay/anh-079-n.webp",
   "./assets/trung-bay/anh-080-n.webp"
 ];
-/* Bản LỚN (-l) của 80 ảnh trưng bày.
-   v104: KHÔNG còn precache lúc cài (mỗi bản lớn vài trăm KB, cả bộ
-   nặng hơn chục MB — gánh nặng cho lần mở đầu trên điện thoại). Bản
-   lớn tải LƯỜI: lưới ảnh dùng bản nhỏ -n.webp (đã precache trong
-   GALLERY_FILES), học sinh chạm vào ảnh nào thì bản lớn của ảnh đó
-   mới tải và được tầng fetch lưu vào kho cho lần xem sau; khung xem
-   lớn trong app còn một lớp dự phòng nữa (tự lùi về bản nhỏ của
-   chính ảnh đó khi bản lớn chưa tải được). Danh sách này giữ lại
-   để ghi rõ phạm vi tài nguyên tải lười. */
+/* Bản LỚN gốc (-l) của 80 ảnh trưng bày.
+   v104: KHÔNG precache lúc cài. v124: khung xem lớn hiện bản nén
+   1440px nhúng trong EMBEDDED_DATA_FILES (đã precache) làm đường
+   chính; các file -l.jpg gốc này chỉ còn là lớp dự phòng tải lười
+   qua tầng fetch khi dữ liệu nhúng không nạp được. Danh sách giữ
+   lại để ghi rõ phạm vi tài nguyên tải lười. */
 var GALLERY_LARGE_FILES = [
   "./assets/trung-bay/anh-001-l.jpg",
   "./assets/trung-bay/anh-002-l.jpg",
@@ -668,6 +695,13 @@ self.addEventListener("install", function (event) {
           return addOne(cache, f);
         }));
       }).then(function () {
+        /* v124: precache 12 gói dữ liệu text nhúng (bản đồ dân tộc 3D
+           + ảnh lớn trưng bày) ngay trong lượt cài như nhạc, để tắt
+           mạng lần đầu vẫn vẽ bản đồ và xem ảnh lớn nét. */
+        return Promise.all(EMBEDDED_DATA_FILES.map(function (f) {
+          return addOne(cache, f);
+        }));
+      }).then(function () {
         /* v85 — KIỂM CHỨNG LẠI PHẦN LÕI trước khi kết thúc cài đặt.
            addOne nuốt mọi lỗi: một lượt cài chập chờn có thể lặng lẽ thiếu
            đúng file lõi (../index.html, ./dulieu.js, ./dulieu-thay.js) trong
@@ -683,9 +717,12 @@ self.addEventListener("install", function (event) {
            có mạng thì bấm nghe không ra tiếng.
            v96 từng mở rộng kiểm chứng sang cả VIDEO; v104 bỏ video
            khỏi vòng kiểm chứng này vì video đã chuyển sang tải lười
-           (xem ghi chú đầu file) — vòng rà chỉ còn phần lõi + nhạc,
-           đúng phạm vi precache của lượt cài. */
-        return Promise.all(CORE_FILES.concat(AUDIO_FILES).map(function (f) {
+           (xem ghi chú đầu file).
+           v124 — kiểm chứng mở rộng sang 12 gói dữ liệu nhúng
+           (EMBEDDED_DATA_FILES): thiếu một gói là bản đồ dân tộc
+           hoặc một nhóm ảnh lớn lại hỏng khi tắt mạng, đúng hai lỗi
+           bản này sửa. */
+        return Promise.all(CORE_FILES.concat(AUDIO_FILES, EMBEDDED_DATA_FILES).map(function (f) {
           return cache.match(f, { ignoreSearch: true }).then(function (hit) {
             if (hit) return null;
             return addOne(cache, f);
